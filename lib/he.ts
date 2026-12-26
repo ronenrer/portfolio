@@ -180,6 +180,9 @@ export const HE: Record<string, string> = {
   "Your name": "השם שלך",
   "Your email": "האימייל שלך",
   "How may I help you?": "איך אוכל לעזור?",
+  Send: "שליחה",
+  "Thanks! I'll get back to you soon.": "תודה! אחזור אליך בקרוב.",
+  "Something went wrong. Please email me directly.": "משהו השתבש. אפשר לכתוב לי ישירות באימייל.",
   "© 2026 Technical Consultant": "© 2026 יועץ טכנולוגי",
   "All Systems Operational": "כל המערכות תקינות",
 };
