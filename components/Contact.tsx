@@ -49,9 +49,13 @@ export function Contact() {
           </div>
 
           <div className="flex flex-wrap gap-3 mt-4 items-start">
-            {['LinkedIn', 'Twitter', 'Facebook'].map(social => (
-              <a key={social} href="#" className="flex items-center gap-2 bg-brand text-white px-5 py-2.5 rounded-full hover:bg-primary transition-colors text-xs font-light tracking-wide">
-                {social}
+            {[
+              { name: 'LinkedIn', href: 'https://www.linkedin.com/in/ronen-rashty-28955923/' },
+              { name: 'WhatsApp', href: 'https://wa.me/972544274821' },
+              { name: 'Email', href: 'mailto:ronenrer@gmail.com' },
+            ].map(social => (
+              <a key={social.name} href={social.href} className="flex items-center gap-2 bg-brand text-white px-5 py-2.5 rounded-full hover:bg-primary transition-colors text-xs font-light tracking-wide">
+                {social.name}
                 <svg className="rtl:-scale-x-100" width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>

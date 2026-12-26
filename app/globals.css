@@ -61,6 +61,13 @@ body {
   }
 }
 
+/* Headings sit a little tighter than their own tracking class says, for a more condensed look. Not the Anton titles
+   (they set their own spacing) and not Hebrew. Unlayered, so it beats the Tailwind utilities; the tracking class is
+   still read through --tw-tracking, so a heading that is already tight stays the tighter one. */
+:where(h1, h2, h3, h4, h5):not([class*="font-heading"], [dir="rtl"] *) {
+  letter-spacing: calc(var(--tw-tracking, 0em) - 0.015em);
+}
+
 /* Patterns used in more than one place. In the components layer, so a utility on an element still wins */
 @layer components {
   /* small spaced capitals above and beside content */
