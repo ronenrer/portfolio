@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {
   Inter,
+  Inter_Tight,
   Manrope,
   Instrument_Serif,
   Spline_Sans_Mono,
@@ -12,6 +13,12 @@ import "./globals.css";
 // titles, menu and buttons
 const title = Inter({
   variable: "--font-title",
+  subsets: ["latin"],
+});
+
+// the headings: Inter with tighter spacing, so titles look more condensed
+const titleTight = Inter_Tight({
+  variable: "--font-title-tight",
   subsets: ["latin"],
 });
 
@@ -61,7 +68,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${title.variable} ${paragraph.variable} ${display.variable} ${splineMono.variable} ${logo.variable} ${heading.variable} h-full antialiased`}
+      className={`${title.variable} ${titleTight.variable} ${paragraph.variable} ${display.variable} ${splineMono.variable} ${logo.variable} ${heading.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
