@@ -1,0 +1,226 @@
+const DURATION = 1000;
+// the old elements start leaving this long before the wipe sets off, so they have time to swirl out
+const LEAD = 150;
+const STEPS = 24;
+
+// quintic in-out, so the wipe creeps in at first, giving the old elements time to swirl away before it reaches them, sweeps through the middle and settles
+const ease = (t: number) => (t < 0.5 ? 16 * Math.pow(t, 5) : 1 - Math.pow(-2 * t + 2, 5) / 2);
+
+/**
+ * A slanted edge sweeping across the screen: at `t` = 0 nothing of the new page shows, at 1 all of it does.
+ * `flip` runs it from the right instead of the left.
+ */
+const slantOf = (width: number) => width * 0.28;
+const edgeAt = (t: number, width: number) => -slantOf(width) + ease(t) * (width + slantOf(width));
+function wipe(t: number, width: number, height: number, flip: boolean) {
+  const slant = slantOf(width);
+  const edge = edgeAt(t, width);
+  const pts = [
+    [0, 0],
+    [edge + slant, 0],
+    [edge, height],
+    [0, height],
+  ].map(([x, y]) => `${(flip ? width - x : x).toFixed(1)}px ${y}px`);
+  return `polygon(${pts.join(",")})`;
+}
+
+
+// What leaves with the wipe: a few big blocks of the sections on screen (each a layer of its own in the old picture).
+// Dozens of small layers made the transition stutter, so the page is cut into blocks, not into every word.
+type Piece = { el: HTMLElement; name: string; cx: number; cy: number; left: number; top: number; right: number };
+const MAX_PIECES = 12;
+
+/** The blocks of a section's content: its wrapper's children, going down while there is a single wrapper. */
+function blocksOf(section: HTMLElement, visible: (el: HTMLElement) => boolean): HTMLElement[] {
+  let wrap: HTMLElement = section;
+  for (let n = 0; n < 4; n++) {
+    const kids = Array.from(wrap.children).filter((c): c is HTMLElement => c instanceof HTMLElement && visible(c));
+    if (kids.length === 1 && !kids[0].matches("h1,h2,h3,p,img,svg,figure")) wrap = kids[0];
+    else break;
+  }
+  return Array.from(wrap.children).filter((c): c is HTMLElement => c instanceof HTMLElement && visible(c));
+}
+
+/** Give each block of content on screen its own layer in the old picture, so it can leave on its own, apart from the background. */
+function namePieces(): Piece[] {
+  const vh = window.innerHeight;
+  const vw = window.innerWidth;
+  const out: Piece[] = [];
+  const onScreen = (el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    if (r.width < 24 || r.height < 12 || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) return false;
+    if (typeof el.checkVisibility === "function" && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+    return getComputedStyle(el).position !== "fixed";
+  };
+  document.querySelectorAll<HTMLElement>("main section").forEach((section) => {
+    if (section.parentElement?.closest("main section")) return; // only the outer sections
+    if (!onScreen(section)) return;
+    blocksOf(section, onScreen).forEach((c) => {
+      if (out.length >= MAX_PIECES || !(c instanceof HTMLElement) || !onScreen(c)) return;
+      if (c.closest("header, nav, .holder, .logo, .site-menu")) return;
+      const r = c.getBoundingClientRect();
+      const name = `leaving-${out.length}`;
+      c.style.viewTransitionName = name;
+      out.push({ el: c, name, cx: r.left + r.width / 2, cy: r.top + r.height / 2, left: r.left, top: r.top, right: r.right });
+    });
+  });
+  return out;
+}
+
+
+/**
+ * The blocks of the section being opened come in the way the old ones left: from the side the wipe comes from,
+ * twisting a little and fading up, one after the other, so the two pages read as one continuous movement.
+ */
+function swirlIn(id: string, flip: boolean) {
+  requestAnimationFrame(() => {
+    const section = document.getElementById(id);
+    if (!section) return;
+    const vh = window.innerHeight;
+    const W = window.innerWidth;
+    const dir = flip ? -1 : 1;
+    const blocks = blocksOf(section, (el) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 24 && r.height > 12 && r.bottom > 0 && r.top < vh;
+    }).slice(0, MAX_PIECES);
+    blocks.forEach((el, i) => {
+      const turn = (i % 2 ? -1 : 1) * (2 + (i % 5) * 1.2);
+      const lift = Math.sin(i * 1.7) * 26;
+      const frames = Array.from({ length: 9 }, (_, k) => {
+        const t = k / 8;
+        const e = 1 - Math.pow(1 - t, 3); // arrives quickly, settles gently
+        const left = 1 - e;
+        return {
+          transform: `translate(${(-dir * W * 0.2 * left).toFixed(1)}px, ${(Math.sin(left * Math.PI * 1.3) * lift).toFixed(1)}px) rotate(${(-dir * turn * left).toFixed(2)}deg)`,
+          opacity: Math.min(1, e * 1.25),
+          offset: t,
+        };
+      });
+      // each block starts as the wipe's edge reaches it, so the movement is seen as the page is uncovered
+      const r = el.getBoundingClientRect();
+      const reach = flip ? W - r.right : r.left;
+      let tc = 1;
+      for (let k = 0; k <= 200; k++) {
+        if (edgeAt(k / 200, W) + slantOf(W) / 2 >= reach) {
+          tc = k / 200;
+          break;
+        }
+      }
+      const delay = Math.max(0, tc * DURATION - 120) + i * 25;
+      el.animate(frames, { duration: 850, delay, easing: "linear", fill: "backwards" });
+    });
+  });
+}
+
+/** Jump to a scroll position, revealing it with a diagonal wipe instead of scrolling there. */
+export function windowTo(top: number, section?: HTMLElement | null) {
+  const flip = top < window.scrollY; // going back up the page, the wipe comes from the other side
+  // The section's contents stay out of sight while the wipe reveals its background, then are mounted afresh,
+  // so their entrance animations play after the wipe, as if the reader had scrolled there.
+  const replays = !!section && top > 0;
+  let held: HTMLElement[] = [];
+  const jump = () => {
+    window.scrollTo({ top, behavior: "instant" });
+    // lets the menu strip take the new section's colour before the new frame is captured, with no fade
+    document.documentElement.dataset.jump = "1";
+    window.dispatchEvent(new CustomEvent("section-jump", { detail: { section } }));
+    requestAnimationFrame(() => requestAnimationFrame(() => delete document.documentElement.dataset.jump));
+    if (replays && section) {
+      document.documentElement.dataset.wipe = "1";
+      held = Array.from(section.children) as HTMLElement[];
+      held.forEach((el) => (el.style.visibility = "hidden"));
+    }
+  };
+  let replayed = false;
+  const replay = () => {
+    if (replayed) return;
+    replayed = true;
+    delete document.documentElement.dataset.wipe;
+    if (!replays || !section || !held.length) return;
+    (window as unknown as { __sectionReplayAt?: number }).__sectionReplayAt = performance.now();
+    const detail = { id: section.id, handled: false };
+    window.dispatchEvent(new CustomEvent("section-replay", { detail }));
+    // a page that cannot replay just shows what it had
+    if (!detail.handled) held.forEach((el) => (el.style.visibility = ""));
+    held = [];
+    swirlIn(section.id, flip);
+  };
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // browsers without view transitions just jump
+  if (reduce || !("startViewTransition" in document)) {
+    window.scrollTo({ top, behavior: "instant" });
+    window.dispatchEvent(new Event("section-jump"));
+    return;
+  }
+  const pieces = namePieces();
+  const transition = document.startViewTransition(() => {
+    // the old picture has been taken: the names go, so nothing in the new page is paired with them
+    pieces.forEach((p) => (p.el.style.viewTransitionName = ""));
+    jump();
+  });
+  transition.finished.then(replay, replay);
+  transition.ready
+    .then(() => {
+      // the new page is live under the wipe, so its entrances start as the wipe sets off, not after it
+      setTimeout(replay, LEAD);
+      const w = window.innerWidth;
+      const frames = Array.from({ length: STEPS + 1 }, (_, i) => {
+        const t = i / STEPS;
+        return { clipPath: wipe(t, w, window.innerHeight, flip), offset: t };
+      });
+      // the background of the page being left stays put; its elements break away one by one in the direction of the
+      // wipe, twisting as they go like the dots of the swirl, the ones nearest the wipe's start first
+      const dir = flip ? -1 : 1;
+      const W = window.innerWidth;
+      pieces.forEach((p, i) => {
+        // when the wipe's slanted edge first reaches the side of the element it comes from: the element has gone by then,
+        // so it never lies on top of the new page (and there is nothing to clip while it moves)
+        const reach = flip ? W - p.right : p.left;
+        let tc = 1;
+        for (let k = 0; k <= 200; k++) {
+          if (edgeAt(k / 200, W) + slantOf(W) >= reach) {
+            tc = k / 200;
+            break;
+          }
+        }
+        const life = LEAD + Math.min(DURATION * 0.75, Math.max(200, tc * DURATION * 0.95));
+        const turn = (i % 2 ? 1 : -1) * (2 + (i % 5) * 1.2);
+        const lift = Math.sin(i * 1.7) * 26;
+        const frames2 = Array.from({ length: 9 }, (_, k) => {
+          const t = k / 8;
+          const e = t * t * (3 - 2 * t);
+          const swirl = Math.sin(t * Math.PI * 1.3) * lift;
+          return {
+            transform: `translate(${(dir * W * 0.2 * e).toFixed(1)}px, ${swirl.toFixed(1)}px) rotate(${(dir * turn * e).toFixed(2)}deg)`,
+            opacity: Math.max(0, 1 - Math.pow(t, 1.3) * 1.15),
+            offset: t,
+          };
+        });
+        document.documentElement.animate(frames2, {
+          duration: life,
+          easing: "linear",
+          fill: "both",
+          pseudoElement: `::view-transition-old(${p.name})`,
+        });
+      });
+      // linear between keyframes: the easing is already in the frames
+      document.documentElement.animate(frames, {
+        duration: DURATION,
+        delay: LEAD,
+        easing: "linear",
+        fill: "both",
+        pseudoElement: "::view-transition-new(root)",
+      });
+    })
+    // a skipped transition (hidden tab, a second click) has already jumped
+    .catch(() => {});
+}
+
+/** Open the section with this id through the window. False if the page has no such section. */
+export function goToSection(id: string) {
+  const element = document.getElementById(id);
+  if (!element) return false;
+  // land on the section's own top edge: the bar floats over its padding, with none of the previous section showing
+  windowTo(element.getBoundingClientRect().top + window.scrollY, element);
+  return true;
+}

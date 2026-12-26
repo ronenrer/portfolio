@@ -1,0 +1,90 @@
+/* The two hero buttons. On hover a blob of colour pours in from where the
+   pointer entered, and the arrow flies off and comes back round. */
+
+.hero-btn {
+  --bounce: cubic-bezier(0.34, 1.9, 0.5, 1);
+  --fill: #121212;
+  --fill-ink: white;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    scale 450ms var(--bounce),
+    color 250ms 200ms,
+    border-color 300ms;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fill);
+    /* --x and --y are set from the pointer */
+    clip-path: circle(0% at var(--x, 50%) var(--y, 100%));
+    transition: clip-path 700ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  &:focus-visible {
+    color: var(--fill-ink);
+
+    &::before {
+      clip-path: circle(150% at var(--x, 50%) var(--y, 100%));
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--fill-ink);
+
+      &::before {
+        clip-path: circle(150% at var(--x, 50%) var(--y, 100%));
+      }
+
+      .hero-btn__arrow svg {
+        animation-name: arrow-loop;
+        animation-duration: 550ms;
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+      }
+    }
+  }
+
+  &:active {
+    scale: 0.94;
+  }
+
+  /* clips the arrow while it is away */
+  .hero-btn__arrow {
+    display: flex;
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &:hover,
+    &:active {
+      scale: none;
+    }
+
+    &::before {
+      transition: none;
+    }
+
+    &:hover .hero-btn__arrow svg {
+      animation-name: none;
+    }
+  }
+}
+
+/* out through the top right corner, back in from the bottom left */
+@keyframes arrow-loop {
+  45% {
+    translate: 100% -100%;
+  }
+  46% {
+    opacity: 0;
+    translate: -100% 100%;
+  }
+  47% {
+    opacity: 1;
+  }
+}

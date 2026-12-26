@@ -1,0 +1,23 @@
+/* What Hebrew needs on top of the shared styles */
+[lang="he"] {
+  font-family: var(--font-title), system-ui, sans-serif;
+
+  /* tight and wide tracking are both wrong for Hebrew letters */
+  * {
+    letter-spacing: normal !important;
+  }
+
+  /* Hebrew has no italic and no matching serif, so the accent words are the page's own face and
+     weight, told apart by their colour alone */
+  .accent {
+    font-family: inherit;
+    font-size: 1em;
+    font-style: normal;
+    font-weight: inherit;
+  }
+
+  .font-display {
+    font-family: var(--font-title), system-ui, sans-serif;
+    font-style: normal;
+  }
+}

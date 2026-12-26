@@ -1,0 +1,632 @@
+"use client";
+
+import { useT } from "@/components/Locale";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, animate, easeInOut, motion, useMotionValue, useReducedMotion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { TitleAnimation } from "@/components/TitleAnimation";
+import { portfolioAssets } from "@/lib/portfolio-assets";
+import "./work-cards.css";
+
+export type StackProject = {
+  title: string;
+  tag: string;
+  bg: string;
+  /** the card's background turns from `bg` into this while the work heading scrolls out of view */
+  bgTo?: string;
+  fg: string;
+  /** the paragraph's own colour, when it should differ from `fg` */
+  textColor?: string;
+  description: string;
+  href?: string;
+  images: Img[];
+};
+
+type Img = { src: string; group?: Img[]; rounded?: boolean; webp1x?: string; webp2x?: string; alt: string; narrow?: boolean; only?: "desktop" | "mobile"; scroll?: { header: string; body: string; bottom?: string } };
+
+export const PROJECTS: StackProject[] = [
+  {
+    title: "Boosty",
+    tag: "AI Orchestration & UI",
+    bg: "#b9d2d6",
+    fg: "#121212",
+    description:
+      "AI orchestration with a clear interface on top, built to make a complex workflow feel simple to run.",
+    href: "https://boosty.ai/",
+    images: [
+      { src: "/assets/boosty-hero.webp", alt: "Boosty home page" },
+      { src: "/assets/boosty-1.webp", alt: "Boosty system, seven worlds" },
+      { src: "/assets/boosty-2.webp", alt: "Boosty exceptions that go unnoticed" },
+      { src: "/assets/boosty-4.webp", alt: "Boosty stats, testimonials and clients" },
+      {
+        src: portfolioAssets.boostiPage1.fallback,
+        webp1x: portfolioAssets.boostiPage1.webp1x,
+        webp2x: portfolioAssets.boostiPage1.webp2x,
+        alt: "Boosty dashboard",
+      },
+      {
+        src: portfolioAssets.boostiPage3.fallback,
+        webp1x: portfolioAssets.boostiPage3.webp1x,
+        webp2x: portfolioAssets.boostiPage3.webp2x,
+        alt: "Boosty product page",
+      },
+      {
+        src: portfolioAssets.boostiPage5.fallback,
+        webp1x: portfolioAssets.boostiPage5.webp1x,
+        webp2x: portfolioAssets.boostiPage5.webp2x,
+        alt: "Boosty tasks table",
+      },
+    ],
+  },
+  {
+    title: "Regulus",
+    tag: "Development & Strategy",
+    bg: "#78cc82",
+    fg: "#121212",
+    description:
+      "Product development and strategy, from the first idea through to a working, well-structured interface.",
+    href: "https://regulus.com",
+    images: [
+      { src: "/assets/regulus-s1.webp", alt: "Regulus website, screen 1", only: "desktop" },
+      { src: "/assets/regulus-s2.webp", alt: "Regulus website, screen 2", only: "desktop" },
+      { src: "/assets/regulus-s3.webp", alt: "Regulus website, screen 3", only: "desktop" },
+      { src: "/assets/regulus-s4.webp", alt: "Regulus website, screen 4", only: "desktop" },
+      { src: "/assets/regulus-s7.webp", alt: "Regulus website, screen 7", only: "desktop" },
+      { src: "/assets/regulus-s6.webp", alt: "Regulus website, screen 6", only: "desktop" },
+      { src: "/assets/regulus-m1.webp", alt: "Regulus website on mobile, screen 1", only: "mobile" },
+      { src: "/assets/regulus-m2.webp", alt: "Regulus website on mobile, screen 2", only: "mobile" },
+      { src: "/assets/regulus-m3.webp", alt: "Regulus website on mobile, screen 3", only: "mobile" },
+      { src: "/assets/regulus-m4.webp", alt: "Regulus website on mobile, screen 4", only: "mobile" },
+      { src: "/assets/regulus-m5.webp", alt: "Regulus website on mobile, screen 5", only: "mobile" },
+      { src: "/assets/regulus-m6.webp", alt: "Regulus website on mobile, screen 6", only: "mobile" },
+      { src: "/assets/regulus-m7.webp", alt: "Regulus website on mobile, screen 7", only: "mobile" },
+    ],
+  },
+  {
+    title: "A.C.I",
+    tag: "Interactive Design",
+    bg: "#ec6a5d",
+    fg: "#121212",
+    description:
+      "Website design for the national organization representing crafts and industry in Israel.",
+    href: "https://aci.org.il",
+    images: [
+      { src: "/assets/union-crafts-2.webp", alt: "Union of Crafts and Industry website" },
+      { src: "/assets/union-crafts-3.webp", alt: "Union of Crafts and Industry website, professional library and sectors" },
+      { src: "/assets/union-crafts-4.webp", alt: "Union of Crafts and Industry website, about page" },
+      { src: "/assets/union-crafts-5.webp", alt: "Union of Crafts and Industry website, history and vision" },
+      { src: portfolioAssets.unionCraftsMobile, alt: "Union of Crafts and Industry on mobile", narrow: true, only: "mobile" },
+    ],
+  },
+  {
+    title: "Amutat Yam",
+    tag: "Community Website",
+    bg: "#1b2f74",
+    fg: "#f6f1ea",
+    description:
+      "A website for the naval veterans' association: its events, culture and learning, with a clear way in for every visitor.",
+    href: "https://amutayam.org.il",
+    images: [
+      { src: "/assets/heil-hayam-1.webp", alt: "Amutat Yam website, home page" },
+      { src: "/assets/heil-hayam-2.webp", alt: "Amutat Yam website, news and magazine" },
+      { src: "/assets/heil-hayam-3.webp", alt: "Amutat Yam website, horizons and join us" },
+      { src: "/assets/heil-hayam-4.webp", alt: "Amutat Yam website, historical background" },
+    ],
+  },
+  {
+    title: "Alma",
+    tag: "Community Platform",
+    bg: "#1f1f1f",
+    fg: "#f6f1ea",
+    description:
+      "A community platform for culture and learning, with a clear way in for every visitor.",
+    href: "https://alma.org.il/",
+    images: [
+      { src: "/assets/alma-0.webp", alt: "Alma website, home page" },
+      { src: "/assets/alma-learning-full.webp", alt: "Alma website, learning page" },
+      { src: "/assets/alma-about-full.webp", alt: "Alma website, about page" },
+      { src: "/assets/alma-culture-full.webp", alt: "Alma website, culture page" },
+      { src: portfolioAssets.almaMobile, alt: "Alma on mobile", narrow: true, only: "mobile" },
+    ],
+  },
+  {
+    title: "Pilates Nachmani",
+    tag: "Website Design",
+    bg: "#d98e7e",
+    fg: "#1f1a18",
+    description:
+      "A website for a personal Pilates studio in Tel Aviv: classes, training courses and a simple way to book a first session.",
+    href: "https://pilatestelaviv.co.il/",
+    images: [
+      { src: "/assets/pilates-1.webp", alt: "Pilates Nachmani website, home page" },
+      { src: "/assets/pilates-2.webp", alt: "Pilates Nachmani website, first session and six ways to work together" },
+      { src: "/assets/pilates-3.webp", alt: "Pilates Nachmani website, professional track and instructor courses" },
+      { src: "/assets/pilates-4.webp", alt: "Pilates Nachmani website, student testimonials" },
+    ],
+  },
+  {
+    title: "Floe",
+    tag: "Product Design & Development",
+    bg: "#d5f5ef",
+    fg: "#0f5f58",
+    textColor: "#1a1a1a",
+    description:
+      "A family budget app with voice entry, cash-flow forecasting, daily and weekly insights, and automatic sync with bank accounts, credit cards and email.",
+    images: [
+      {
+        src: "/assets/floe-5.webp",
+        alt: "Floe app, the main screen with surplus, spending and income",
+        group: [
+          { src: "/assets/floe-5.webp", alt: "Floe app, the main screen: surplus, spending, income, forecast and latest transactions", rounded: true, scroll: { header: "/assets/floe-5-header.webp", body: "/assets/floe-5-body.webp", bottom: "/assets/floe-5-bottom.webp" } },
+          { src: "/assets/floe-1.webp", alt: "Floe app, adding a transaction by voice or text", rounded: true },
+          { src: "/assets/floe-2.webp", alt: "Floe app, spending by category, a category opened to its subcategories", rounded: true },
+        ],
+      },
+      {
+        src: "/assets/floe-3.webp",
+        alt: "Floe app, budget editor, expected payments and settings",
+        group: [
+          { src: "/assets/floe-7.webp", alt: "Floe app, recurring income and expenses recorded automatically each month", rounded: true },
+          { src: "/assets/floe-8.webp", alt: "Floe app, a category compared with previous months", rounded: true },
+          { src: "/assets/floe-9.webp", alt: "Floe app, spending by payment method with a chart", rounded: true },
+        ],
+      },
+    ],
+  },
+];
+
+// Scroll length (in screens) of each card-to-card transition, and of the final fade-out.
+// A longer transition = slower, smoother slide + scale.
+// Per card (in screens of scroll): the next card slides in over SLIDE, and before that the card's own
+// content scrolls (PAN), so a card is only covered once its inner scroll is finished.
+const STEP = 2.2;
+const SLIDE = 1;
+export const PAN = STEP - SLIDE;
+export const OUTRO = PAN + 0.8;
+
+function Pic({ image, onPick, zoomable, className = "block w-full" }: { image: Img; onPick?: (i: Img) => void; zoomable?: boolean; className?: string }) {
+  if (image.scroll) {
+    // A phone screen that scrolls inside its own frame: sticky header, tall body, and the reminder bubbles
+    // and add button pinned over the bottom
+    return (
+      <div
+        className={`${className} relative overflow-hidden bg-white shadow-xl rounded-[10px]`}
+        style={{ aspectRatio: "780 / 1688" }}
+      >
+        <div
+          className="absolute inset-0 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          role="region"
+          aria-label={image.alt}
+          tabIndex={0}
+        >
+          <img src={image.scroll.header} alt="" draggable={false} className="sticky top-0 z-10 block h-auto w-full" />
+          <img src={image.scroll.body} alt={image.alt} draggable={false} className="block h-auto w-full" />
+        </div>
+        {image.scroll.bottom && (
+          <img src={image.scroll.bottom} alt="" draggable={false} className="pointer-events-none absolute inset-x-0 bottom-0 z-20 block h-auto w-full" />
+        )}
+      </div>
+    );
+  }
+  return (
+    <picture
+      className={`${className} ${
+        image.only === "desktop" ? "hidden md:block" : image.only === "mobile" ? "md:hidden" : ""
+      }`}
+    >
+      {image.webp1x && image.webp2x && <source type="image/webp" srcSet={`${image.webp1x} 1x, ${image.webp2x} 2x`} />}
+      <img
+        src={image.src}
+        alt={image.alt}
+        draggable={false}
+        onClick={onPick ? () => onPick(image) : undefined}
+        className={`block h-auto w-full shadow-xl rounded-[10px] ${zoomable ? "md:cursor-zoom-in" : ""}`}
+      />
+    </picture>
+  );
+}
+
+function Column({ images, onPick, zoomable }: { images: Img[]; onPick?: (i: Img) => void; zoomable?: boolean }) {
+  return (
+    <>
+      {images.map((image) =>
+        image.group ? (
+          // A slide made of several screens, side by side (on mobile these projects use the swipe row in ScrollShot)
+          <div key={image.src} className="mx-auto grid w-full grid-cols-3 gap-5">
+            {image.group.map((g) => (
+              <Pic key={g.src} image={g} onPick={onPick} zoomable={zoomable} />
+            ))}
+          </div>
+        ) : (
+          <Pic
+            key={image.src}
+            image={image}
+            onPick={onPick}
+            zoomable={zoomable}
+            className={image.narrow ? "mx-auto block w-[40%]" : "block w-full"}
+          />
+        ),
+      )}
+    </>
+  );
+}
+
+/** A frame that pans its stack of images vertically with the card's scroll progress. */
+function PanFrame({
+  images,
+  pan,
+  reduce,
+  className,
+  onPick,
+  zoomable,
+}: {
+  images: Img[];
+  pan: MotionValue<number>;
+  reduce: boolean;
+  className: string;
+  onPick?: (i: Img) => void;
+  zoomable?: boolean;
+}) {
+  const frame = useRef<HTMLDivElement>(null);
+  const col = useRef<HTMLDivElement>(null);
+  const version = useMotionValue(0);
+  // How far the column has to travel: the whole stack scrolls as one page, at an even pace,
+  // with no pause or snap between slides.
+  const travel = useRef(0);
+  const y = useTransform([pan, version], ([p]: number[]) =>
+    reduce ? 0 : -Math.min(1, Math.max(0, p)) * travel.current,
+  );
+
+  useEffect(() => {
+    const measure = () => {
+      if (!col.current) return;
+      travel.current = Math.max(0, col.current.offsetHeight - (frame.current?.clientHeight ?? 0));
+      version.set(version.get() + 1);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (frame.current) ro.observe(frame.current);
+    if (col.current) ro.observe(col.current);
+    return () => ro.disconnect();
+  }, [version]);
+
+  return (
+    <div ref={frame} className={className}>
+      <motion.div ref={col} style={{ y, willChange: "transform" }} className="relative flex flex-col gap-3">
+        <Column images={images} onPick={onPick} zoomable={zoomable} />
+      </motion.div>
+    </div>
+  );
+}
+
+/** Mobile: the phone screens slide sideways as the page scrolls, each held at the left edge before the next glides in. */
+function PhoneRow({ phones, pan, reduce }: { phones: Img[]; pan: MotionValue<number>; reduce: boolean }) {
+  const box = useRef<HTMLDivElement>(null);
+  const row = useRef<HTMLDivElement>(null);
+  const version = useMotionValue(0);
+  const x = useTransform([pan, version], ([p]: number[]) => {
+    const first = row.current?.children[0] as HTMLElement | undefined;
+    const second = row.current?.children[1] as HTMLElement | undefined;
+    const W = box.current?.clientWidth ?? 0;
+    if (!first || !second || reduce) return 0;
+    const stride = second.offsetLeft - first.offsetLeft;
+    const t = Math.min(1, Math.max(0, p)) * (phones.length - 1);
+    const i = Math.min(phones.length - 2, Math.floor(t));
+    const g = Math.min(1, Math.max(0, ((t - i) - 0.5) / 0.5));
+    const idx = Math.min(phones.length - 1, i + g * g * (3 - 2 * g));
+    // left-aligned (no gap before the first screen); the last one stops at the right edge
+    const rowW = row.current?.scrollWidth ?? 0;
+    return Math.max(W - rowW, -idx * stride);
+  });
+
+  useEffect(() => {
+    const ro = new ResizeObserver(() => version.set(version.get() + 1));
+    if (box.current) ro.observe(box.current);
+    return () => ro.disconnect();
+  }, [version]);
+
+  return (
+    <div ref={box} dir="ltr" className="flex h-[56vh] w-full items-center overflow-hidden md:hidden">
+      <motion.div ref={row} style={{ x, willChange: "transform" }} className="flex shrink-0 items-center gap-4">
+        {phones.map((g) => (
+          <Pic key={g.src} image={g} className="block w-[calc(52vh*0.462)] max-w-[64vw] shrink-0" />
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+
+export function ScrollShot({
+  images,
+  progress,
+  index,
+  total,
+  reduce,
+  zoomed,
+  setZoomed,
+  bg,
+}: {
+  bg: MotionValue<string>;
+  images: Img[];
+  zoomed: boolean;
+  setZoomed: (z: boolean) => void;
+  progress: MotionValue<number>;
+  index: number;
+  total: number;
+  reduce: boolean;
+}) {
+  const R = (total - 1) * STEP + OUTRO;
+  const from = (index * STEP) / R;
+  const to = (index * STEP + PAN) / R;
+  // eased, so the screens start and stop gently as the card scrolls through them
+  const pan = useTransform(progress, [from, to], [0, 1], { clamp: true, ease: easeInOut });
+
+  useEffect(() => {
+    if (!zoomed) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setZoomed(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [zoomed, setZoomed]);
+
+  // Projects made of phone screens (image groups) swipe sideways on mobile
+  const phones = images.some((i) => i.group) ? images.flatMap((i) => i.group ?? []) : null;
+
+  return (
+    <>
+      {phones && <PhoneRow phones={phones} pan={pan} reduce={reduce} />}
+      <PanFrame
+        images={images}
+        pan={pan}
+        reduce={reduce}
+        zoomable
+        // Zoom is desktop-only (md breakpoint and up); on phones the image just scrolls with the card.
+        onPick={() => window.matchMedia("(min-width: 768px)").matches && setZoomed(true)}
+        className={`w-full [clip-path:inset(0_-4rem)] md:h-full ${phones ? "hidden md:block" : "h-[40vh]"}`}
+      />
+      <AnimatePresence>
+        {zoomed && (
+          // Fills the card's content area below the title (the grid is the positioned ancestor) and
+          // keeps scrolling vertically with the card, just larger.
+          <motion.div
+            key="zoom"
+            role="dialog"
+            onClick={() => setZoomed(false)}
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.98 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0 z-50 cursor-zoom-out p-2 md:p-3"
+            style={{ background: bg }}
+          >
+            <PanFrame images={images} pan={pan} reduce={reduce} className="h-full w-full [clip-path:inset(0_-4rem)]" />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
+
+function Panel({
+  project,
+  index,
+  total,
+  progress,
+  headingOut,
+  reduce,
+  nav,
+}: {
+  /** steps to the next or previous project, or back to the project list */
+  nav?: { step: (dir: number) => void; close: () => void };
+  project: StackProject;
+  headingOut: MotionValue<number>;
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+  reduce: boolean;
+}) {
+  const t = useT();
+  const [zoomed, setZoomed] = useState(false);
+  const last = index === total - 1;
+  const R = (total - 1) * STEP + OUTRO; // total scroll length in screens
+  // this card slides up over the previous one during [ index*STEP - SLIDE, index*STEP ], after that card has finished its inner scroll
+  const inStart = Math.max(0, index * STEP - SLIDE) / R;
+  const inEnd = Math.max(1e-6, index * STEP) / R;
+  const slideY = useTransform(progress, [inStart, inEnd], ["100%", "0%"]);
+  // and is scaled/tilted back while the next one slides over it (the last one while it fades)
+  const a = (index * STEP + PAN) / R;
+  const b = last ? 1 : ((index + 1) * STEP) / R;
+  const bg = useTransform(headingOut, [0, 1], [project.bg, project.bgTo ?? project.bg]);
+  const scale = useTransform(progress, [a, b], [1, last ? 0.82 : 0.88]);
+  // on its way out a card tilts back; in the project view it also blurs
+  const fx = !!nav; // project view (v4, he)
+  const first = true;
+  const keys = first ? [a, b] : [inStart, inEnd, a, b];
+  const pick = (inV: number, outV: number) => (first ? [0, outV] : [inV, 0, 0, outV]);
+  const rotateX = useTransform(progress, keys, pick(16, 16));
+  const rotate = useTransform(progress, keys, pick(3.2, 3.2));
+  const blurPx = useTransform(progress, keys, pick(0, last || !fx ? 0 : 5));
+  const blur = useTransform(blurPx, (v) => `blur(${v}px)`);
+  // Once the next card has slid fully over this one, this card is hidden so it can't peek out around
+  // the edges of the full-screen card above it. The last card is handled by the group fade.
+  const fadeFrom = Math.max(a, b - 0.3 / R);
+  const cardOpacity = useTransform(progress, [fadeFrom, b], [1, 0]);
+
+  return (
+    <motion.div
+      className="card-slot"
+      style={{
+        y: index === 0 ? "0%" : slideY,
+        opacity: last ? 1 : cardOpacity,
+        perspective: 1200,
+        willChange: "transform",
+      }}
+    >
+      <motion.div
+        style={{
+          background: bg,
+          color: project.fg,
+          scale: reduce ? 1 : scale,
+          rotateX: reduce ? 0 : rotateX,
+          rotate: reduce ? 0 : rotate,
+          filter: reduce ? "none" : blur,
+          transformOrigin: "50% 100%",
+          willChange: "transform",
+        }}
+        className="card"
+        data-zoomed={zoomed || undefined}
+        data-long={t(project.title).length > 18 || undefined}
+      >
+        <div className="head">
+          <div className="head-end">
+            {nav && (
+              <nav className="work-nav" aria-label="Projects">
+                <button type="button" onClick={() => nav.step(-1)} disabled={index === 0} aria-label="Previous project">
+                  <svg viewBox="0 0 24 24" aria-hidden><path d="M19 12H5m6-6-6 6 6 6" /></svg>
+                </button>
+                <button type="button" onClick={() => nav.step(1)} disabled={last} aria-label="Next project">
+                  <svg viewBox="0 0 24 24" aria-hidden><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                </button>
+                <button type="button" onClick={nav.close} aria-label={t("All projects")} title={t("All projects")}>
+                  <svg viewBox="0 0 24 24" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg>
+                </button>
+              </nav>
+            )}
+          </div>
+        </div>
+
+        <div className="body">
+          <div className="text">
+            <div>
+              <p className="label">
+                {t(project.tag)}
+              </p>
+              <h3>{t(project.title)}</h3>
+            </div>
+            <div>
+              <p style={project.textColor ? { color: project.textColor } : undefined}>{t(project.description)}</p>
+              {project.href && (
+                <a
+                  href={project.href}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="label"
+                >
+                  {t("Visit site")} <span aria-hidden>↗</span>
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div className="shot">
+            <ScrollShot
+              images={project.images}
+              progress={progress}
+              index={index}
+              total={total}
+              reduce={reduce}
+              zoomed={zoomed}
+              setZoomed={setZoomed}
+              bg={bg}
+            />
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/**
+ * The pinned stack of project cards. `compact` shows the cards at once and `startAt` scrolls to that project on mount, which is how
+ * the project list (WorkAccordion) opens it; `onClose` then adds a bar to step between projects or go back to the list.
+ */
+export function ProjectsStack({ compact, startAt = 0, onClose }: { onProjectClick?: unknown; compact?: boolean; startAt?: number; onClose?: (index: number) => void } = {}) {
+  const t = useT();
+  const ref = useRef<HTMLElement>(null);
+  const reduce = !!useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  // 0 as the heading starts to leave the top of the screen, 1 once it has gone
+  const headingRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: headingOut } = useScroll({ target: headingRef, offset: ["start start", "end start"] });
+
+  const R = (PROJECTS.length - 1) * STEP + OUTRO;
+  // After the cards have faded there is one more screen of scrolling: the next section rises up
+  // into place during it (it is pulled under the stack with a negative margin), so it lands at the top
+  // as soon as the work has faded out, with no dead space and no overlap.
+  const TAIL = 0.6;
+  const scaled = useTransform(scrollYProgress, (v) => Math.min(1, (v * (R + TAIL)) / R));
+  // Smooth out stepped wheel/trackpad scrolling so the transforms glide.
+  const progress = useSpring(scaled, { stiffness: 140, damping: 26, mass: 0.4, restDelta: 0.0001 });
+
+  const fadeStart = ((PROJECTS.length - 1) * STEP + PAN + 0.2) / R;
+  const groupOpacity = useTransform(progress, [fadeStart, 1], [1, 0]);
+  const groupPointer = useTransform(progress, (v) => (v > 0.98 ? "none" : "auto"));
+  // The cards ride up from the bottom edge only once the title has finished, whether it was scrolled in or replayed after a menu jump
+  const titleDone = useMotionValue(0);
+  const [entered, setEntered] = useState(!!compact);
+  useMotionValueEvent(titleDone, "change", (v) => {
+    if (compact) return; // opened from the project list: the cards are there from the start
+    if (v >= 0.97) setEntered(true);
+    else if (v < 0.6) setEntered(false); // the title has gone back out, so the cards go and come in again next time
+  });
+  const replayIn = useMotionValue(reduce || compact ? 1 : 0);
+  const replayY = useTransform(replayIn, [0, 1], ["100vh", "0vh"]);
+  useEffect(() => {
+    if (reduce) return;
+    if (!entered) {
+      replayIn.set(0);
+      return;
+    }
+    const c = animate(replayIn, 1, { duration: 0.9, ease: [0.33, 0, 0.2, 1] });
+    return () => c.stop();
+  }, [entered, reduce, replayIn]);
+
+  const stackTop = () => (ref.current?.getBoundingClientRect().top ?? 0) + window.scrollY;
+  const goTo = (i: number, instant?: boolean) =>
+    window.scrollTo({ top: stackTop() + i * STEP * window.innerHeight, behavior: instant || reduce ? "instant" : "smooth" });
+  useEffect(() => {
+    if (!compact) return;
+    // the list has just been replaced by the stack: land on the chosen project
+    const id = requestAnimationFrame(() => {
+      goTo(startAt, true);
+      // the spring that smooths the scroll starts at 0, so without this it would glide through every card before it
+      progress.jump((startAt * STEP) / R);
+    });
+    return () => cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return (
+    <section id="work" className="relative left-1/2 flex w-screen max-w-[100vw] -translate-x-1/2 flex-col bg-[#f2f2f0] rtl:left-auto rtl:right-1/2 rtl:translate-x-1/2">
+      <div ref={headingRef} className="relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2 rtl:left-auto rtl:right-1/2 rtl:translate-x-1/2 px-6 pb-12 pt-20 text-[#121212] md:px-12 md:pb-20 md:pt-32">
+        <TitleAnimation
+          progressOut={titleDone}
+          className="mx-auto max-w-4xl text-center text-4xl font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-7xl"
+          parts={[
+            { text: t("Different clients.") },
+            { text: "\n" },
+            { text: t("Same obsession with details."), className: "accent text-brand" },
+          ]}
+        />
+      </div>
+      <motion.section
+        ref={ref}
+        id="work-stack"
+        style={{ opacity: groupOpacity, pointerEvents: groupPointer, height: `${(R + TAIL + 1) * 100}vh` }}
+        className="relative left-1/2 z-30 -mb-[100vh] w-screen max-w-[100vw] -translate-x-1/2 rtl:left-auto rtl:right-1/2 rtl:translate-x-1/2"
+      >
+        <motion.div style={{ y: replayY }} className="sticky top-0 h-screen overflow-hidden">
+          {PROJECTS.map((p, i) => (
+            <Panel
+              key={p.title}
+              project={p}
+              index={i}
+              total={PROJECTS.length}
+              progress={progress}
+              headingOut={headingOut}
+              reduce={reduce}
+              nav={onClose ? { step: (d) => goTo(i + d), close: () => onClose(i) } : undefined}
+            />
+          ))}
+        </motion.div>
+      </motion.section>
+    </section>
+  );
+}

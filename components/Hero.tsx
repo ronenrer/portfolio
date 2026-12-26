@@ -1,0 +1,246 @@
+"use client";
+
+import { useT } from "@/components/Locale";
+import { type PointerEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { HeroDots } from "@/components/HeroDots";
+import { HeroLetters } from "@/components/HeroLetters";
+import { HeroPhoneBackdrop } from "@/components/HeroPhoneBackdrop";
+import { HeroPhoneMockup } from "@/components/HeroPhoneMockup";
+import { HERO_SERVICES } from "@/lib/hero-copy";
+import { goToSection } from "@/lib/window-to";
+
+import "./hero-button.css";
+
+const DOTS_CYCLE = ["r"] as const;
+
+/** The hero illustration: the line-art portrait behind the phone (default), or ?hero=dots for the dotted R */
+function useDotsHero(): boolean {
+  return useSyncExternalStore(
+    () => () => {},
+    () => new URLSearchParams(window.location.search).get("hero") === "dots",
+    () => false,
+  );
+}
+
+/** Premium ease — slow start, soft settle (UMANO-style) */
+const HERO_EASE = [0.22, 1, 0.36, 1] as const;
+
+function useIsLgUp() {
+  const [isLg, setIsLg] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsLg(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  return isLg;
+}
+
+/** `letters` shows only the dotted R and E pushing each other across the screen. `dots` swaps the line-art portrait for the animated dotted R (also reachable with ?hero=dots) */
+/** The hover colour pours out of the point where the pointer came in, and drains towards where it left. */
+function pourFrom(e: PointerEvent<HTMLElement>) {
+  const el = e.currentTarget;
+  const box = el.getBoundingClientRect();
+  el.style.setProperty("--x", `${((e.clientX - box.left) / box.width) * 100}%`);
+  el.style.setProperty("--y", `${((e.clientY - box.top) / box.height) * 100}%`);
+}
+
+export function Hero({ dots = false, letters = false }: { dots?: boolean; letters?: boolean } = {}) {
+  const t = useT();
+  const heroRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+  const urlDots = useDotsHero();
+  const dotsHero = !letters && (urlDots || dots);
+  const isLg = useIsLgUp();
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end end"],
+  });
+
+  // 0 → 1 while the hero is still pinned, so the illustration is on screen as it undoes itself.
+  const heroExit = useTransform(scrollYProgress, [0.05, 0.85], [0, 1]);
+
+  // Phone stays largely pinned (UMANO-style) — the screen content scrolls instead.
+  const phoneYDesktop = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reduceMotion ? ["0%", "0%"] : ["0%", "4%"]
+  );
+
+  const phoneYMobile = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reduceMotion ? ["0%", "0%"] : ["0%", "6%"]
+  );
+
+  // Backward tilt straightens to flat as the section scrolls.
+  const phoneTilt = useTransform(
+    scrollYProgress,
+    [0, 0.85],
+    reduceMotion ? [0, 0] : [16, 5]
+  );
+
+  return (
+    <section
+      ref={heroRef}
+      id="hero"
+      // the line portrait is undone while the hero is held still; the dotted R swirls away as the page moves
+      className={`relative ${dotsHero ? "min-h-[125vh] sm:min-h-[120vh] lg:min-h-[115vh]" : "min-h-[200vh]"}`}
+    >
+      {/* Sticky viewport — bottom clips phone until scroll reveals it */}
+      <div className="sticky top-0 h-[100dvh] min-h-screen overflow-hidden">
+        <motion.div
+          className="absolute inset-0"
+          animate={{ backgroundColor: ["#f45151", "#ff2e2e", "#e5202e", "#f45151"] }}
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          aria-hidden="true"
+        />
+
+        {dotsHero && <HeroDots cycle={DOTS_CYCLE} />}
+        {letters && <HeroLetters />}
+
+        <div className="absolute inset-0 z-10 mx-auto flex h-full w-full max-w-7xl flex-col px-6 max-lg:pt-8 max-lg:justify-between max-lg:pb-6 md:px-12 md:pt-3.5 lg:justify-center lg:px-20 lg:pt-0 lg:pb-0 xl:px-24">
+          <div className="flex w-full flex-col max-lg:h-full max-lg:justify-between max-lg:gap-6 lg:flex-row lg:items-center lg:gap-14 xl:gap-20">
+            <div className="flex w-full shrink-0 flex-col lg:max-w-xl lg:flex-1 lg:translate-y-24">
+              <h1 className="font-bold tracking-tighter text-white">
+                <span className="block overflow-hidden pb-[0.06em] text-6xl leading-[0.9] sm:text-7xl lg:text-8xl">
+                  <motion.span
+                    className="block"
+                    initial={reduceMotion ? false : { y: "110%" }}
+                    animate={{ y: "0%" }}
+                    transition={{ duration: 1, delay: 0.1, ease: HERO_EASE }}
+                  >
+                    <bdi dir="ltr">RER.</bdi>
+                  </motion.span>
+                </span>
+                <span className="mt-2 block text-4xl leading-[0.95] text-white/50 sm:text-5xl lg:mt-3 lg:text-6xl xl:text-7xl">
+                  {["Think fluid", "build solid."].map((line, i) => (
+                    <span key={line} className="block overflow-hidden pb-[0.08em]">
+                      <motion.span
+                        className="block"
+                        initial={reduceMotion ? false : { y: "110%" }}
+                        animate={{ y: "0%" }}
+                        transition={{ duration: 1, delay: 0.3 + i * 0.15, ease: HERO_EASE }}
+                      >
+                        {t(line)}
+                      </motion.span>
+                    </span>
+                  ))}
+                </span>
+              </h1>
+
+              <div className="mt-5 flex flex-col items-start gap-9">
+                <ul className="flex flex-wrap gap-x-3 font-[family-name:var(--font-condensed)] text-2xl font-bold leading-[1.05] tracking-[-0.04em] text-white/70 md:text-3xl rtl:text-2xl! rtl:md:text-2xl!">
+                  {HERO_SERVICES.map((item, i) => (
+                    <motion.li
+                      key={item}
+                      initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.8, delay: 0.8 + i * 0.2, ease: HERO_EASE }}
+                    >
+                      {t(item)}
+                    </motion.li>
+                  ))}
+                </ul>
+
+                <motion.div
+                  initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 1.5, ease: HERO_EASE }}
+                >
+                <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => goToSection("contact")}
+                  onPointerEnter={pourFrom}
+                  onPointerLeave={pourFrom}
+                  className="hero-btn inline-flex w-auto items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-medium text-black"
+                >
+                  <span>{t("Let's talk")}</span>
+                  <span className="hero-btn__arrow rtl:-scale-x-100">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => goToSection("work")}
+                  onPointerEnter={pourFrom}
+                  onPointerLeave={pourFrom}
+                  className="hero-btn inline-flex w-auto items-center gap-3 rounded-full border border-white/30 bg-white/10 backdrop-blur-[1px] px-6 py-3.5 text-sm font-medium text-white"
+                >
+                  <span>{t("View Work")}</span>
+                  <span className="hero-btn__arrow rtl:-scale-x-100">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </button>
+                </div>
+                </motion.div>
+              </div>
+            </div>
+
+            {/* Graphic backdrop + phone — animate independently */}
+            <div className="relative mx-auto h-[min(460px,64vh)] w-[min(340px,90vw)] shrink-0 max-lg:mt-auto max-lg:mb-12 max-lg:h-[min(400px,54vh)] max-lg:w-[min(320px,88vw)] lg:ms-auto lg:mt-0">
+              {!dotsHero && !letters && (
+                <motion.div
+                  className="absolute inset-0 z-0"
+                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92, y: 40 }}
+                  animate={reduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+                  transition={{ type: "tween", duration: 1.3, delay: 0.1, ease: HERO_EASE }}
+                >
+                  <HeroPhoneBackdrop exit={heroExit} />
+                </motion.div>
+              )}
+
+              {/* Phone — enters after the illustration */}
+              <motion.div
+                className="relative z-10 ms-auto -me-6 mt-10 w-[min(300px,84vw)] lg:-me-14 lg:mt-12"
+                initial={
+                  reduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: isLg ? 220 : 360 }
+                }
+                animate={
+                  reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
+                }
+                transition={{
+                  type: "tween",
+                  duration: isLg ? 1.35 : 1.25,
+                  delay: isLg ? 0.7 : 0.6,
+                  ease: HERO_EASE,
+                }}
+              >
+                <motion.div
+                  className="[perspective:1400px]"
+                  style={{ y: isLg ? phoneYDesktop : phoneYMobile }}
+                >
+                  <motion.div
+                    className="[transform-style:preserve-3d]"
+                    style={{ rotateX: phoneTilt }}
+                  >
+                    <HeroPhoneMockup />
+                  </motion.div>
+                </motion.div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          className="absolute bottom-0 left-0 right-0 z-10 h-px bg-white/20"
+          aria-hidden="true"
+        />
+      </div>
+    </section>
+  );
+}

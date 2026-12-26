@@ -1,0 +1,239 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+export function HeroPhoneBackdrop() {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <div
+      className="pointer-events-none absolute -inset-x-16 -inset-y-12 z-0 sm:-inset-x-20 sm:-inset-y-16"
+      aria-hidden="true"
+    >
+      {/* Ambient glow layers — animate independently */}
+      <motion.div
+        className="absolute left-1/2 top-[38%] h-[280px] w-[280px] -translate-x-1/2 rounded-full bg-white/20 blur-[80px]"
+        initial={{ opacity: 0, scale: 0.7 }}
+        animate={
+          reduceMotion
+            ? { opacity: 0.5, scale: 1 }
+            : { opacity: [0.35, 0.55, 0.35], scale: [1, 1.12, 1] }
+        }
+        transition={
+          reduceMotion
+            ? { duration: 0.8 }
+            : { duration: 7, repeat: Infinity, ease: "easeInOut", delay: 0.2 }
+        }
+      />
+      <motion.div
+        className="absolute right-[-8%] top-[18%] h-[140px] w-[140px] rounded-full bg-[#39FF14]/25 blur-[60px]"
+        initial={{ opacity: 0 }}
+        animate={
+          reduceMotion
+            ? { opacity: 0.35 }
+            : { opacity: [0.2, 0.45, 0.2], scale: [1, 1.15, 1] }
+        }
+        transition={
+          reduceMotion
+            ? { duration: 0.8, delay: 0.3 }
+            : { duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 0.8 }
+        }
+      />
+      <motion.div
+        className="absolute bottom-[12%] left-[-6%] h-[120px] w-[120px] rounded-full bg-white/15 blur-[50px]"
+        initial={{ opacity: 0 }}
+        animate={reduceMotion ? { opacity: 0.3 } : { opacity: [0.15, 0.35, 0.15] }}
+        transition={
+          reduceMotion
+            ? { duration: 0.8, delay: 0.4 }
+            : { duration: 6.5, repeat: Infinity, ease: "easeInOut", delay: 1.2 }
+        }
+      />
+
+      <motion.svg
+        viewBox="0 0 400 520"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="relative h-full w-full"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.2, delay: 0.15, ease: EASE }}
+      >
+        {/* Core halo */}
+        <motion.ellipse
+          cx="200"
+          cy="270"
+          rx="175"
+          ry="210"
+          fill="white"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: reduceMotion ? 0.12 : 0.14 }}
+          transition={{ duration: 1.4, delay: 0.2, ease: EASE }}
+        />
+
+        {/* Rotating outer ring */}
+        <motion.g
+          style={{ transformOrigin: "200px 200px" }}
+          animate={reduceMotion ? {} : { rotate: 360 }}
+          transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
+        >
+          <circle
+            cx="200"
+            cy="200"
+            r="155"
+            stroke="white"
+            strokeOpacity="0.18"
+            strokeWidth="1"
+            strokeDasharray="12 18"
+            fill="none"
+          />
+        </motion.g>
+
+        {/* Architectural arcs */}
+        <motion.path
+          d="M 24 400 A 176 176 0 0 1 376 400"
+          stroke="white"
+          strokeWidth="1.25"
+          fill="none"
+          initial={{ pathLength: 0, opacity: 0 }}
+          animate={{ pathLength: 1, opacity: 0.45 }}
+          transition={{ duration: 1.6, delay: 0.35, ease: EASE }}
+        />
+        <motion.path
+          d="M 64 400 A 136 136 0 0 1 336 400"
+          stroke="white"
+          strokeWidth="1"
+          fill="none"
+          initial={{ pathLength: 0, opacity: 0 }}
+          animate={{ pathLength: 1, opacity: 0.28 }}
+          transition={{ duration: 1.6, delay: 0.5, ease: EASE }}
+        />
+
+        {/* Grid */}
+        <motion.g
+          stroke="white"
+          strokeWidth="0.85"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.2 }}
+          transition={{ duration: 1, delay: 0.6 }}
+        >
+          <line x1="0" y1="130" x2="400" y2="130" />
+          <line x1="0" y1="260" x2="400" y2="260" />
+          <line x1="0" y1="390" x2="400" y2="390" />
+          <line x1="80" y1="0" x2="80" y2="520" />
+          <line x1="200" y1="0" x2="200" y2="520" />
+          <line x1="320" y1="0" x2="320" y2="520" />
+        </motion.g>
+
+        {/* Fluid blob */}
+        <motion.path
+          d="M310 70 C375 130 365 215 295 255 C225 295 165 275 125 215 C85 155 105 50 195 30 C255 18 295 32 310 70Z"
+          fill="white"
+          fillOpacity="0.08"
+          stroke="white"
+          strokeWidth="1.25"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={
+            reduceMotion
+              ? { opacity: 1, scale: 1 }
+              : { opacity: [0.7, 1, 0.7], scale: [1, 1.03, 1] }
+          }
+          transition={
+            reduceMotion
+              ? { duration: 0.8, delay: 0.4 }
+              : { duration: 8, repeat: Infinity, ease: "easeInOut", delay: 0.4 }
+          }
+          style={{ transformOrigin: "210px 140px" }}
+        />
+
+        {/* Accent rings — pulse separately */}
+        <motion.circle
+          cx="305"
+          cy="145"
+          r="52"
+          stroke="#39FF14"
+          strokeWidth="1.5"
+          fill="none"
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={
+            reduceMotion
+              ? { opacity: 0.5, scale: 1 }
+              : { opacity: [0.35, 0.7, 0.35], scale: [1, 1.06, 1] }
+          }
+          transition={
+            reduceMotion
+              ? { duration: 0.8, delay: 0.5 }
+              : { duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.6 }
+          }
+          style={{ transformOrigin: "305px 145px" }}
+        />
+        <motion.circle
+          cx="305"
+          cy="145"
+          r="78"
+          stroke="#39FF14"
+          strokeWidth="1"
+          strokeDasharray="4 12"
+          fill="none"
+          animate={reduceMotion ? {} : { rotate: -360 }}
+          transition={{ duration: 32, repeat: Infinity, ease: "linear" }}
+          style={{ transformOrigin: "305px 145px" }}
+        />
+
+        {/* Corner brackets */}
+        <motion.path
+          d="M36 36 L36 108 M36 36 L108 36"
+          stroke="white"
+          strokeWidth="2"
+          strokeLinecap="square"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.5 }}
+          transition={{ duration: 0.8, delay: 0.7 }}
+        />
+        <motion.path
+          d="M364 420 L364 492 M364 492 L292 492"
+          stroke="white"
+          strokeWidth="1.75"
+          strokeLinecap="square"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.4 }}
+          transition={{ duration: 0.8, delay: 0.85 }}
+        />
+
+        {/* Nodes */}
+        {[
+          { cx: 72, cy: 185, r: 4, delay: 0.9 },
+          { cx: 290, cy: 365, r: 3, delay: 1.05 },
+          { cx: 145, cy: 430, r: 5, delay: 1.2 },
+        ].map((node) => (
+          <motion.circle
+            key={`${node.cx}-${node.cy}`}
+            cx={node.cx}
+            cy={node.cy}
+            r={node.r}
+            fill="white"
+            initial={{ opacity: 0 }}
+            animate={
+              reduceMotion
+                ? { opacity: 0.5 }
+                : { opacity: [0.35, 0.85, 0.35], scale: [1, 1.2, 1] }
+            }
+            transition={
+              reduceMotion
+                ? { duration: 0.5, delay: node.delay }
+                : {
+                    duration: 3,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: node.delay,
+                  }
+            }
+            style={{ transformOrigin: `${node.cx}px ${node.cy}px` }}
+          />
+        ))}
+      </motion.svg>
+    </div>
+  );
+}
