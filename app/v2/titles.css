@@ -1,0 +1,22 @@
+/* /v2: Manrope is the base font (instead of Inter) and every heading is set in Anton. */
+.titles-anton {
+  display: contents;
+
+  /* the menu, buttons and anything on `font-sans` follow these */
+  --font-title: var(--font-paragraph);
+  --font-sans: var(--font-paragraph), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-paragraph), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* the page body and anything drawn outside the wrapper (the accordion's opening veil) must not fall back to Inter either */
+body:has(.titles-anton) {
+  --font-title: var(--font-paragraph);
+  --font-sans: var(--font-paragraph), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-paragraph), ui-sans-serif, system-ui, sans-serif;
+}
+
+.titles-anton :is(h1, h2, h3, h4, h5) {
+  font-family: var(--font-heading), var(--font-paragraph), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}

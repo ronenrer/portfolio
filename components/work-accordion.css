@@ -106,10 +106,6 @@
       line-height: 1;
       letter-spacing: 0;
 
-      @media (width >= 48rem) {
-        font-size: 3.25rem;
-      }
-
       /* Hebrew keeps the regular title font, as the display font is Latin only */
       [dir="rtl"] & {
         font-family: inherit;

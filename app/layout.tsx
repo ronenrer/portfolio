@@ -3,7 +3,6 @@ import {
   Inter,
   Manrope,
   Instrument_Serif,
-  Sofia_Sans_Condensed,
   Spline_Sans_Mono,
   Space_Grotesk,
   Anton,
@@ -27,12 +26,6 @@ const display = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
-});
-
-const condensed = Sofia_Sans_Condensed({
-  variable: "--font-condensed",
-  subsets: ["latin"],
-  weight: ["600", "700"],
 });
 
 // the logotype
@@ -68,7 +61,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${title.variable} ${paragraph.variable} ${display.variable} ${condensed.variable} ${splineMono.variable} ${logo.variable} ${heading.variable} h-full antialiased`}
+      className={`${title.variable} ${paragraph.variable} ${display.variable} ${splineMono.variable} ${logo.variable} ${heading.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

@@ -141,7 +141,7 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
               </h1>
 
               <div className="mt-5 flex flex-col items-start gap-9">
-                <ul className="flex flex-wrap gap-x-3 font-[family-name:var(--font-condensed)] text-2xl font-bold leading-[1.05] tracking-[-0.04em] text-white/70 md:text-3xl rtl:text-2xl! rtl:md:text-2xl!">
+                <ul className="flex flex-wrap gap-x-3 font-[family-name:var(--font-heading)] text-xl font-normal leading-[1.05] tracking-normal text-white/70 md:text-2xl rtl:font-[family-name:var(--font-condensed)] rtl:font-bold rtl:tracking-[-0.04em] rtl:text-2xl! rtl:md:text-2xl!">
                   {HERO_SERVICES.map((item, i) => (
                     <motion.li
                       key={item}
