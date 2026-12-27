@@ -150,9 +150,10 @@ export const HE: Record<string, string> = {
   "A.C.I": "התאחדות המלאכה והתעשייה",
   "Interactive Design": "עיצוב אינטראקטיבי",
   "Design · Advanced Development · Integrations": "עיצוב · פיתוח מתקדם · התממשקויות",
-  "Design · WordPress Multisite": "עיצוב · מולטיסייט בוורדפרס",
-  "Website design and development on WordPress for the national organization representing crafts and industry in Israel. It brings a professional library, the sectors it represents, and the organization's history and vision into one clear structure, with a mobile version that keeps it all within reach. I also built a multisite dashboard for the sector members' minisites, which makes it a large-scale WordPress website.":
-    "עיצוב ופיתוח אתר בוורדפרס לארגון הארצי המייצג את המלאכה והתעשייה בישראל. האתר מאחד ספרייה מקצועית, את הענפים שהארגון מייצג ואת ההיסטוריה והחזון שלו במבנה ברור אחד, עם גרסת מובייל ששומרת הכול בהישג יד. בנוסף, דשבורד מולטיסייט למיני־סייטים של חברי הענפים הופך אותו לאתר וורדפרס רחב היקף.",
+  "Crafts & Industry": "מלאכה ותעשייה",
+  "Design · Development · WordPress Multisite": "עיצוב · פיתוח · מולטיסייט בוורדפרס",
+  "A new design language with bold colours and typography that gives the old website of the national organization representing crafts and industry in Israel a modern look, designed and developed on WordPress.\nA professional library, the sectors it represents, and the organization's history and vision come together in one clear structure, with a mobile version that keeps it all within reach.\nA multisite dashboard for the sector members' minisites turns it into a large-scale WordPress website.":
+    "שפה עיצובית חדשה עם צבעים וטיפוגרפיה נועזים שנותנת לאתר הישן של הארגון הארצי המייצג את המלאכה והתעשייה בישראל מראה מודרני, בעיצוב ופיתוח בוורדפרס.\nספרייה מקצועית, הענפים שהארגון מייצג וההיסטוריה והחזון שלו מתאחדים במבנה ברור אחד, עם גרסת מובייל ששומרת הכול בהישג יד.\nדשבורד מולטיסייט למיני־סייטים של חברי הענפים הופך אותו לאתר וורדפרס רחב היקף.",
   "Amutat Yam": "עמותת חיל הים",
   "Community Website": "אתר קהילה",
   "A website for the naval veterans' association: events, culture and learning, news and magazine, and the history that holds the community together. I built it end to end on WordPress, including member login synced in real time with the association's CRM through an API, members-only areas and categories, many content areas, a digital magazine, a shop, online donations and a custom editing interface.":
@@ -163,8 +164,8 @@ export const HE: Record<string, string> = {
     "אתר עבור עלמא, בית לתרבות עברית שמפעיל קורסים, תוכניות עמיתים ואירועים פתוחים לקהל. העבודה החלה בישיבות עם צוות העמותה ובתהליך עומק סביב היבטים שונים של הפעילות, כדי להחליט מה האתר צריך להעביר. מתוך כך העיצוב נותן ללמידה, לתרבות ולסיפור הקהילה דף משלהם, עם דרך כניסה ברורה לכל מבקר, מלוח האירועים ורשימת הקורסים ועד תרומות והרשמה לניוזלטר, בשפה עיצובית אחת בדסקטופ ובמובייל.",
   "Pilates Nachmani": "פילאטיס נחמני",
   "Website Design": "עיצוב אתר",
-  "A website for a popular Pilates studio in the heart of Tel Aviv. A quiet palette and clean typography carry the studio's calm and minimalist vibe, and keep the focus on the movement. The design is built around one clear step, booking a first session. It presents the classes and training courses, the six ways to work together, and the professional track and instructor courses, and leaves part of the convincing to student testimonials.":
-    "אתר לסטודיו פילאטיס פופולרי בלב תל אביב. הרוגע והמינימליזם של המקום מתבטאים בצבעים השקטים והניקיון הטיפוגרפי, ומשאירים את הפוקוס על התנועה. העיצוב בנוי סביב צעד אחד ברור, קביעת שיעור ראשון. האתר מציג את השיעורים וקורסי ההכשרה, את ששת האפיקים לעבודה משותפת ואת המסלול המקצועי וקורסי ההדרכה, ומשאיר להמלצות התלמידים חלק מהשכנוע.",
+  "A website for a popular Pilates studio in the heart of Tel Aviv. A quiet palette and clean typography carry the studio's calm and minimalist vibe, and keep the focus on the movement.\nThe design is built around one clear step, booking a first session. It presents the classes and training courses, the six ways to work together, and the professional track and instructor courses, and leaves part of the convincing to student testimonials.":
+    "אתר לסטודיו פילאטיס פופולרי בלב תל אביב. הרוגע והמינימליזם של המקום מתבטאים בצבעים השקטים והניקיון הטיפוגרפי, ומשאירים את הפוקוס על התנועה.\nהעיצוב בנוי סביב צעד אחד ברור, קביעת שיעור ראשון. האתר מציג את השיעורים וקורסי ההכשרה, את ששת האפיקים לעבודה משותפת ואת המסלול המקצועי וקורסי ההדרכה, ומשאיר להמלצות התלמידים חלק מהשכנוע.",
   "Product Design & Development": "עיצוב ופיתוח מוצר",
   "A family budget app with voice entry, cash-flow forecasting, daily and weekly insights, and automatic sync with bank accounts, credit cards and email.":
     "אפליקציית תקציב משפחתי עם הזנה קולית, תחזית תזרים, תובנות יומיות ושבועיות וסנכרון אוטומטי עם חשבונות בנק, כרטיסי אשראי ואימייל.",

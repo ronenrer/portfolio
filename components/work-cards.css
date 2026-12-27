@@ -294,6 +294,8 @@
       }
 
       p:not(.label) {
+        /* a line break written into a description is kept */
+        white-space: pre-line;
         max-width: 85%;
         font-weight: 400;
         font-size: 1rem;

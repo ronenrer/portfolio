@@ -87,12 +87,12 @@ export const PROJECTS: StackProject[] = [
   },
   {
     title: "A.C.I",
-    kind: "Organization Website",
-    tag: "Design · WordPress Multisite",
+    kind: "Crafts & Industry",
+    tag: "Design · Development · WordPress Multisite",
     bg: "#ec6a5d",
     fg: "#121212",
     description:
-      "Website design and development on WordPress for the national organization representing crafts and industry in Israel. It brings a professional library, the sectors it represents, and the organization's history and vision into one clear structure, with a mobile version that keeps it all within reach. I also built a multisite dashboard for the sector members' minisites, which makes it a large-scale WordPress website.",
+      "A new design language with bold colours and typography that gives the old website of the national organization representing crafts and industry in Israel a modern look, designed and developed on WordPress.\nA professional library, the sectors it represents, and the organization's history and vision come together in one clear structure, with a mobile version that keeps it all within reach.\nA multisite dashboard for the sector members' minisites turns it into a large-scale WordPress website.",
     href: "https://aci.org.il",
     images: [
       { src: "/assets/union-crafts-2.webp", alt: "Union of Crafts and Industry website" },
@@ -142,7 +142,7 @@ export const PROJECTS: StackProject[] = [
     bg: "#d98e7e",
     fg: "#1f1a18",
     description:
-      "A website for a popular Pilates studio in the heart of Tel Aviv. A quiet palette and clean typography carry the studio's calm and minimalist vibe, and keep the focus on the movement. The design is built around one clear step, booking a first session. It presents the classes and training courses, the six ways to work together, and the professional track and instructor courses, and leaves part of the convincing to student testimonials.",
+      "A website for a popular Pilates studio in the heart of Tel Aviv. A quiet palette and clean typography carry the studio's calm and minimalist vibe, and keep the focus on the movement.\nThe design is built around one clear step, booking a first session. It presents the classes and training courses, the six ways to work together, and the professional track and instructor courses, and leaves part of the convincing to student testimonials.",
     href: "https://pilatestelaviv.co.il/",
     images: [
       { src: "/assets/pilates-1.webp", alt: "Pilates Nachmani website, home page" },
