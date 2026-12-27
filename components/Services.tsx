@@ -2,16 +2,17 @@
 
 import { useT } from "@/components/Locale";
 import { SectionLabel } from "@/components/SectionLabel";
+import { DotCircle } from "@/components/DotCircle";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Draw } from "@/components/WhatIDo";
 
 const services = [
   {
-    title: "Design with an eye",
+    title: "Design with a trained eye",
     tagline: "Taste you can see.",
     description:
-      "Layout, type, colour and motion shaped into something that feels like your brand and looks right on every screen, with accessibility built in from the start.",
+      "A trained eye for the details people feel but rarely name: spacing, rhythm, hierarchy and contrast. Every choice has a reason, so the result feels considered and looks right on every screen, accessible from the start.",
   },
   {
     title: "Code with precision",
@@ -100,9 +101,9 @@ function ServicesSection() {
           className="col-span-12 lg:col-span-5 p-8 lg:p-10 flex flex-col justify-between min-h-[280px]"
         >
           <SectionLabel className="font-mono text-[13px] rtl:text-[15px] font-normal tracking-[0.16em] text-white">
-            {t("craft")}<span className="ms-3 text-accent-salmon">]</span>
+            {t("craft")}<DotCircle size={16} gap={1.7} dot={0.6} className="ms-3 relative -top-px inline-block align-middle text-accent-salmon" />
           </SectionLabel>
-          <h2 className="font-[family-name:var(--font-heading)] text-5xl lg:text-6xl font-normal tracking-normal leading-[1.02] text-white rtl:font-[family-name:var(--font-title)] rtl:text-4xl rtl:lg:text-5xl rtl:font-semibold rtl:tracking-tight rtl:leading-[0.98]">
+          <h2 className="font-[family-name:var(--font-heading)] text-5xl lg:text-6xl font-normal tracking-normal leading-[1.02] text-white rtl:font-[family-name:var(--font-karantina)] rtl:text-[3.6rem] rtl:lg:text-[3.6rem] rtl:font-bold rtl:tracking-normal rtl:leading-[0.98]">
             {t("The")}{" "}
             <span className="text-accent-salmon">{t("craft")}</span>
             <br />

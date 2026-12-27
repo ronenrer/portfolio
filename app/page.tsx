@@ -5,7 +5,7 @@ import type { Project } from "@/lib/portfolio-types";
 import { HOME_SECTIONS_V4 } from "@/lib/home-sections-v4";
 import { HomeSections } from "@/components/HomeSections";
 import { StructuralGrid } from "@/components/StructuralGrid";
-import { CustomCursor } from "@/components/CustomCursor";
+import { CursorDot } from "@/components/CursorDot";
 import { Hero } from "@/components/Hero";
 import { SiteMenu } from "@/components/SiteMenu";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-surface text-primary selection:bg-primary selection:text-surface flex flex-col relative cursor-none md:cursor-auto font-sans font-medium overflow-x-clip">
       <StructuralGrid />
-      <CustomCursor />
+      <CursorDot />
       <SiteMenu flat tagline />
       <Hero dots />
 

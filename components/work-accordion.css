@@ -3,171 +3,191 @@
 #work .acc {
   display: flex;
   flex-direction: column;
-  padding-inline: 3rem;
-  padding-bottom: 5rem;
 
+  /* a bar is a slab: closed it is a huge title on the page, hovered it fills with the project's colour */
   .acc-bar {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 2rem;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
     position: relative;
-    overflow: hidden;
+    display: block;
     width: 100%;
-    min-height: 9rem;
+    padding-block: 1.5rem;
     padding-inline: 1.5rem;
     border-top: 1px solid rgb(18 18 18 / 0.14);
     color: #121212;
     text-align: start;
     cursor: pointer;
     transition:
-      background 500ms,
-      min-height 500ms cubic-bezier(0.22, 1, 0.36, 1);
+      background 400ms,
+      color 400ms,
+      padding-block 600ms var(--ease);
+
+    @media (width >= 48rem) {
+      padding-inline: 3rem;
+    }
+
+    @media (width >= 75rem) {
+      padding-inline: 8rem;
+    }
+
+    /* the bar opens on hover, to give the strip room to grow */
+    @media (hover: hover) and (width >= 64rem) {
+      &:hover,
+      &:focus-visible {
+        padding-block: 4rem;
+      }
+    }
 
     &:last-child {
       border-bottom: 1px solid rgb(18 18 18 / 0.14);
     }
 
-    @media (width >= 48rem) {
-      /* leaves the right end to the thumbnail */
-      padding-inline: 1rem 28rem;
-    }
-
-    /* the bar takes the project's colour and text colour on hover, and opens a little */
-    &:hover {
-      min-height: 12rem;
+    &:hover,
+    &:focus-visible {
       background: var(--c);
       color: var(--fg);
     }
 
-    /* while one bar is hovered the others step back (their contents, as the bar's own opacity belongs to its entrance) */
-    > * {
-      transition: opacity 400ms;
-    }
-
-    &:not(:hover) > * {
-      opacity: var(--rest, 1);
-    }
-
-    .info {
+    .head {
       display: flex;
-      flex: 1;
-      flex-direction: column;
+      flex-wrap: wrap;
+      /* the label's last line sits on the title's baseline, so a two-line label rises above it */
+      align-items: last baseline;
+      justify-content: flex-start;
+      gap: 0.25rem 1.25rem;
+      padding-block: 0.5rem;
     }
 
-    /* the description slides open below the title */
-    .desc {
-      display: none;
-
-      @media (width >= 48rem) {
-        display: grid;
-        grid-template-rows: 0fr;
-        opacity: 0;
-        transition:
-          grid-template-rows 500ms cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 400ms;
-      }
-
-      p {
-        min-height: 0;
-        max-width: 34rem;
-        overflow: hidden;
-        padding-top: 0.75rem;
-        font-size: 1.125rem;
-        line-height: 1.4;
-        color: rgb(18 18 18 / 0.62);
-      }
-    }
-
-    &:hover .desc p {
-      color: color-mix(in srgb, var(--fg) 78%, transparent);
-    }
-
-    &:hover .desc {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-
-    /* the next column: what the project was */
-    .tags {
-      display: none;
-      width: 14rem;
-      text-align: end;
-
-      @media (width >= 48rem) {
-        display: block;
-      }
+    /* every other title is set against the far edge */
+    &:nth-child(even) .head {
+      flex-direction: row-reverse;
     }
 
     h3 {
       font-family: var(--project-font), sans-serif;
-      font-size: 2.75rem;
+      font-size: clamp(3rem, 10vw, 10rem);
       font-weight: 400;
-      line-height: 1;
-      letter-spacing: 0;
+      line-height: 0.85;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      white-space: nowrap;
+
+      /* solid while closed, outlined when the bar is hovered */
+      -webkit-text-fill-color: currentColor;
+      -webkit-text-stroke: 1.5px currentColor;
+      transition: -webkit-text-fill-color 400ms;
 
       /* Hebrew keeps the regular title font, as the display font is Latin only */
       [dir="rtl"] & {
-        font-family: inherit;
-        font-size: 2.25rem;
-        font-weight: 600;
-        letter-spacing: -0.05em;
-
-        @media (width >= 48rem) {
-          font-size: 2.75rem;
-        }
+        font-family: var(--font-karantina), var(--font-title), sans-serif;
+        font-size: clamp(3rem, 9vw, 8rem);
+        font-weight: 700;
+        letter-spacing: 0;
+        text-transform: none;
+        -webkit-text-stroke: 0;
       }
     }
 
-    /* a window onto the top of the project's first screen: it opens from the bottom edge to the full height of the bar on
-       hover, while the screen inside grows by the same proportion, so nothing is stretched */
-    .tile {
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      position: absolute;
-      inset-block: auto 0;
-      inset-inline-end: 4rem;
-      display: none;
-      width: 18rem;
-      height: 5.5rem;
-      overflow: hidden;
-      pointer-events: none;
-      transition:
-        height 500ms var(--ease),
-        width 500ms var(--ease);
+    &:hover h3,
+    &:focus-visible h3 {
+      -webkit-text-fill-color: transparent;
 
-      @media (width >= 48rem) {
-        display: block;
-      }
-
-      img {
-        display: block;
-        width: 100%;
+      /* Hebrew has no stroke while solid, so it takes one to be outlined */
+      [dir="rtl"] & {
+        -webkit-text-stroke: 1.5px currentColor;
       }
     }
 
-    /* the window grows in both directions at once; the screen fills its width, so it grows by the same proportion and no edge is cropped */
-    &:hover .tile {
-      width: 22rem;
-      height: 100%;
-    }
-
+    /* the row number: small, outlined, in the title font, up at the top of the title like a superscript label */
     .num {
-      min-width: 3.5rem;
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-style: italic;
+      order: -1;
+      flex: none;
+      align-self: flex-start;
+      font-family: var(--project-font), sans-serif;
+      font-size: clamp(1.25rem, 2vw, 2rem);
+      font-weight: 400;
       line-height: 1;
+      letter-spacing: 0.04em;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1px currentColor;
+    }
+
+    .tags {
+      display: none;
+      flex-shrink: 0;
+      white-space: nowrap;
+      text-align: start;
+      letter-spacing: 0.05em;
+
+      [dir="rtl"] & {
+        letter-spacing: 0;
+      }
 
       @media (width >= 48rem) {
-        font-size: 1.5rem;
+        display: block;
       }
+
+      span {
+        display: block;
+      }
+
+      /* the kind of project, a line above the kind of work */
+      .kind {
+        margin-bottom: 0.25rem;
+      }
+
+      /* the kind of work, dimmed under the kind of project */
+      span:not(.kind) {
+        opacity: 0.5;
+      }
+    }
+
+    /* the first screen, stuck to the pointer while it is over the bar (WorkAccordion.tsx moves it); it fades and grows in
+       when the pointer arrives, and out when it leaves */
+    .reel {
+      display: none;
+
+      @media (hover: hover) and (width >= 64rem) {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 2;
+        width: 20rem;
+        pointer-events: none;
+      }
+    }
+
+    /* as tall as the screen itself is at this width; a very tall page is cut off at the cap */
+    .reel-in {
+      width: 100%;
+      max-height: 26rem;
+      overflow: hidden;
+      border-radius: 0;
+      background: #fff;
+      box-shadow: 0 24px 50px rgb(0 0 0 / 0.25);
+      opacity: 0;
+      transform: scale(0.9);
+      transition:
+        opacity 200ms,
+        transform 300ms var(--ease-in-out);
+    }
+
+    &:hover .reel-in,
+    &:focus-visible .reel-in {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 300ms,
+        transform 600ms var(--ease-out-expo);
+    }
+
+    .reel img {
+      display: block;
+      width: 100%;
     }
   }
-}
-
-/* the bars the cursor is not on */
-#work .acc:has(.acc-bar:hover) {
-  --rest: 0.5;
 }
 
 /* the colour of the clicked bar, growing into the card (WorkAccordion.tsx) */

@@ -76,10 +76,10 @@ export const HE: Record<string, string> = {
   behind: "שמאחורי",
   the: "",
   work: "העבודה",
-  "Design with an eye": "עיצוב עם עין",
+  "Design with a trained eye": "עיצוב בעין מאומנת",
   "Taste you can see.": "טעם שרואים.",
-  "Layout, type, colour and motion shaped into something that feels like your brand and looks right on every screen, with accessibility built in from the start.":
-    "פריסה, טיפוגרפיה, צבע ותנועה שמתגבשים למשהו שמרגיש כמו המותג שלך ונראה נכון בכל מסך, עם נגישות מהיום הראשון.",
+  "A trained eye for the details people feel but rarely name: spacing, rhythm, hierarchy and contrast. Every choice has a reason, so the result feels considered and looks right on every screen, accessible from the start.":
+    "יש פרטים שמרגישים גם כשלא שמים לב אליהם: ריווח, קצב, היררכיה וניגודיות. לכל בחירה יש סיבה, ולכן התוצאה מרגישה מחושבת, נראית נכון בכל מסך ונגישה מהיום הראשון.",
   "Code with precision": "קוד מדויק",
   "Joinery that holds.": "חיבורים שמחזיקים.",
   "Clean, fast code that another developer could take over without a rewrite. Next.js, React or WordPress, chosen for the job.":
@@ -101,7 +101,8 @@ export const HE: Record<string, string> = {
   Discovery: "אפיון",
   Sitemap: "מפת אתר",
   Content: "תוכן",
-  Visual: "עיצוב",
+  Visual: "שפה",
+  "process: Design": "עיצובית",
   "Layout, type and colour shaped into a system that feels like your brand, on desktop and mobile.":
     "פריסה, טיפוגרפיה וצבע שמתגבשים לשפה שמרגישה כמו המותג שלך, בדסקטופ ובמובייל.",
   "UI design": "עיצוב ממשק",
@@ -133,28 +134,35 @@ export const HE: Record<string, string> = {
   "Visit site": "לאתר",
   "Selected work": "עבודות נבחרות",
   "All projects": "כל הפרויקטים",
-  "AI Orchestration & UI": "תזמור AI וממשק",
-  "AI orchestration with a clear interface on top, built to make a complex workflow feel simple to run.":
-    "תזמור AI עם ממשק ברור מעליו, שנבנה כדי שתהליך מורכב ירגיש פשוט להפעלה.",
+  "SaaS Platform": "פלטפורמת SaaS",
+  "App UX/UI": "UX/UI לאפליקציה",
+  "Corporate Website": "אתר חברה",
+  "Organization Website": "אתר ארגון",
+  "Association Website": "אתר עמותה",
+  "Business Website": "אתר עסקי",
+  "Mobile App": "אפליקציית מובייל",
+  "Minisites & App UX": "מיני־סייטים וחוויית אפליקציה",
+  "I built the minisites for Boosty's franchise clients, each a focused site that gives a branch what it needs without the weight of a full website. I also work on the UI and UX of the Boosty app itself: the dashboard, product pages and tasks table, shaped so a busy franchise workflow stays clear and quick to use.":
+    "בניתי את המיני־סייטים ללקוחות הזכיינות של Boosty, כל אחד אתר ממוקד שנותן לסניף את מה שהוא צריך בלי הכובד של אתר מלא. אני גם עובד על הממשק והחוויה של אפליקציית Boosty עצמה: הדשבורד, דפי המוצר וטבלת המשימות, כך שתהליך עבודה עמוס בזכיינות נשאר ברור ומהיר לשימוש.",
   "Development & Strategy": "פיתוח ואסטרטגיה",
-  "Product development and strategy, from the first idea through to a working, well-structured interface.":
-    "פיתוח מוצר ואסטרטגיה, מהרעיון הראשון ועד ממשק עובד ובנוי היטב.",
+  "Product development and strategy for Regulus, from the first idea through to a working, well-structured interface. The result is a company website that carries its message across six desktop screens, with a full mobile version designed alongside.":
+    "פיתוח מוצר ואסטרטגיה עבור Regulus, מהרעיון הראשון ועד ממשק עובד ובנוי היטב. התוצאה היא אתר חברה שמעביר את המסר שלה בשישה מסכי דסקטופ, עם גרסת מובייל מלאה שעוצבה במקביל.",
   "A.C.I": "התאחדות המלאכה והתעשייה",
   "Interactive Design": "עיצוב אינטראקטיבי",
-  "Website design for the national organization representing crafts and industry in Israel.":
-    "עיצוב אתר לארגון הארצי המייצג את המלאכה והתעשייה בישראל.",
+  "Website design for the national organization representing crafts and industry in Israel. It brings a professional library, the sectors it represents, and the organization's history and vision into one clear structure, with a mobile version that keeps it all within reach.":
+    "עיצוב אתר לארגון הארצי המייצג את המלאכה והתעשייה בישראל. האתר מאחד ספרייה מקצועית, את הענפים שהארגון מייצג ואת ההיסטוריה והחזון שלו במבנה ברור אחד, עם גרסת מובייל ששומרת הכול בהישג יד.",
   "Amutat Yam": "עמותת חיל הים",
   "Community Website": "אתר קהילה",
-  "A website for the naval veterans' association: its events, culture and learning, with a clear way in for every visitor.":
-    "אתר לעמותת יוצאי חיל הים: אירועים, תרבות ולמידה, עם דרך כניסה ברורה לכל מבקר.",
+  "A website for the naval veterans' association: its events, culture and learning, with a clear way in for every visitor. It gives space to the news and magazine, the horizons and ways to join, and the historical background that holds the community together.":
+    "אתר לעמותת יוצאי חיל הים: אירועים, תרבות ולמידה, עם דרך כניסה ברורה לכל מבקר. הוא נותן מקום לחדשות ולמגזין, לאופקים ולדרכי ההצטרפות, ולרקע ההיסטורי שמחזיק את הקהילה.",
   "Alma": "עלמא",
   "Community Platform": "פלטפורמה קהילתית",
-  "A community platform for culture and learning, with a clear way in for every visitor.":
-    "פלטפורמה קהילתית לתרבות ולמידה, עם דרך כניסה ברורה לכל מבקר.",
+  "A community platform for culture and learning, with a clear way in for every visitor. Learning, culture and the story of the community each get their own page, kept consistent on desktop and on mobile.":
+    "פלטפורמה קהילתית לתרבות ולמידה, עם דרך כניסה ברורה לכל מבקר. למידה, תרבות וסיפור הקהילה מקבלים כל אחד דף משלו, באותה שפה עיצובית בדסקטופ ובמובייל.",
   "Pilates Nachmani": "פילאטיס נחמני",
   "Website Design": "עיצוב אתר",
-  "A website for a personal Pilates studio in Tel Aviv: classes, training courses and a simple way to book a first session.":
-    "אתר לסטודיו פילאטיס אישי בתל אביב: שיעורים, קורסי הכשרה ודרך פשוטה לקבוע שיעור ראשון.",
+  "A website for a personal Pilates studio in Tel Aviv: classes, training courses and a simple way to book a first session. It lays out the six ways to work together, the professional track and instructor courses, and lets student testimonials do some of the convincing.":
+    "אתר לסטודיו פילאטיס אישי בתל אביב: שיעורים, קורסי הכשרה ודרך פשוטה לקבוע שיעור ראשון. הוא מציג את ששת האפיקים לעבודה משותפת, את המסלול המקצועי וקורסי ההדרכה, ונותן להמלצות של תלמידים לעשות חלק מהשכנוע.",
   "Product Design & Development": "עיצוב ופיתוח מוצר",
   "A family budget app with voice entry, cash-flow forecasting, daily and weekly insights, and automatic sync with bank accounts, credit cards and email.":
     "אפליקציית תקציב משפחתי עם הזנה קולית, תחזית תזרים, תובנות יומיות ושבועיות וסנכרון אוטומטי עם חשבונות בנק, כרטיסי אשראי ואימייל.",

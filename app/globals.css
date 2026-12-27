@@ -81,6 +81,7 @@ body {
   /* a boxed keyword */
   .tag {
     border: 1px solid var(--primary);
+    border-radius: 2px;
     padding: 0.25rem 0.5rem;
     font-family: var(--font-paragraph), ui-sans-serif, system-ui, sans-serif;
     font-size: 11px;

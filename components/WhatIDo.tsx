@@ -2,6 +2,7 @@
 
 import { useT } from "@/components/Locale";
 import { SectionLabel } from "@/components/SectionLabel";
+import { DotCircle } from "@/components/DotCircle";
 import { useRef, type ReactNode } from "react";
 import { TitleAnimation } from "@/components/TitleAnimation";
 import { motion, useInView, useReducedMotion } from "framer-motion";
@@ -129,7 +130,7 @@ export function WhatIDo(): ReactNode {
     <section id="what-i-do" className="section py-20 md:py-32">
       <div className="mb-8">
         <SectionLabel className="font-mono text-[13px] rtl:text-[15px] font-normal tracking-[0.16em] text-muted">
-          {t("what i do")}<span className="ms-3 text-brand">]</span>
+          {t("what i do")}<DotCircle size={16} gap={1.7} dot={0.6} className="ms-3 relative -top-px inline-block align-middle text-brand" />
         </SectionLabel>
       </div>
 

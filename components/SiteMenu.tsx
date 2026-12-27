@@ -141,7 +141,13 @@ export function SiteMenu({ flat = false, tagline = false }: { flat?: boolean; ta
   }, []);
 
   return (
-    <div data-site-menu className="site-menu" data-open={menuOpen || undefined}>
+    <div
+      data-site-menu
+      className="site-menu"
+      data-open={menuOpen || undefined}
+      // the phone header band is painted in the colour of the section behind it
+      style={bar ? ({ "--bar": bar.color } as CSSProperties) : undefined}
+    >
       <div
         className="holder"
         data-open={menuOpen || undefined}
@@ -178,7 +184,7 @@ export function SiteMenu({ flat = false, tagline = false }: { flat?: boolean; ta
       <button
         type="button"
         className="toggle"
-        data-dark={dark.right || undefined}
+        data-dark={(flat ? bar?.dark : dark.right) || undefined}
         onClick={() => setMenuOpen((v) => !v)}
         aria-label={t(menuOpen ? "Close menu" : "Open menu")}
         aria-expanded={menuOpen}

@@ -2,17 +2,57 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { useT } from "@/components/Locale";
 import { TitleAnimation } from "@/components/TitleAnimation";
 import { PROJECTS, ProjectsStack } from "@/components/ProjectsStack";
 import "./work-accordion.css";
 
-/** `hex` laid over the page grey at `amount`, which is what the hovered bar looks like */
-function tint(hex: string, amount: number) {
-  const grey = [242, 242, 240];
-  const c = [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16));
-  return `rgb(${c.map((v, i) => Math.round(grey[i] + (v - grey[i]) * amount)).join(",")})`;
+/** The project's first screen, stuck to the pointer while it is over the bar (a glide, not a snap). */
+function Thumb({ src }: { src: string }) {
+  const el = useRef<HTMLDivElement>(null);
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const x = useSpring(mx, { stiffness: 220, damping: 26, mass: 0.5 });
+  const y = useSpring(my, { stiffness: 220, damping: 26, mass: 0.5 });
+
+  useEffect(() => {
+    const bar = el.current?.closest<HTMLElement>(".acc-bar");
+    if (!bar) return;
+    const place = (e: MouseEvent, jump: boolean) => {
+      const r = bar.getBoundingClientRect();
+      const w = el.current?.offsetWidth ?? 0;
+      // beside the dot: to its right, or to its left when there is no room before the edge of the window
+      const gap = 28;
+      const fits = e.clientX + gap + w < window.innerWidth - 16;
+      const nx = fits ? e.clientX - r.left + gap : e.clientX - r.left - gap - w;
+      // its top edge sits 20px above the pointer, level with the top of the dot's ring
+      const ny = e.clientY - r.top - 20;
+      mx.set(nx);
+      my.set(ny);
+      if (jump) {
+        x.jump(nx);
+        y.jump(ny);
+      }
+    };
+    const enter = (e: MouseEvent) => place(e, true);
+    const move = (e: MouseEvent) => place(e, false);
+    bar.addEventListener("mouseenter", enter);
+    bar.addEventListener("mousemove", move);
+    return () => {
+      bar.removeEventListener("mouseenter", enter);
+      bar.removeEventListener("mousemove", move);
+    };
+  }, [mx, my, x, y]);
+
+  return (
+    <motion.div ref={el} className="reel" aria-hidden style={{ x, y }}>
+      <div className="reel-in">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt="" draggable={false} loading="lazy" />
+      </div>
+    </motion.div>
+  );
 }
 
 /**
@@ -45,7 +85,7 @@ export function WorkAccordion() {
       <motion.div
         className="acc-veil"
         data-fade={opening.fade || undefined}
-        initial={{ left: opening.rect.left, top: opening.rect.top, width: opening.rect.width, height: opening.rect.height, background: tint(PROJECTS[opening.i].bg, 0.22) }}
+        initial={{ left: opening.rect.left, top: opening.rect.top, width: opening.rect.width, height: opening.rect.height, background: PROJECTS[opening.i].bg }}
         animate={{ left: 48, top: 64, width: document.documentElement.clientWidth - 96, height: window.innerHeight - 128, background: PROJECTS[opening.i].bg }}
         transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
         onAnimationComplete={() => {
@@ -88,31 +128,22 @@ export function WorkAccordion() {
             style={{ ["--c" as string]: p.bg, ["--fg" as string]: p.fg }}
             onClick={(e) => {
               if (reduce) return setOpen(i);
-              setOpening({
-                i,
-                rect: e.currentTarget.getBoundingClientRect(),
-                fade: false,
-              });
+              setOpening({ i, rect: e.currentTarget.getBoundingClientRect(), fade: false });
             }}
             initial={reduce ? false : { opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.05 }}
           >
-            <span className="num">{String(i + 1).padStart(2, "0")}</span>
-            <div className="info">
+            <div className="head">
+              <span className="num">{String(i + 1).padStart(2, "0")}</span>
               <h3>{t(p.title)}</h3>
-              {/* opens on hover */}
-              <div className="desc">
-                <p>{t(p.description)}</p>
-              </div>
+              <p className="label tags">
+                {p.kind && <span className="kind">{t(p.kind)}</span>}
+                <span>{t(p.tag)}</span>
+              </p>
             </div>
-            <p className="label tags">{t(p.tag)}</p>
-            {/* a tile in the project's colour, with the top of its first screen peeking up from the bottom edge; it rises on hover */}
-            <div className="tile" aria-hidden>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.images[0].group?.[0].src ?? p.images[0].src} alt="" draggable={false} loading="lazy" />
-            </div>
+            <Thumb src={p.images[0].group?.[0].src ?? p.images[0].src} />
           </motion.button>
         ))}
       </div>

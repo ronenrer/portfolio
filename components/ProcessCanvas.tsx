@@ -2,6 +2,7 @@
 
 import { useT } from "@/components/Locale";
 import { SectionLabel } from "@/components/SectionLabel";
+import { DotCircle } from "@/components/DotCircle";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 
@@ -330,6 +331,11 @@ const SLIDE = [0.65, 0, 0.35, 1] as const;
 
 export function ProcessCanvas() {
   const t = useT();
+  /** the second line of a step's title; a "process: " entry in the Hebrew copy wins over the shared word, so "Design" here can differ from "Design" elsewhere */
+  const accent = (word: string) => {
+    const own = t(`process: ${word}`);
+    return own === `process: ${word}` ? t(word) : own;
+  };
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stepRef = useRef(0);
@@ -484,7 +490,7 @@ export function ProcessCanvas() {
         <div className="mx-auto grid h-full max-w-7xl grid-cols-12 px-6 pb-8 pt-28 md:px-12 md:pt-32 lg:px-20 xl:px-24">
           <div className="relative z-10 col-span-12 flex items-start sm:col-span-6 sm:col-start-7 lg:col-span-5 lg:col-start-8">
             <SectionLabel className="font-sans text-[13px] rtl:text-[15px] font-normal tracking-[0.16em]">
-              {t("my process")}<span className="ms-3">]</span>
+              {t("my process")}<DotCircle size={16} gap={1.7} dot={0.6} className="ms-3 relative -top-px inline-block align-middle text-white" />
             </SectionLabel>
           </div>
 
@@ -500,13 +506,13 @@ export function ProcessCanvas() {
             {/* Invisible copies of every step keep the cell as tall as the tallest one, so nothing shifts when a step leaves */}
             {STEPS.map((item, n) => (
               <div key={item.title} aria-hidden="true" className="invisible col-start-1 row-start-1 flex flex-col gap-6">
-                <span className="label text-[16px] font-[200] rtl:text-[18px] rtl:font-normal text-white">{t("Step")} {n + 1}</span>
-                <h3 className="text-5xl font-semibold leading-[0.95] tracking-[-0.045em] md:text-6xl lg:text-7xl">
+                <span className="label text-[13px] font-normal rtl:text-[15px] text-white/75">{t("Step")} {n + 1}</span>
+                <h3 className="text-5xl font-semibold rtl:font-extrabold leading-[0.95] tracking-[-0.045em] md:text-6xl lg:text-7xl">
                   {t(item.title)}
                   <br />
-                  <span className="accent text-white/75 text-[1.15em] tracking-tight">{t(item.accent)}</span>
+                  <span className="accent text-white/75 text-[1.15em] tracking-tight rtl:tracking-normal">{accent(item.accent)}</span>
                 </h3>
-                <p className="max-w-md text-base leading-relaxed md:text-lg">{t(item.body)}</p>
+                <p className="max-w-md text-base font-normal leading-relaxed md:text-lg">{t(item.body)}</p>
                 <ul className="flex flex-wrap gap-2">
                   {item.tags.map((g) => (
                     <li key={g} className="tag">{t(g)}</li>
@@ -529,7 +535,7 @@ export function ProcessCanvas() {
                 }}
               >
                 <motion.span
-                  className="label text-[16px] font-[200] rtl:text-[18px] rtl:font-normal text-white"
+                  className="label text-[13px] font-normal rtl:text-[15px] text-white/75"
                   variants={{
                     hidden: { opacity: 0, y: 40, filter: "blur(12px)" },
                     show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { y: { duration: 1, ease: SLIDE }, opacity: { duration: 0.7, ease: "easeOut" }, filter: { duration: 0.8, ease: "easeOut" } } },
@@ -539,7 +545,7 @@ export function ProcessCanvas() {
                   {t("Step")} {step + 1}
                 </motion.span>
                 <motion.h3
-                  className="text-5xl font-semibold leading-[0.95] tracking-[-0.045em] md:text-6xl lg:text-7xl"
+                  className="text-5xl font-semibold rtl:font-extrabold leading-[0.95] tracking-[-0.045em] md:text-6xl lg:text-7xl"
                   variants={{
                     hidden: { opacity: 0, y: 150, filter: "blur(16px)" },
                     show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { y: { duration: 1, ease: SLIDE }, opacity: { duration: 0.7, ease: "easeOut" }, filter: { duration: 0.8, ease: "easeOut" } } },
@@ -548,12 +554,12 @@ export function ProcessCanvas() {
                 >
                   {t(s.title)}
                   <br />
-                  <span className="accent text-white/75 text-[1.15em] tracking-tight">
-                    {t(s.accent)}
+                  <span className="accent text-white/75 text-[1.15em] tracking-tight rtl:tracking-normal">
+                    {accent(s.accent)}
                   </span>
                 </motion.h3>
                 <motion.p
-                  className="max-w-md text-base leading-relaxed md:text-lg"
+                  className="max-w-md text-base font-normal leading-relaxed md:text-lg"
                   variants={{
                     hidden: { opacity: 0, y: 115, filter: "blur(12px)" },
                     show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { y: { duration: 1, ease: SLIDE }, opacity: { duration: 0.7, ease: "easeOut" }, filter: { duration: 0.8, ease: "easeOut" } } },

@@ -1,0 +1,57 @@
+/* The pointer becomes a dot over anything that reacts to it (CursorDot.tsx). Only with a mouse: touch screens have no pointer. */
+
+@media (hover: hover) and (pointer: fine) {
+  a[href],
+  button:not(:disabled),
+  [role="button"],
+  select,
+  summary,
+  label[for],
+  #work .acc {
+    cursor: none;
+  }
+
+  /* the project bars set their own pointer, which the dot replaces */
+  #work .acc .acc-bar,
+  #work .acc .acc-bar * {
+    cursor: none !important;
+  }
+
+  /* the menu keeps its normal pointer */
+  [data-site-menu] :is(a[href], button:not(:disabled), [role="button"]) {
+    cursor: pointer;
+  }
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin: -0.4375rem 0 0 -0.4375rem;
+  border-radius: 50%;
+  background: rgb(244 81 81 / 0.7);
+  box-shadow: 0 0 0 4px rgb(244 81 81 / 0.4);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 200ms,
+    background 200ms,
+    box-shadow 200ms;
+
+  &[data-on] {
+    opacity: 1;
+  }
+
+  /* white where the brand red would vanish: on dark backgrounds and on the red itself */
+  &[data-tone="light"] {
+    background: rgb(255 255 255 / 0.7);
+    box-shadow: 0 0 0 4px rgb(255 255 255 / 0.4);
+  }
+
+  @media not all and (hover: hover) and (pointer: fine) {
+    display: none;
+  }
+}

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 
 import { useIsRtl, useT } from "@/components/Locale";
 import { SectionLabel } from "@/components/SectionLabel";
+import { DotCircle } from "@/components/DotCircle";
 import { useMotionValue, useReducedMotion, useTransform, type MotionValue } from "framer-motion";
 import { DotSwirlFlow } from "@/components/DotSwirlFlow";
 import { TitleAnimation } from "@/components/TitleAnimation";
@@ -78,7 +79,7 @@ function ApproachInner({ held }: { held?: MotionValue<number> }) {
     <div>
       <div className="mb-8">
         <SectionLabel className="font-mono text-[13px] rtl:text-[15px] font-normal tracking-[0.16em] text-muted">
-          {t("the approach")}<span className="ms-3 text-brand">]</span>
+          {t("the approach")}<DotCircle size={16} gap={1.7} dot={0.6} className="ms-3 relative -top-px inline-block align-middle text-brand" />
         </SectionLabel>
       </div>
 

@@ -19,7 +19,7 @@ const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 type Dot = { x: number; y: number; delay: number; ox: number; oy: number; vx: number; vy: number };
 
 /** A circle of dots that grows out from its centre each time it scrolls into view, then shoves away and springs back while its list item is hovered. */
-export function DotCircle({ size = 30, className = "" }: { size?: number; className?: string }) {
+export function DotCircle({ size = 30, gap = GAP, dot = DOT, className = "" }: { size?: number; gap?: number; dot?: number; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -36,11 +36,11 @@ export function DotCircle({ size = 30, className = "" }: { size?: number; classN
     ctx.translate(PAD, PAD);
 
     const color = getComputedStyle(canvas).color;
-    const r = size / 2 - DOT;
+    const r = size / 2 - dot;
     const dots: Dot[] = [];
     // concentric rings, so the circle is truly round rather than a stepped grid
-    for (let rr = 0; rr <= r; rr += GAP) {
-      const count = rr === 0 ? 1 : Math.round((2 * Math.PI * rr) / GAP);
+    for (let rr = 0; rr <= r; rr += gap) {
+      const count = rr === 0 ? 1 : Math.round((2 * Math.PI * rr) / gap);
       for (let q = 0; q < count; q++) {
         const ang = (q / count) * Math.PI * 2 + rr * 0.35;
         const k = dots.length;
@@ -85,7 +85,7 @@ export function DotCircle({ size = 30, className = "" }: { size?: number; classN
         const y = size / 2 + (d.y - size / 2) * e + d.oy;
         ctx.globalAlpha = Math.min(e * 2, 1);
         ctx.beginPath();
-        ctx.arc(x, y, DOT, 0, Math.PI * 2);
+        ctx.arc(x, y, dot, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
@@ -126,7 +126,7 @@ export function DotCircle({ size = 30, className = "" }: { size?: number; classN
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onLeave);
     };
-  }, [size]);
+  }, [size, gap, dot]);
 
   // the wrapper keeps the layout at `size`; the canvas bleeds past it on every side
   return (

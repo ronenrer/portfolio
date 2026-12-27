@@ -149,16 +149,16 @@
         font-size: 4rem;
       }
 
-      /* Hebrew keeps the regular title font, as the display font is Latin only */
+      /* Hebrew has its own tall display face, as the Latin display font has no Hebrew letters */
       [dir="rtl"] & {
-        font-family: inherit;
-        font-size: 3rem;
-        font-weight: 600;
-        letter-spacing: -0.05em;
+        font-family: var(--font-karantina), var(--font-title), sans-serif;
+        font-size: 4.25rem;
+        font-weight: 700;
+        letter-spacing: 0;
         text-transform: none;
 
         @media (width >= 48rem) {
-          font-size: 3.6rem;
+          font-size: 5.5rem;
         }
       }
     }
@@ -172,10 +172,10 @@
       }
 
       [dir="rtl"] & {
-        font-size: 2.25rem;
+        font-size: 3.5rem;
 
         @media (width >= 48rem) {
-          font-size: 3.6rem;
+          font-size: 4.75rem;
         }
       }
     }
@@ -244,9 +244,12 @@
         width: fit-content;
         padding: 0.3rem 0.75rem;
         border-radius: 999px;
-        background: color-mix(in srgb, currentColor 12%, transparent);
+        /* the chip is lettered in a darker shade of the card's own colour */
+        color: color-mix(in srgb, var(--card-bg), black 55%);
+        background: rgb(255 255 255 / 0.4);
         font-size: 10px;
         line-height: 1.2;
+        letter-spacing: 0.05em;
 
         [dir="rtl"] & {
           font-size: 12px;
@@ -265,7 +268,8 @@
       }
 
       p:not(.label) {
-        max-width: 24rem;
+        max-width: 85%;
+        font-weight: 400;
         font-size: 1.125rem;
         line-height: 1.6;
 
