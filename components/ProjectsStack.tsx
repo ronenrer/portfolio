@@ -142,7 +142,7 @@ export const PROJECTS: StackProject[] = [
     bg: "#d98e7e",
     fg: "#1f1a18",
     description:
-      "A website for a popular Pilates studio in the heart of Tel Aviv. A quiet palette and clean typography carry the studio's calm and minimalist vibe, and let the movement speak for itself. The design is built around one clear step, booking a first session. It presents the classes and training courses, the six ways to work together, and the professional track and instructor courses, and leaves part of the convincing to student testimonials.",
+      "A website for a popular Pilates studio in the heart of Tel Aviv. A quiet palette and clean typography carry the studio's calm and minimalist vibe, and keep the focus on the movement. The design is built around one clear step, booking a first session. It presents the classes and training courses, the six ways to work together, and the professional track and instructor courses, and leaves part of the convincing to student testimonials.",
     href: "https://pilatestelaviv.co.il/",
     images: [
       { src: "/assets/pilates-1.webp", alt: "Pilates Nachmani website, home page" },
