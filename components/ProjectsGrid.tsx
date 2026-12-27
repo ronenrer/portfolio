@@ -6,7 +6,7 @@ import { BentoCard } from "@/components/BentoCard";
 export function ProjectsGrid({ onProjectClick }: HomeSectionProps) {
   const projects: Project[] = [
     { title: "Boosty (BoostAI)", id: "boosty", tag: "Minisites & App UX", type: "technical", span: "col-span-1 md:col-span-12" },
-    { title: "Regulus", id: "regulus", tag: "Development & Strategy", type: "technical", span: "col-span-1 md:col-span-6 row-span-1" },
+    { title: "Regulus", id: "regulus", tag: "Design Language · WordPress", type: "technical", span: "col-span-1 md:col-span-6 row-span-1" },
     { title: "Padel Tel Aviv", id: "padel", tag: "Interactive Design", type: "organic", span: "col-span-1 md:col-span-6 row-span-1" },
     { title: "Alma", id: "alma", tag: "Community Platform", type: "organic", span: "col-span-1 md:col-span-5 row-span-1" },
     { title: "Ethereal Builder", id: "ethereal", tag: "Design Systems", type: "technical", span: "col-span-1 md:col-span-7 row-span-1" },

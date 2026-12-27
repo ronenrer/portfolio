@@ -87,10 +87,17 @@
           stroke-width: 1.5;
           stroke-linecap: round;
           stroke-linejoin: round;
+          transition: stroke 200ms;
         }
 
+        /* hovered, the disc fills solid in the text colour and the icon takes the card's colour */
         &:hover:not(:disabled) {
-          background: color-mix(in srgb, currentColor 24%, transparent);
+          border-color: currentColor;
+          background: currentColor;
+
+          svg {
+            stroke: var(--card-bg);
+          }
         }
 
         /* the two arrows are soft filled discs, the close button an outlined one set a little apart */
@@ -106,6 +113,26 @@
         &:disabled {
           opacity: 0.3;
           cursor: default;
+        }
+      }
+
+      /* wide screens: a column, with the close button on top and the arrows below it, pointing up and down */
+      @media (width >= 48rem) {
+        flex-direction: column;
+
+        button:last-child {
+          order: -1;
+          margin-inline-start: 0;
+          margin-bottom: 0.375rem;
+        }
+
+        /* previous points up, next points down, in both directions of reading */
+        button:not(:last-child) svg {
+          rotate: 90deg;
+        }
+
+        [dir="rtl"] & button:not(:last-child) svg {
+          scale: 1;
         }
       }
     }
@@ -242,11 +269,10 @@
       /* the tag above the title, as a chip: 10px in English, 12px in Hebrew */
       > div:first-child .label {
         width: fit-content;
-        padding: 0.3rem 0.75rem;
-        border-radius: 999px;
-        /* the chip is lettered in a darker shade of the card's own colour */
-        color: color-mix(in srgb, var(--card-bg), black 55%);
-        background: rgb(255 255 255 / 0.4);
+        padding: 0;
+        /* no fill: the tag is lettered in the card's text colour, made transparent, so it is transparent white on the dark cards and transparent black on the light ones */
+        color: color-mix(in srgb, currentColor 55%, transparent);
+        background: none;
         font-size: 10px;
         line-height: 1.2;
         letter-spacing: 0.05em;
@@ -270,11 +296,11 @@
       p:not(.label) {
         max-width: 85%;
         font-weight: 400;
-        font-size: 1.125rem;
+        font-size: 1rem;
         line-height: 1.6;
 
         @media (width >= 48rem) {
-          font-size: 1.125rem;
+          font-size: 1rem;
           line-height: 1.6;
         }
       }

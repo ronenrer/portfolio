@@ -135,34 +135,36 @@ export const HE: Record<string, string> = {
   "Selected work": "עבודות נבחרות",
   "All projects": "כל הפרויקטים",
   "SaaS Platform": "פלטפורמת SaaS",
-  "App UX/UI": "UX/UI לאפליקציה",
+  "App UX/UI · Product Website": "UX/UI לאפליקציה · אתר מוצר",
   "Corporate Website": "אתר חברה",
   "Organization Website": "אתר ארגון",
   "Association Website": "אתר עמותה",
   "Business Website": "אתר עסקי",
   "Mobile App": "אפליקציית מובייל",
   "Minisites & App UX": "מיני־סייטים וחוויית אפליקציה",
-  "I built the minisites for Boosty's franchise clients, each a focused site that gives a branch what it needs without the weight of a full website. I also work on the UI and UX of the Boosty app itself: the dashboard, product pages and tasks table, shaped so a busy franchise workflow stays clear and quick to use.":
-    "בניתי את המיני־סייטים ללקוחות הזכיינות של Boosty, כל אחד אתר ממוקד שנותן לסניף את מה שהוא צריך בלי הכובד של אתר מלא. אני גם עובד על הממשק והחוויה של אפליקציית Boosty עצמה: הדשבורד, דפי המוצר וטבלת המשימות, כך שתהליך עבודה עמוס בזכיינות נשאר ברור ומהיר לשימוש.",
-  "Development & Strategy": "פיתוח ואסטרטגיה",
-  "Product development and strategy for Regulus, from the first idea through to a working, well-structured interface. The result is a company website that carries its message across six desktop screens, with a full mobile version designed alongside.":
-    "פיתוח מוצר ואסטרטגיה עבור Regulus, מהרעיון הראשון ועד ממשק עובד ובנוי היטב. התוצאה היא אתר חברה שמעביר את המסר שלה בשישה מסכי דסקטופ, עם גרסת מובייל מלאה שעוצבה במקביל.",
+  "The UI and UX of Boosty's product: the home page that explains what it does, and the app screens themselves, the dashboard, product pages and tasks table, shaped so a busy franchise workflow stays clear and quick to use. Behind the scenes I also built the minisites for Boosty's franchise clients, each a focused site that gives a branch what it needs.":
+    "עיצוב הממשק והחוויה של המוצר של Boosty: דף הבית שמסביר מה הוא עושה, ומסכי האפליקציה עצמה, הדשבורד, דפי המוצר וטבלת המשימות, כך שתהליך עבודה עמוס בזכיינות נשאר ברור ומהיר לשימוש. מאחורי הקלעים: בניית המיני־סייטים ללקוחות הזכיינות של Boosty, כל אחד אתר ממוקד שנותן לסניף את מה שהוא צריך.",
+  "Design Language · WordPress": "שפה עיצובית · וורדפרס",
+  "I created Regulus's design language and built its company website end to end on WordPress. The site carries the message across six desktop screens, with a full mobile version designed alongside.":
+    "יצירת השפה העיצובית של Regulus ופיתוח אתר החברה מקצה לקצה בוורדפרס. האתר מעביר את המסר בשישה מסכי דסקטופ, עם גרסת מובייל מלאה שעוצבה במקביל.",
   "A.C.I": "התאחדות המלאכה והתעשייה",
   "Interactive Design": "עיצוב אינטראקטיבי",
-  "Website design for the national organization representing crafts and industry in Israel. It brings a professional library, the sectors it represents, and the organization's history and vision into one clear structure, with a mobile version that keeps it all within reach.":
-    "עיצוב אתר לארגון הארצי המייצג את המלאכה והתעשייה בישראל. האתר מאחד ספרייה מקצועית, את הענפים שהארגון מייצג ואת ההיסטוריה והחזון שלו במבנה ברור אחד, עם גרסת מובייל ששומרת הכול בהישג יד.",
+  "Design · Advanced Development · Integrations": "עיצוב · פיתוח מתקדם · התממשקויות",
+  "Design · WordPress Multisite": "עיצוב · מולטיסייט בוורדפרס",
+  "Website design and development on WordPress for the national organization representing crafts and industry in Israel. It brings a professional library, the sectors it represents, and the organization's history and vision into one clear structure, with a mobile version that keeps it all within reach. I also built a multisite dashboard for the sector members' minisites, which makes it a large-scale WordPress website.":
+    "עיצוב ופיתוח אתר בוורדפרס לארגון הארצי המייצג את המלאכה והתעשייה בישראל. האתר מאחד ספרייה מקצועית, את הענפים שהארגון מייצג ואת ההיסטוריה והחזון שלו במבנה ברור אחד, עם גרסת מובייל ששומרת הכול בהישג יד. בנוסף, דשבורד מולטיסייט למיני־סייטים של חברי הענפים הופך אותו לאתר וורדפרס רחב היקף.",
   "Amutat Yam": "עמותת חיל הים",
   "Community Website": "אתר קהילה",
-  "A website for the naval veterans' association: its events, culture and learning, with a clear way in for every visitor. It gives space to the news and magazine, the horizons and ways to join, and the historical background that holds the community together.":
-    "אתר לעמותת יוצאי חיל הים: אירועים, תרבות ולמידה, עם דרך כניסה ברורה לכל מבקר. הוא נותן מקום לחדשות ולמגזין, לאופקים ולדרכי ההצטרפות, ולרקע ההיסטורי שמחזיק את הקהילה.",
+  "A website for the naval veterans' association: events, culture and learning, news and magazine, and the history that holds the community together. I built it end to end on WordPress, including member login synced in real time with the association's CRM through an API, members-only areas and categories, many content areas, a digital magazine, a shop, online donations and a custom editing interface.":
+    "אתר לעמותת יוצאי חיל הים: אירועים, תרבות ולמידה, חדשות ומגזין, והרקע ההיסטורי שמחזיק את הקהילה. פיתוח מקצה לקצה בוורדפרס, כולל התחברות חברים שמסונכרנת בזמן אמת עם מערכת ה-CRM של העמותה דרך API, אזורים וקטגוריות לחברים בלבד, אזורי תוכן רבים, מגזין דיגיטלי, חנות, תרומות מקוונות וממשק עריכה מותאם.",
   "Alma": "עלמא",
   "Community Platform": "פלטפורמה קהילתית",
-  "A community platform for culture and learning, with a clear way in for every visitor. Learning, culture and the story of the community each get their own page, kept consistent on desktop and on mobile.":
-    "פלטפורמה קהילתית לתרבות ולמידה, עם דרך כניסה ברורה לכל מבקר. למידה, תרבות וסיפור הקהילה מקבלים כל אחד דף משלו, באותה שפה עיצובית בדסקטופ ובמובייל.",
+  "A website for Alma, a home for Hebrew culture that runs courses, fellowship programs and public events. The work began with sessions with the association's team and an in-depth process on the different parts of its activity, to decide what the site needs to convey. The design then gives learning, culture and the story of the community each their own page, with a clear way in for every visitor, from the events calendar and course listings to donations and the newsletter, in one visual language on desktop and on mobile.":
+    "אתר עבור עלמא, בית לתרבות עברית שמפעיל קורסים, תוכניות עמיתים ואירועים פתוחים לקהל. העבודה החלה בישיבות עם צוות העמותה ובתהליך עומק סביב היבטים שונים של הפעילות, כדי להחליט מה האתר צריך להעביר. מתוך כך העיצוב נותן ללמידה, לתרבות ולסיפור הקהילה דף משלהם, עם דרך כניסה ברורה לכל מבקר, מלוח האירועים ורשימת הקורסים ועד תרומות והרשמה לניוזלטר, בשפה עיצובית אחת בדסקטופ ובמובייל.",
   "Pilates Nachmani": "פילאטיס נחמני",
   "Website Design": "עיצוב אתר",
-  "A website for a personal Pilates studio in Tel Aviv: classes, training courses and a simple way to book a first session. It lays out the six ways to work together, the professional track and instructor courses, and lets student testimonials do some of the convincing.":
-    "אתר לסטודיו פילאטיס אישי בתל אביב: שיעורים, קורסי הכשרה ודרך פשוטה לקבוע שיעור ראשון. הוא מציג את ששת האפיקים לעבודה משותפת, את המסלול המקצועי וקורסי ההדרכה, ונותן להמלצות של תלמידים לעשות חלק מהשכנוע.",
+  "A website for a popular Pilates studio in the heart of Tel Aviv. A quiet palette and clean typography carry the studio's calm and minimalist vibe, and let the movement speak for itself. The design is built around one clear step, booking a first session. It presents the classes and training courses, the six ways to work together, and the professional track and instructor courses, and leaves part of the convincing to student testimonials.":
+    "אתר לסטודיו פילאטיס פופולרי בלב תל אביב. הרוגע והמינימליזם של המקום מתבטאים בצבעים השקטים והניקיון הטיפוגרפי שמאפשרים לתנועות לדבר. העיצוב בנוי סביב צעד אחד ברור, קביעת שיעור ראשון. האתר מציג את השיעורים וקורסי ההכשרה, את ששת האפיקים לעבודה משותפת ואת המסלול המקצועי וקורסי ההדרכה, ומשאיר להמלצות התלמידים חלק מהשכנוע.",
   "Product Design & Development": "עיצוב ופיתוח מוצר",
   "A family budget app with voice entry, cash-flow forecasting, daily and weekly insights, and automatic sync with bank accounts, credit cards and email.":
     "אפליקציית תקציב משפחתי עם הזנה קולית, תחזית תזרים, תובנות יומיות ושבועיות וסנכרון אוטומטי עם חשבונות בנק, כרטיסי אשראי ואימייל.",

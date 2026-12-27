@@ -29,11 +29,11 @@ export const PROJECTS: StackProject[] = [
   {
     title: "Boosty",
     kind: "SaaS Platform",
-    tag: "App UX/UI",
+    tag: "App UX/UI · Product Website",
     bg: "#b9d2d6",
     fg: "#121212",
     description:
-      "I built the minisites for Boosty's franchise clients, each a focused site that gives a branch what it needs without the weight of a full website. I also work on the UI and UX of the Boosty app itself: the dashboard, product pages and tasks table, shaped so a busy franchise workflow stays clear and quick to use.",
+      "The UI and UX of Boosty's product: the home page that explains what it does, and the app screens themselves, the dashboard, product pages and tasks table, shaped so a busy franchise workflow stays clear and quick to use. Behind the scenes I also built the minisites for Boosty's franchise clients, each a focused site that gives a branch what it needs.",
     href: "https://boosty.ai/",
     images: [
       { src: "/assets/boosty-hero.webp", alt: "Boosty home page" },
@@ -63,11 +63,11 @@ export const PROJECTS: StackProject[] = [
   {
     title: "Regulus",
     kind: "Corporate Website",
-    tag: "Development & Strategy",
+    tag: "Design Language · WordPress",
     bg: "#78cc82",
     fg: "#121212",
     description:
-      "Product development and strategy for Regulus, from the first idea through to a working, well-structured interface. The result is a company website that carries its message across six desktop screens, with a full mobile version designed alongside.",
+      "I created Regulus's design language and built its company website end to end on WordPress. The site carries the message across six desktop screens, with a full mobile version designed alongside.",
     href: "https://regulus.com",
     images: [
       { src: "/assets/regulus-s1.webp", alt: "Regulus website, screen 1", only: "desktop" },
@@ -88,11 +88,11 @@ export const PROJECTS: StackProject[] = [
   {
     title: "A.C.I",
     kind: "Organization Website",
-    tag: "Interactive Design",
+    tag: "Design · WordPress Multisite",
     bg: "#ec6a5d",
     fg: "#121212",
     description:
-      "Website design for the national organization representing crafts and industry in Israel. It brings a professional library, the sectors it represents, and the organization's history and vision into one clear structure, with a mobile version that keeps it all within reach.",
+      "Website design and development on WordPress for the national organization representing crafts and industry in Israel. It brings a professional library, the sectors it represents, and the organization's history and vision into one clear structure, with a mobile version that keeps it all within reach. I also built a multisite dashboard for the sector members' minisites, which makes it a large-scale WordPress website.",
     href: "https://aci.org.il",
     images: [
       { src: "/assets/union-crafts-2.webp", alt: "Union of Crafts and Industry website" },
@@ -105,11 +105,11 @@ export const PROJECTS: StackProject[] = [
   {
     title: "Amutat Yam",
     kind: "Association Website",
-    tag: "Website Design",
+    tag: "Design · Advanced Development · Integrations",
     bg: "#1b2f74",
     fg: "#f6f1ea",
     description:
-      "A website for the naval veterans' association: its events, culture and learning, with a clear way in for every visitor. It gives space to the news and magazine, the horizons and ways to join, and the historical background that holds the community together.",
+      "A website for the naval veterans' association: events, culture and learning, news and magazine, and the history that holds the community together. I built it end to end on WordPress, including member login synced in real time with the association's CRM through an API, members-only areas and categories, many content areas, a digital magazine, a shop, online donations and a custom editing interface.",
     href: "https://amutayam.org.il",
     images: [
       { src: "/assets/heil-hayam-1.webp", alt: "Amutat Yam website, home page" },
@@ -125,7 +125,7 @@ export const PROJECTS: StackProject[] = [
     bg: "#1f1f1f",
     fg: "#f6f1ea",
     description:
-      "A community platform for culture and learning, with a clear way in for every visitor. Learning, culture and the story of the community each get their own page, kept consistent on desktop and on mobile.",
+      "A website for Alma, a home for Hebrew culture that runs courses, fellowship programs and public events. The work began with sessions with the association's team and an in-depth process on the different parts of its activity, to decide what the site needs to convey. The design then gives learning, culture and the story of the community each their own page, with a clear way in for every visitor, from the events calendar and course listings to donations and the newsletter, in one visual language on desktop and on mobile.",
     href: "https://alma.org.il/",
     images: [
       { src: "/assets/alma-0.webp", alt: "Alma website, home page" },
@@ -142,7 +142,7 @@ export const PROJECTS: StackProject[] = [
     bg: "#d98e7e",
     fg: "#1f1a18",
     description:
-      "A website for a personal Pilates studio in Tel Aviv: classes, training courses and a simple way to book a first session. It lays out the six ways to work together, the professional track and instructor courses, and lets student testimonials do some of the convincing.",
+      "A website for a popular Pilates studio in the heart of Tel Aviv. A quiet palette and clean typography carry the studio's calm and minimalist vibe, and let the movement speak for itself. The design is built around one clear step, booking a first session. It presents the classes and training courses, the six ways to work together, and the professional track and instructor courses, and leaves part of the convincing to student testimonials.",
     href: "https://pilatestelaviv.co.il/",
     images: [
       { src: "/assets/pilates-1.webp", alt: "Pilates Nachmani website, home page" },
@@ -492,10 +492,10 @@ function Panel({
             {nav && (
               <nav className="work-nav" aria-label="Projects">
                 <button type="button" onClick={() => nav.step(-1)} disabled={index === 0} aria-label="Previous project">
-                  <svg viewBox="0 0 24 24" aria-hidden><path d="M19 12H5m6-6-6 6 6 6" /></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
                 </button>
                 <button type="button" onClick={() => nav.step(1)} disabled={last} aria-label="Next project">
-                  <svg viewBox="0 0 24 24" aria-hidden><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg>
                 </button>
                 <button type="button" onClick={nav.close} aria-label={t("All projects")} title={t("All projects")}>
                   <svg viewBox="0 0 24 24" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg>
