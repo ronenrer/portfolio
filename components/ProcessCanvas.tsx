@@ -360,13 +360,14 @@ export function ProcessCanvas() {
     let buildStart = 0;
     let planarW = 1; // 1 = flat drawing (gentle swing), 0 = 3D object (full spin)
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
       const rect = canvas.getBoundingClientRect();
       w = rect.width;
       h = rect.height;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // scale by the real ratio of bitmap to box, so a fractional box size never stretches (and softens) the dots
+      ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
     };
     resize();
     const ro = new ResizeObserver(resize);
@@ -481,7 +482,7 @@ export function ProcessCanvas() {
           <canvas
             ref={canvasRef}
             aria-hidden="true"
-            className="pointer-events-none absolute -end-[14%] top-10 h-[42%] w-[68%] sm:inset-y-0 sm:end-auto sm:start-0 sm:h-full sm:w-[58%]"
+            className="pointer-events-none absolute -end-8 top-10 h-80 w-72 sm:inset-y-0 sm:end-auto sm:start-0 sm:h-full sm:w-[58%]"
           />
 
           <div className="relative z-10 col-span-12 flex flex-col justify-end gap-6 self-end pb-6 sm:col-span-6 sm:col-start-7 sm:self-center sm:pb-0 lg:col-span-5 lg:col-start-8">
