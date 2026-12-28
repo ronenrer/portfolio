@@ -191,9 +191,15 @@
 
     h3 {
       font-family: var(--project-font), sans-serif;
-      font-size: 3.25rem;
+      font-size: 2.5rem;
       font-weight: 400;
       line-height: 1;
+      /* space between the title and the text under it, on a phone */
+      margin-bottom: 1.25rem;
+
+      @media (width >= 48rem) {
+        margin-bottom: 0;
+      }
       letter-spacing: 0;
       text-transform: uppercase;
       transition:
@@ -207,7 +213,7 @@
       /* Hebrew has its own tall display face, as the Latin display font has no Hebrew letters */
       [dir="rtl"] & {
         font-family: var(--font-karantina), var(--font-title), sans-serif;
-        font-size: 4.25rem;
+        font-size: 3.5rem;
         font-weight: 700;
         letter-spacing: 0;
         text-transform: none;
@@ -220,14 +226,14 @@
 
     &[data-long] h3 {
       max-width: 85%;
-      font-size: 2.75rem;
+      font-size: 2.25rem;
 
       @media (width >= 48rem) {
         font-size: 3.5rem;
       }
 
       [dir="rtl"] & {
-        font-size: 3.5rem;
+        font-size: 3rem;
 
         @media (width >= 48rem) {
           font-size: 4.75rem;
