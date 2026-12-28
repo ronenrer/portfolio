@@ -56,13 +56,13 @@ const heading = Anton({
 });
 
 export const metadata: Metadata = {
-  title: "Design . Websites . Apps . Development",
+  title: "RER - Design . Websites . Apps . Development",
   description: "Portfolio — websites, landing pages and apps, designed and built end to end.",
   metadataBase: new URL("https://ronenrashty.com"),
   openGraph: {
     type: "website",
     siteName: "Ronen Rashty",
-    title: "Design . Websites . Apps . Development",
+    title: "RER - Design . Websites . Apps . Development",
     description: "Portfolio — websites, landing pages and apps, designed and built end to end.",
   },
   twitter: { card: "summary_large_image" },
