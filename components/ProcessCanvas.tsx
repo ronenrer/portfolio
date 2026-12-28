@@ -254,7 +254,7 @@ function sphere(): P3[] {
   });
 }
 
-/** A rocket with fins, a porthole, a jittery flame and one stubborn bug hitching a ride. */
+/** A rocket with fins, a porthole and a jittery flame. */
 function rocket(): P3[] {
   const edges: P3[] = [];
   const profile = (y: number) =>
@@ -293,22 +293,6 @@ function rocket(): P3[] {
     const tip: P3 = [0, -1.12, 0];
     edges.push(p0, p1, p1, p2, p2, tip);
   }
-  // bug on the side: body rings, legs, antennae
-  const bx = 0.43;
-  const by = 0.5;
-  const bz = 0.12;
-  for (let i = 0; i < 14; i++) {
-    const a0 = (i / 14) * Math.PI * 2;
-    const a1 = ((i + 1) / 14) * Math.PI * 2;
-    edges.push([bx + Math.cos(a0) * 0.1, by + Math.sin(a0) * 0.08, bz], [bx + Math.cos(a1) * 0.1, by + Math.sin(a1) * 0.08, bz]);
-    edges.push([bx + Math.cos(a0) * 0.06, by, bz + Math.sin(a0) * 0.06], [bx + Math.cos(a1) * 0.06, by, bz + Math.sin(a1) * 0.06]);
-  }
-  for (const dy of [-0.05, 0, 0.05]) {
-    edges.push([bx, by + dy, bz], [bx + 0.04, by + dy - 0.09, bz + 0.08]);
-    edges.push([bx, by + dy, bz], [bx + 0.04, by + dy - 0.09, bz - 0.08]);
-  }
-  edges.push([bx - 0.08, by + 0.05, bz], [bx - 0.14, by + 0.16, bz + 0.03]);
-  edges.push([bx - 0.08, by + 0.05, bz], [bx - 0.14, by + 0.16, bz - 0.03]);
   const flipped = edges.map(([x, y, z]): P3 => [x, -y, z]); // canvas y points down: nose up
   return fill((t) => weighted(flipped, t));
 }
