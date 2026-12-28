@@ -204,7 +204,7 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
 
               {/* Phone — enters after the illustration */}
               <motion.div
-                className="relative z-10 ms-auto -me-6 mt-10 w-[min(300px,84vw)] lg:-me-14 lg:mt-12"
+                className="relative z-10 ms-auto me-2 mt-10 w-[min(300px,84vw)] lg:-me-14 lg:mt-12"
                 initial={
                   reduceMotion
                     ? { opacity: 0 }
