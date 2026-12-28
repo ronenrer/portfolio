@@ -349,7 +349,7 @@
         }
 
         font-weight: 400;
-        font-size: 1rem;
+        font-size: 0.875rem;
         line-height: 1.6;
 
         @media (width >= 48rem) {
