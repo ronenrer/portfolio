@@ -111,7 +111,11 @@
       line-height: 1;
       letter-spacing: 0.04em;
       -webkit-text-fill-color: transparent;
-      -webkit-text-stroke: 1px currentColor;
+      -webkit-text-stroke: 0.5px currentColor;
+
+      @media (width >= 48rem) {
+        -webkit-text-stroke: 1px currentColor;
+      }
     }
 
     .tags {
