@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Inter,
   Inter_Tight,
@@ -54,6 +54,11 @@ const heading = Anton({
   subsets: ["latin"],
   weight: "400",
 });
+
+// the phone's status bar keeps one dark colour, whatever section is behind it
+export const viewport: Viewport = {
+  themeColor: "#000000",
+};
 
 export const metadata: Metadata = {
   title: "RER - Design . Websites . Apps . Development",

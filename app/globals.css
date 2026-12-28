@@ -40,6 +40,11 @@
   --font-display: var(--font-instrument), Georgia, serif;
 }
 
+/* behind the phone's status bar and in the overscroll: always the same dark */
+html {
+  background-color: #000;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
