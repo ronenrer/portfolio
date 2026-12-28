@@ -99,7 +99,7 @@ export function Strategy() {
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.15 + i * 0.22 }}
             className="flex items-center border-b border-[#222222]/15 bg-white px-[20px] py-[14px] last:border-b-0 xl:flex-1 xl:border-b-0 xl:border-s xl:first:border-s-0">
-            <DotCircle size={30} className="me-3 hidden shrink-0 self-center text-brand xl:block" />
+            <DotCircle size={30} className="me-3 shrink-0 self-center text-brand" />
             <span>{t(item)}</span>
           </motion.li>
         ))}
