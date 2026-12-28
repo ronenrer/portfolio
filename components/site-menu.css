@@ -295,6 +295,11 @@
 
     .logo {
       left: 1rem;
+
+      > span {
+        font-size: 1.5rem;
+        font-weight: 500;
+      }
     }
 
     .toggle {
