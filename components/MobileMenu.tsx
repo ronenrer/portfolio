@@ -13,7 +13,8 @@ export function MobileMenu({ open, items, current, onNavigate }: MenuSections & 
     onNavigate();
     // the link of the section already on screen only closes the sheet
     if (id === current) return;
-    goToSection(id);
+    // the page's transition starts once the sheet has faded away (100ms in site-menu.css), so it is not captured in it
+    window.setTimeout(() => goToSection(id), 120);
   };
 
   return (
