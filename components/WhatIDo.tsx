@@ -3,9 +3,9 @@
 import { useT } from "@/components/Locale";
 import { SectionLabel } from "@/components/SectionLabel";
 import { DotCircle } from "@/components/DotCircle";
-import { useRef, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { TitleAnimation } from "@/components/TitleAnimation";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -119,11 +119,17 @@ const ROWS: { icon: keyof typeof ICONS; title: string; text: string }[] = [
 export function WhatIDo(): ReactNode {
   const t = useT();
   const reduce = useReducedMotion();
+  // the rows fade in once the title's letters have all dropped in, and go again when the title goes back out
+  const titleDone = useMotionValue(0);
+  const [titleIn, setTitleIn] = useState(false);
+  useMotionValueEvent(titleDone, "change", (v) => {
+    if (v >= 0.97) setTitleIn(true);
+    else if (v < 0.6) setTitleIn(false);
+  });
   const rise = (delay = 0) => ({
     initial: reduce ? false : { opacity: 0, y: 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.3 },
-    transition: { duration: 0.8, ease: EASE, delay },
+    animate: reduce || titleIn ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },
+    transition: { duration: 0.8, ease: EASE, delay: titleIn ? delay : 0 },
   });
 
   return (
@@ -135,6 +141,7 @@ export function WhatIDo(): ReactNode {
       </div>
 
       <TitleAnimation
+        progressOut={titleDone}
         className="max-w-4xl text-4xl font-semibold leading-[0.98] tracking-[-0.045em] text-primary sm:text-6xl lg:text-7xl"
         parts={[
           { text: t("Sites, apps and the support ") },
@@ -149,7 +156,7 @@ export function WhatIDo(): ReactNode {
         {ROWS.map((r, idx) => (
           <motion.li
             key={r.title}
-            {...rise(0.05 * idx)}
+            {...rise(0.12 * idx)}
             className="group grid grid-cols-1 items-center gap-6 border-t border-primary/80 py-8 transition-colors hover:border-brand md:grid-cols-12 md:gap-8 md:py-10"
           >
             <h3 className="text-2xl font-semibold tracking-[-0.03em] text-primary transition-colors group-hover:text-brand md:col-span-5 md:text-3xl">
