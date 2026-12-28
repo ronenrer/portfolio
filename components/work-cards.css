@@ -40,6 +40,8 @@
     /* on a phone the text can be taller than the card: the card scrolls inside itself down to the screens */
     @media (width < 48rem) {
       overflow-y: auto;
+      /* a card scrolled to its end does not hand the drag on to the page: only the arrows change the card */
+      overscroll-behavior: contain;
       scrollbar-width: none;
 
       &::-webkit-scrollbar {

@@ -625,18 +625,21 @@ export function ProjectsStack({ compact, startAt = 0, onClose }: { onProjectClic
     return () => c.stop();
   }, [entered, reduce, replayIn]);
 
-  // On a phone, opened from the list, the cards change only with the arrows: the page itself cannot be scrolled by hand
-  // (the arrows still move it, and each card scrolls inside itself)
+  // On a phone, opened from the list, the cards change only with the arrows: dragging or wheeling the page does nothing
+  // (the arrows still move it, and a card that is taller than the screen scrolls inside itself)
   const onPhone = useIsPhone();
   useEffect(() => {
     if (!compact || !onPhone) return;
-    const { documentElement: html, body } = document;
-    const before = [html.style.overflow, body.style.overflow];
-    html.style.overflow = "hidden";
-    body.style.overflow = "hidden";
+    const stop = (e: Event) => {
+      const card = (e.target as Element | null)?.closest?.(".card");
+      if (card && card.scrollHeight > card.clientHeight + 1) return;
+      e.preventDefault();
+    };
+    document.addEventListener("touchmove", stop, { passive: false });
+    document.addEventListener("wheel", stop, { passive: false });
     return () => {
-      html.style.overflow = before[0];
-      body.style.overflow = before[1];
+      document.removeEventListener("touchmove", stop);
+      document.removeEventListener("wheel", stop);
     };
   }, [compact, onPhone]);
 
