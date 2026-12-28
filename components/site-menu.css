@@ -444,7 +444,8 @@
   }
 
   @media (width < 48rem) {
-    &:not([data-open]) .logo[data-over-hero] {
+    &:not([data-open]) .logo[data-over-hero],
+    &:not([data-open]) .toggle[data-over-hero] {
       display: none;
     }
 

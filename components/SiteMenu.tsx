@@ -214,6 +214,7 @@ export function SiteMenu({ flat = false, tagline = false }: { flat?: boolean; ta
       <button
         type="button"
         className="toggle"
+        data-over-hero={overHero || undefined}
         data-dark={(flat ? bar?.dark : dark.right) || undefined}
         onClick={() => setMenuOpen((v) => !v)}
         aria-label={t(menuOpen ? "Close menu" : "Open menu")}
