@@ -48,13 +48,14 @@
     > span {
       font-family: var(--font-logo), var(--font-title), sans-serif;
       font-size: 1.875rem;
+      font-weight: 500;
       letter-spacing: -0.04em;
     }
 
     /* the tagline under the logotype */
     small {
       font-size: 0.5625rem;
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.4;
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -295,11 +296,6 @@
 
     .logo {
       left: 1rem;
-
-      > span,
-      small {
-        font-weight: 500;
-      }
     }
 
     .toggle {
