@@ -324,39 +324,19 @@ function PanFrame({
   );
 }
 
-/** Mobile: the phone screens slide sideways as the page scrolls, each held at the left edge before the next glides in. */
-function PhoneRow({ phones, pan, reduce, onPick }: { phones: Img[]; pan: MotionValue<number>; reduce: boolean; onPick?: (i: Img) => void }) {
-  const box = useRef<HTMLDivElement>(null);
-  const row = useRef<HTMLDivElement>(null);
-  const version = useMotionValue(0);
-  const x = useTransform([pan, version], ([p]: number[]) => {
-    const first = row.current?.children[0] as HTMLElement | undefined;
-    const second = row.current?.children[1] as HTMLElement | undefined;
-    const W = box.current?.clientWidth ?? 0;
-    if (!first || !second || reduce) return 0;
-    const stride = second.offsetLeft - first.offsetLeft;
-    const t = Math.min(1, Math.max(0, p)) * (phones.length - 1);
-    const i = Math.min(phones.length - 2, Math.floor(t));
-    const g = Math.min(1, Math.max(0, ((t - i) - 0.5) / 0.5));
-    const idx = Math.min(phones.length - 1, i + g * g * (3 - 2 * g));
-    // left-aligned (no gap before the first screen); the last one stops at the right edge
-    const rowW = row.current?.scrollWidth ?? 0;
-    return Math.max(W - rowW, -idx * stride);
-  });
-
-  useEffect(() => {
-    const ro = new ResizeObserver(() => version.set(version.get() + 1));
-    if (box.current) ro.observe(box.current);
-    return () => ro.disconnect();
-  }, [version]);
-
+/** Mobile: every project's gallery is a row you swipe sideways, one picture after another, snapping into place. */
+function SwipeRow({ slides, phones, onPick }: { slides: Img[]; phones: boolean; onPick?: (i: Img) => void }) {
   return (
-    <div ref={box} dir="ltr" className="flex h-[56vh] w-full items-center overflow-hidden md:hidden">
-      <motion.div ref={row} style={{ x, willChange: "transform" }} className="flex shrink-0 items-center gap-4">
-        {phones.map((g) => (
-          <Pic key={g.src} image={g} onPick={onPick} className="block w-[calc(52vh*0.462)] max-w-[64vw] shrink-0" />
-        ))}
-      </motion.div>
+    <div
+      dir="ltr"
+      className="swipe-row -mx-[var(--pad)] flex w-[calc(100%+2*var(--pad))] snap-x snap-mandatory items-start gap-3 overflow-x-auto overflow-y-hidden px-[var(--pad)] pb-2 [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden"
+      style={{ scrollPaddingInline: "var(--pad)", touchAction: "pan-x pan-y" }}
+    >
+      {slides.map((g) => (
+        <div key={g.src} className={`snap-start shrink-0 ${phones ? "w-[62vw] max-w-[16rem]" : "max-h-[26rem] w-[82%] overflow-hidden rounded-[10px]"}`}>
+          <Pic image={g} onPick={onPick} className="block w-full" />
+        </div>
+      ))}
     </div>
   );
 }
@@ -397,24 +377,23 @@ export function ScrollShot({
 
   // Projects made of phone screens (image groups) swipe sideways on mobile
   const phones = images.some((i) => i.group) ? images.flatMap((i) => i.group ?? []) : null;
+  // every picture of the project, one after another, for the swipe row on a phone
+  const slides = images.flatMap((i) => i.group ?? [i]).filter((i) => i.only !== "desktop");
   // A project made of separate phone screens zooms one screen at a time; the others zoom the whole panning frame
   const [zoomImg, setZoomImg] = useState<Img | null>(null);
   const rtl = useIsRtl();
 
   return (
     <>
-      {phones && (
-        <PhoneRow
-          phones={phones}
-          pan={pan}
-          reduce={reduce}
-          // on a phone a tap opens one screen on its own, full size
-          onPick={(img) => {
-            setZoomImg(img);
-            setZoomed(true);
-          }}
-        />
-      )}
+      <SwipeRow
+        slides={slides}
+        phones={!!phones}
+        // on a phone a tap opens one picture on its own, full size
+        onPick={(img) => {
+          setZoomImg(img);
+          setZoomed(true);
+        }}
+      />
       <PanFrame
         images={images}
         pan={pan}
@@ -425,7 +404,7 @@ export function ScrollShot({
           setZoomImg(phones?.some((p) => p.src === img.src) ? img : null);
           setZoomed(true);
         }}
-        className={`w-full [clip-path:inset(0_-4rem)] md:h-full ${phones ? "hidden md:block" : "h-[40vh]"}`}
+        className="hidden w-full [clip-path:inset(0_-4rem)] md:block md:h-full"
       />
       <AnimatePresence>
         {zoomed && (
