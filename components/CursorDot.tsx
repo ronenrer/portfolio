@@ -36,7 +36,7 @@ export function CursorDot() {
   const [light, setLight] = useState(false);
 
   useEffect(() => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 48rem)").matches) return;
     let was = false;
     const move = (e: MouseEvent) => {
       mx.set(e.clientX);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useT } from "@/components/Locale";
+import { useIsRtl, useT } from "@/components/Locale";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, easeInOut, motion, useMotionValue, useReducedMotion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { TitleAnimation } from "@/components/TitleAnimation";
@@ -25,7 +25,7 @@ export type StackProject = {
   images: Img[];
 };
 
-type Img = { src: string; group?: Img[]; rounded?: boolean; webp1x?: string; webp2x?: string; alt: string; narrow?: boolean; only?: "desktop" | "mobile"; scroll?: { header: string; body: string; bottom?: string } };
+type Img = { src: string; he?: string; group?: Img[]; rounded?: boolean; webp1x?: string; webp2x?: string; alt: string; narrow?: boolean; only?: "desktop" | "mobile"; scroll?: { header: string; body: string; bottom?: string } };
 
 export const PROJECTS: StackProject[] = [
   {
@@ -168,18 +168,18 @@ export const PROJECTS: StackProject[] = [
         src: "/assets/floe-5.webp",
         alt: "Floe app, the main screen with surplus, spending and income",
         group: [
-          { src: "/assets/floe-5.webp", alt: "Floe app, the main screen: surplus, spending, income, forecast and latest transactions", rounded: true },
-          { src: "/assets/floe-1.webp", alt: "Floe app, latest transactions and expected transactions with the next card charge", rounded: true },
-          { src: "/assets/floe-2.webp", alt: "Floe app, adding a transaction by voice or text, with category, payment method and date", rounded: true },
+          { src: "/assets/floe-5.webp", he: "/assets/floe-5-he.webp", alt: "Floe app, the main screen: surplus, spending, income, forecast and latest transactions", rounded: true },
+          { src: "/assets/floe-1.webp", he: "/assets/floe-1-he.webp", alt: "Floe app, latest transactions and expected transactions with the next card charge", rounded: true },
+          { src: "/assets/floe-2.webp", he: "/assets/floe-2-he.webp", alt: "Floe app, adding a transaction by voice or text, with category, payment method and date", rounded: true },
         ],
       },
       {
         src: "/assets/floe-3.webp",
         alt: "Floe app, budget editor, expected payments and settings",
         group: [
-          { src: "/assets/floe-7.webp", alt: "Floe app, recurring income and expenses recorded automatically each month", rounded: true },
-          { src: "/assets/floe-8.webp", alt: "Floe app, a category compared with previous months", rounded: true },
-          { src: "/assets/floe-9.webp", alt: "Floe app, spending by payment method with a chart", rounded: true },
+          { src: "/assets/floe-7.webp", he: "/assets/floe-7-he.webp", alt: "Floe app, recurring income and expenses recorded automatically each month", rounded: true },
+          { src: "/assets/floe-8.webp", he: "/assets/floe-8-he.webp", alt: "Floe app, a category compared with previous months", rounded: true },
+          { src: "/assets/floe-9.webp", he: "/assets/floe-9-he.webp", alt: "Floe app, the spending breakdown with a chart", rounded: true },
         ],
       },
     ],
@@ -195,7 +195,21 @@ const SLIDE = 1;
 export const PAN = STEP - SLIDE;
 export const OUTRO = PAN + 0.8;
 
+/** True on a phone-sized screen (below the md breakpoint). */
+function useIsPhone() {
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 47.99rem)");
+    const set = () => setPhone(mq.matches);
+    set();
+    mq.addEventListener("change", set);
+    return () => mq.removeEventListener("change", set);
+  }, []);
+  return phone;
+}
+
 function Pic({ image, onPick, zoomable, className = "block w-full" }: { image: Img; onPick?: (i: Img) => void; zoomable?: boolean; className?: string }) {
+  const rtl = useIsRtl();
   if (image.scroll) {
     // A phone screen that scrolls inside its own frame: sticky header, tall body, and the reminder bubbles
     // and add button pinned over the bottom
@@ -227,7 +241,7 @@ function Pic({ image, onPick, zoomable, className = "block w-full" }: { image: I
     >
       {image.webp1x && image.webp2x && <source type="image/webp" srcSet={`${image.webp1x} 1x, ${image.webp2x} 2x`} />}
       <img
-        src={image.src}
+        src={rtl && image.he ? image.he : image.src}
         alt={image.alt}
         draggable={false}
         onClick={onPick ? () => onPick(image) : undefined}
@@ -311,7 +325,7 @@ function PanFrame({
 }
 
 /** Mobile: the phone screens slide sideways as the page scrolls, each held at the left edge before the next glides in. */
-function PhoneRow({ phones, pan, reduce }: { phones: Img[]; pan: MotionValue<number>; reduce: boolean }) {
+function PhoneRow({ phones, pan, reduce, onPick }: { phones: Img[]; pan: MotionValue<number>; reduce: boolean; onPick?: (i: Img) => void }) {
   const box = useRef<HTMLDivElement>(null);
   const row = useRef<HTMLDivElement>(null);
   const version = useMotionValue(0);
@@ -340,7 +354,7 @@ function PhoneRow({ phones, pan, reduce }: { phones: Img[]; pan: MotionValue<num
     <div ref={box} dir="ltr" className="flex h-[56vh] w-full items-center overflow-hidden md:hidden">
       <motion.div ref={row} style={{ x, willChange: "transform" }} className="flex shrink-0 items-center gap-4">
         {phones.map((g) => (
-          <Pic key={g.src} image={g} className="block w-[calc(52vh*0.462)] max-w-[64vw] shrink-0" />
+          <Pic key={g.src} image={g} onPick={onPick} className="block w-[calc(52vh*0.462)] max-w-[64vw] shrink-0" />
         ))}
       </motion.div>
     </div>
@@ -385,18 +399,29 @@ export function ScrollShot({
   const phones = images.some((i) => i.group) ? images.flatMap((i) => i.group ?? []) : null;
   // A project made of separate phone screens zooms one screen at a time; the others zoom the whole panning frame
   const [zoomImg, setZoomImg] = useState<Img | null>(null);
+  const rtl = useIsRtl();
 
   return (
     <>
-      {phones && <PhoneRow phones={phones} pan={pan} reduce={reduce} />}
+      {phones && (
+        <PhoneRow
+          phones={phones}
+          pan={pan}
+          reduce={reduce}
+          // on a phone a tap opens one screen on its own, full size
+          onPick={(img) => {
+            setZoomImg(img);
+            setZoomed(true);
+          }}
+        />
+      )}
       <PanFrame
         images={images}
         pan={pan}
         reduce={reduce}
         zoomable
-        // Zoom is desktop-only (md breakpoint and up); on phones the image just scrolls with the card.
+        // Every project zooms, on a phone too: the swipe row opens one screen, the panning frame opens the whole frame.
         onPick={(img) => {
-          if (!window.matchMedia("(min-width: 768px)").matches) return;
           setZoomImg(phones?.some((p) => p.src === img.src) ? img : null);
           setZoomed(true);
         }}
@@ -415,11 +440,11 @@ export function ScrollShot({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0 z-50 cursor-zoom-out p-2 md:p-3"
+            className="fixed inset-0 z-50 cursor-zoom-out p-2 md:absolute md:p-3"
             style={{ background: zoomBg ?? bg }}
           >
             {zoomImg ? (
-              <img src={zoomImg.src} alt={zoomImg.alt} draggable={false} className="mx-auto block h-full w-auto max-w-full rounded-[10px] object-contain shadow-xl" />
+              <img src={rtl && zoomImg.he ? zoomImg.he : zoomImg.src} alt={zoomImg.alt} draggable={false} className="mx-auto block h-full w-auto max-w-full rounded-[10px] object-contain shadow-xl" />
             ) : (
               <PanFrame images={images} pan={pan} reduce={reduce} className="h-full w-full [clip-path:inset(0_-4rem)]" />
             )}
@@ -449,6 +474,8 @@ function Panel({
   reduce: boolean;
 }) {
   const t = useT();
+  const phone = useIsPhone();
+  const flat = reduce || phone;
   const [zoomed, setZoomed] = useState(false);
   const last = index === total - 1;
   const R = (total - 1) * STEP + OUTRO; // total scroll length in screens
@@ -492,10 +519,11 @@ function Panel({
           background: bg,
           ["--card-bg" as string]: bg,
           color: project.fg,
-          scale: reduce ? 1 : scale,
-          rotateX: reduce ? 0 : rotateX,
-          rotate: reduce ? 0 : rotate,
-          filter: reduce ? "none" : blur,
+          // on a phone the card is full width, so it stays flat: no scaling, tilting or blur as the next one slides over
+          scale: flat ? 1 : scale,
+          rotateX: flat ? 0 : rotateX,
+          rotate: flat ? 0 : rotate,
+          filter: flat ? "none" : blur,
           transformOrigin: "50% 100%",
           willChange: "transform",
         }}

@@ -81,7 +81,7 @@
       /* Hebrew keeps the regular title font, as the display font is Latin only */
       [dir="rtl"] & {
         font-family: var(--font-karantina), var(--font-title), sans-serif;
-        font-size: clamp(3rem, 9vw, 8rem);
+        font-size: clamp(3rem, 9vw, 7rem);
         font-weight: 700;
         letter-spacing: 0;
         text-transform: none;

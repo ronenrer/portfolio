@@ -78,6 +78,15 @@ export function WorkAccordion() {
     if (bar) window.scrollTo({ top: bar.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3, behavior: "instant" });
   }, [open]);
 
+  // where the colour comes to rest: exactly where the card will be (full width under the menu band on a phone)
+  const endBox = (i: number) => {
+    const w = document.documentElement.clientWidth;
+    const h = window.innerHeight;
+    const phone = w < 768;
+    const [l, top, r, bottom] = phone ? [0, 56, 0, 64] : [48, 64, 48, 64];
+    return { left: l, top, width: w - l - r, height: h - top - bottom, background: PROJECTS[i].bg };
+  };
+
   const veil =
     opening &&
     typeof document !== "undefined" &&
@@ -86,7 +95,7 @@ export function WorkAccordion() {
         className="acc-veil"
         data-fade={opening.fade || undefined}
         initial={{ left: opening.rect.left, top: opening.rect.top, width: opening.rect.width, height: opening.rect.height, background: PROJECTS[opening.i].bg }}
-        animate={{ left: 48, top: 64, width: document.documentElement.clientWidth - 96, height: window.innerHeight - 128, background: PROJECTS[opening.i].bg }}
+        animate={endBox(opening.i)}
         transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
         onAnimationComplete={() => {
           if (opening.fade) return;
