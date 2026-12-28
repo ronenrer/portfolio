@@ -471,7 +471,7 @@ export function ProcessCanvas() {
       id="process"
       className="relative left-1/2 z-10 h-[500vh] w-screen max-w-[100vw] -translate-x-1/2 rtl:left-auto rtl:right-1/2 rtl:translate-x-1/2 bg-brand text-primary"
     >
-      <div className="sticky top-0 h-[100dvh] overflow-hidden">
+      <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div className="mx-auto grid h-full max-w-7xl grid-cols-12 px-6 pb-8 pt-28 md:px-12 md:pt-32 lg:px-20 xl:px-24">
           <div className="relative z-10 col-span-12 flex items-start sm:col-span-6 sm:col-start-7 lg:col-span-5 lg:col-start-8">
             <SectionLabel className="font-sans text-[13px] rtl:text-[15px] font-normal tracking-[0.16em]">
