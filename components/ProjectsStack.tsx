@@ -163,6 +163,7 @@ export const PROJECTS: StackProject[] = [
       { src: "/assets/mobile/pilates-nachmani/pilates-mobile-1.webp", alt: "Pilates Nachmani website on mobile, home page", only: "mobile" },
       { src: "/assets/mobile/pilates-nachmani/pilates-mobile-2.webp", alt: "Pilates Nachmani website on mobile, personal intro session", only: "mobile" },
       { src: "/assets/mobile/pilates-nachmani/pilates-mobile-3.webp", alt: "Pilates Nachmani website on mobile, online course lesson", only: "mobile" },
+      { src: "/assets/mobile/pilates-nachmani/pilates-mobile-4.webp", alt: "Pilates Nachmani website on mobile, course lessons list", only: "mobile" },
     ],
   },
   {
