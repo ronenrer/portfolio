@@ -150,7 +150,7 @@ function ServicesSection() {
               {t(services[1].title)}
             </h3>
             <p className="text-accent-salmon text-sm mb-2">{t(services[1].tagline)}</p>
-            <p className="text-services-muted text-xs leading-relaxed">
+            <p className="text-services-muted text-sm lg:text-xs leading-relaxed">
               {t(services[1].description)}
             </p>
           </div>
@@ -171,7 +171,7 @@ function ServicesSection() {
               {t(services[2].title)}
             </h3>
             <p className="text-accent-salmon text-sm mb-2">{t(services[2].tagline)}</p>
-            <p className="text-services-muted text-xs leading-relaxed">
+            <p className="text-services-muted text-sm lg:text-xs leading-relaxed">
               {t(services[2].description)}
             </p>
           </div>
