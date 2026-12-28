@@ -645,8 +645,20 @@ export function ProjectsStack({ compact, startAt = 0, onClose }: { onProjectClic
   }, [compact, onPhone]);
 
   const stackTop = () => (ref.current?.getBoundingClientRect().top ?? 0) + window.scrollY;
-  const goTo = (i: number, instant?: boolean) =>
-    window.scrollTo({ top: stackTop() + i * STEP * window.innerHeight, behavior: instant || reduce ? "instant" : "smooth" });
+  // the arrows move the page with an ease in and out, not the browser's even-paced smooth scroll
+  const glide = useRef<ReturnType<typeof animate> | null>(null);
+  const goTo = (i: number, instant?: boolean) => {
+    const to = stackTop() + i * STEP * window.innerHeight;
+    glide.current?.stop();
+    if (instant || reduce) return window.scrollTo({ top: to, behavior: "instant" });
+    const from = window.scrollY;
+    glide.current = animate(from, to, {
+      duration: Math.min(1.6, 0.7 + Math.abs(to - from) / window.innerHeight / 3),
+      ease: [0.65, 0, 0.35, 1],
+      onUpdate: (v) => window.scrollTo({ top: v, behavior: "instant" }),
+    });
+  };
+  useEffect(() => () => glide.current?.stop(), []);
   useEffect(() => {
     if (!compact) return;
     // the list has just been replaced by the stack: land on the chosen project
