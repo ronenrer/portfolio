@@ -293,6 +293,16 @@
         gap: 1rem;
       }
 
+      p:not(.label) .lead {
+        display: block;
+        font-weight: 500;
+      }
+
+      /* the first paragraph always keeps a gap below it, whatever line break the text uses */
+      p:not(.label) .lead-gap {
+        margin-bottom: 1rem;
+      }
+
       p:not(.label) {
         /* a line break written into a description is kept */
         white-space: pre-line;
@@ -334,6 +344,11 @@
         grid-column: 1 / span 7;
         grid-row: 1;
       }
+    }
+
+    /* A project of phone screens (Floe): a zoomed screen covers this gallery cell only, not the text beside it */
+    .shot[data-phones] {
+      position: relative;
     }
   }
 }

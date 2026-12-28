@@ -19,6 +19,8 @@ export type StackProject = {
   /** the paragraph's own colour, when it should differ from `fg` */
   textColor?: string;
   description: string;
+  /** background of the zoomed-screen dialog; the card's own colour when not set */
+  zoomBg?: string;
   href?: string;
   images: Img[];
 };
@@ -158,16 +160,17 @@ export const PROJECTS: StackProject[] = [
     bg: "#d5f5ef",
     fg: "#0f5f58",
     textColor: "#1a1a1a",
+    zoomBg: "#0e4f49",
     description:
-      "A pilot project: a multilingual family budget app, designed and built end to end, from the first sketch and brand to an installable web app that works.\n\nLogging an expense takes a few words by voice or text. It is sorted into categories and subcategories, with the payment method recognised from what you say. Recurring income and expenses and credit-card charge dates feed a monthly cash-flow forecast, so the family sees what is left before the month ends.\n\nPayment emails are picked up automatically and wait in a pending list for approval, with push notifications to the phone. Households let each family keep its own account.",
+      "A pilot project: a multilingual family budget app, designed and built end to end, from the first sketch and brand to an installable web app that works.\n\nLogging an expense takes a few words by voice or text. It is sorted into categories and subcategories, with the payment method recognised from what you say. Recurring income and expenses and credit-card charge dates feed a monthly cash-flow forecast, so the family sees what is left before the month ends.\n\nBank and credit-card activity syncs in automatically every day: clear card purchases are recorded on their own, and anything uncertain waits in a pending list for approval, with a flag on entries that look like duplicates of what was typed by hand. Payment emails are picked up the same way, with push notifications to the phone. Households let each family keep its own account.",
     images: [
       {
         src: "/assets/floe-5.webp",
         alt: "Floe app, the main screen with surplus, spending and income",
         group: [
-          { src: "/assets/floe-5.webp", alt: "Floe app, the main screen: surplus, spending, income, forecast and latest transactions", rounded: true, scroll: { header: "/assets/floe-5-header.webp", body: "/assets/floe-5-body.webp", bottom: "/assets/floe-5-bottom.webp" } },
-          { src: "/assets/floe-1.webp", alt: "Floe app, adding a transaction by voice or text", rounded: true },
-          { src: "/assets/floe-2.webp", alt: "Floe app, spending by category, a category opened to its subcategories", rounded: true },
+          { src: "/assets/floe-5.webp", alt: "Floe app, the main screen: surplus, spending, income, forecast and latest transactions", rounded: true },
+          { src: "/assets/floe-1.webp", alt: "Floe app, latest transactions and expected transactions with the next card charge", rounded: true },
+          { src: "/assets/floe-2.webp", alt: "Floe app, adding a transaction by voice or text, with category, payment method and date", rounded: true },
         ],
       },
       {
@@ -353,8 +356,10 @@ export function ScrollShot({
   zoomed,
   setZoomed,
   bg,
+  zoomBg,
 }: {
   bg: MotionValue<string>;
+  zoomBg?: string;
   images: Img[];
   zoomed: boolean;
   setZoomed: (z: boolean) => void;
@@ -378,6 +383,8 @@ export function ScrollShot({
 
   // Projects made of phone screens (image groups) swipe sideways on mobile
   const phones = images.some((i) => i.group) ? images.flatMap((i) => i.group ?? []) : null;
+  // A project made of separate phone screens zooms one screen at a time; the others zoom the whole panning frame
+  const [zoomImg, setZoomImg] = useState<Img | null>(null);
 
   return (
     <>
@@ -388,12 +395,17 @@ export function ScrollShot({
         reduce={reduce}
         zoomable
         // Zoom is desktop-only (md breakpoint and up); on phones the image just scrolls with the card.
-        onPick={() => window.matchMedia("(min-width: 768px)").matches && setZoomed(true)}
+        onPick={(img) => {
+          if (!window.matchMedia("(min-width: 768px)").matches) return;
+          setZoomImg(phones?.some((p) => p.src === img.src) ? img : null);
+          setZoomed(true);
+        }}
         className={`w-full [clip-path:inset(0_-4rem)] md:h-full ${phones ? "hidden md:block" : "h-[40vh]"}`}
       />
       <AnimatePresence>
         {zoomed && (
-          // Fills the card's content area below the title (the grid is the positioned ancestor) and
+          // Fills the card's content area below the title (the grid is the positioned ancestor); a project of phone screens
+          // (.shot[data-phones] is positioned) fills only the gallery cell, so the text beside it stays visible. It
           // keeps scrolling vertically with the card, just larger.
           <motion.div
             key="zoom"
@@ -404,9 +416,13 @@ export function ScrollShot({
             exit={{ opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0 z-50 cursor-zoom-out p-2 md:p-3"
-            style={{ background: bg }}
+            style={{ background: zoomBg ?? bg }}
           >
-            <PanFrame images={images} pan={pan} reduce={reduce} className="h-full w-full [clip-path:inset(0_-4rem)]" />
+            {zoomImg ? (
+              <img src={zoomImg.src} alt={zoomImg.alt} draggable={false} className="mx-auto block h-full w-auto max-w-full rounded-[10px] object-contain shadow-xl" />
+            ) : (
+              <PanFrame images={images} pan={pan} reduce={reduce} className="h-full w-full [clip-path:inset(0_-4rem)]" />
+            )}
           </motion.div>
         )}
       </AnimatePresence>
@@ -514,7 +530,17 @@ function Panel({
               <h3>{t(project.title)}</h3>
             </div>
             <div>
-              <p style={project.textColor ? { color: project.textColor } : undefined}>{t(project.description)}</p>
+              {(() => {
+                // the first paragraph reads a step heavier than the rest
+                const text = t(project.description);
+                const cut = text.indexOf("\n");
+                return (
+                  <p style={project.textColor ? { color: project.textColor } : undefined}>
+                    <span className={cut > 0 ? "lead lead-gap" : "lead"}>{cut > 0 ? text.slice(0, cut) : text}</span>
+                    {cut > 0 ? text.slice(cut).replace(/^\n+/, "") : ""}
+                  </p>
+                );
+              })()}
               {project.href && (
                 <a
                   href={project.href}
@@ -528,7 +554,7 @@ function Panel({
             </div>
           </div>
 
-          <div className="shot">
+          <div className="shot" data-phones={project.images.some((i) => i.group) || undefined}>
             <ScrollShot
               images={project.images}
               progress={progress}
@@ -538,6 +564,7 @@ function Panel({
               zoomed={zoomed}
               setZoomed={setZoomed}
               bg={bg}
+              zoomBg={project.zoomBg}
             />
           </div>
         </div>
