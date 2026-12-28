@@ -141,6 +141,7 @@ export const PROJECTS: StackProject[] = [
       { src: "/assets/alma-about-full.webp", alt: "Alma website, about page" },
       { src: "/assets/alma-culture-full.webp", alt: "Alma website, culture page" },
       { src: portfolioAssets.almaMobile, alt: "Alma on mobile", narrow: true, only: "mobile" },
+      { src: "/assets/mobile/alma/alma-mobile-2.webp", alt: "Alma on mobile, learning at Alma", only: "mobile" },
     ],
   },
   {
