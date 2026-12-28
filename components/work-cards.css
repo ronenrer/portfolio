@@ -335,7 +335,13 @@
       p:not(.label) {
         /* a line break written into a description is kept */
         white-space: pre-line;
-        max-width: 85%;
+        /* the full width on a phone, 85% of the column from the tablet up */
+        max-width: none;
+
+        @media (width >= 48rem) {
+          max-width: 85%;
+        }
+
         font-weight: 400;
         font-size: 1rem;
         line-height: 1.6;
