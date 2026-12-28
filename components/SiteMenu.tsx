@@ -105,6 +105,22 @@ export function SiteMenu({ flat = false, tagline = false }: { flat?: boolean; ta
       const left = isDark(rtl ? CORNERS.right() : CORNERS.left(), ctx, within);
       const right = isDark(rtl ? CORNERS.left() : CORNERS.right(), ctx, within);
       setDark((d) => (d.left === left && d.right === right ? d : { left, right }));
+      // on phones the browser paints its status bar in the page's theme colour: keep that the colour of the section at the top
+      if (window.matchMedia("(width < 48rem)").matches) {
+        const top = colorBehind({ x: document.documentElement.clientWidth / 2, y: 64 }, ctx, within);
+        if (top) {
+          const css = `rgb(${top[0]} ${top[1]} ${top[2]})`;
+          let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+          if (!meta) {
+            meta = document.createElement("meta");
+            meta.name = "theme-color";
+            document.head.appendChild(meta);
+          }
+          if (meta.content !== css) meta.content = css;
+          // Safari reads the page's own background behind the status bar when there is no theme colour to go by
+          document.documentElement.style.backgroundColor = css;
+        }
+      }
       if (flat) {
         const c = colorBehind({ x: 8, y: 96 }, ctx, within);
         const next = c ? { color: `rgb(${c[0]} ${c[1]} ${c[2]})`, dark: isDarkColor(c), red: isRedish(c) } : null;
