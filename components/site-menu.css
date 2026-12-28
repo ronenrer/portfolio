@@ -296,7 +296,8 @@
     .logo {
       left: 1rem;
 
-      > span {
+      > span,
+      small {
         font-weight: 500;
       }
     }
