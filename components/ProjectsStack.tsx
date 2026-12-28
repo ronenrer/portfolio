@@ -121,7 +121,8 @@ export const PROJECTS: StackProject[] = [
       { src: "/assets/heil-hayam-4.webp", alt: "Amutat Yam website, historical background" },
       { src: "/assets/mobile/amutat-yam/amutat-yam-mobile-1.webp", alt: "Amutat Yam website on mobile, home page", only: "mobile" },
       { src: "/assets/mobile/amutat-yam/amutat-yam-mobile-2.webp", alt: "Amutat Yam website on mobile, news and activities", only: "mobile" },
-      { src: "/assets/mobile/amutat-yam/amutat-yam-mobile-3.webp", alt: "Amutat Yam website on mobile, historical background", only: "mobile" },
+      { src: "/assets/mobile/amutat-yam/amutat-yam-mobile-3.webp", alt: "Amutat Yam website on mobile, upcoming events", only: "mobile" },
+      { src: "/assets/mobile/amutat-yam/amutat-yam-mobile-4.webp", alt: "Amutat Yam website on mobile, the founders", only: "mobile" },
     ],
   },
   {
