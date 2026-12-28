@@ -511,3 +511,8 @@
     padding-inline-end: 3rem;
   }
 }
+
+/* a jump swaps the page under the wipe: the phone menu sheet goes in that same frame, not with its own fade */
+html[data-jump] .site-menu .sheet {
+  transition: none;
+}

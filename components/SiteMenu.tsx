@@ -106,7 +106,12 @@ export function SiteMenu({ flat = false, tagline = false }: { flat?: boolean; ta
       if (!raf) raf = requestAnimationFrame(() => read());
     };
     // a jump to a section repaints the strip in the same frame, so the transition never shows the old colour
-    const onJump = (e: Event) => flushSync(() => read(true, (e as CustomEvent<{ section?: Element }>).detail?.section));
+    const onJump = (e: Event) =>
+      flushSync(() => {
+        // a jump from the phone menu closes the sheet in the same frame the page is swapped, with no fade of its own
+        setMenuOpen(false);
+        read(true, (e as CustomEvent<{ section?: Element }>).detail?.section);
+      });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
     };

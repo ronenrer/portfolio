@@ -10,11 +10,10 @@ export function MobileMenu({ open, items, current, onNavigate }: MenuSections & 
   const t = useT();
   const openSection = (e: MouseEvent, id: string) => {
     e.preventDefault();
-    onNavigate();
     // the link of the section already on screen only closes the sheet
-    if (id === current) return;
-    // the page's transition starts once the sheet has faded away (100ms in site-menu.css), so it is not captured in it
-    window.setTimeout(() => goToSection(id), 120);
+    if (id === current) return onNavigate();
+    // the sheet stays up until the page is swapped under the wipe (SiteMenu closes it on "section-jump"), so only the next page animates
+    if (!goToSection(id)) onNavigate();
   };
 
   return (
