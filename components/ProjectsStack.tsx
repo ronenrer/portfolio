@@ -83,8 +83,6 @@ export const PROJECTS: StackProject[] = [
       { src: "/assets/mobile/regulus/regulus-m3.webp", alt: "Regulus website on mobile, screen 3", only: "mobile" },
       { src: "/assets/mobile/regulus/regulus-m4.webp", alt: "Regulus website on mobile, screen 4", only: "mobile" },
       { src: "/assets/mobile/regulus/regulus-m5.webp", alt: "Regulus website on mobile, screen 5", only: "mobile" },
-      { src: "/assets/mobile/regulus/regulus-m6.webp", alt: "Regulus website on mobile, screen 6", only: "mobile" },
-      { src: "/assets/mobile/regulus/regulus-m7.webp", alt: "Regulus website on mobile, screen 7", only: "mobile" },
     ],
   },
   {

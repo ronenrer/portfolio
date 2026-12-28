@@ -32,7 +32,6 @@ export const portfolioAssets = {
   },
   aci: "/assets/aci.jpg",
   alma: "/assets/alma.jpg",
-  regulusMobile: "/assets/mobile/regulus/regulus-mobile.webp",
   almaMobile: "/assets/mobile/alma/alma-mobile-1.webp",
   heilHayamDesktop: "/assets/heil-hayam-desktop.webp",
   heilHayam: "/assets/heil-hayam.webp",
