@@ -102,6 +102,7 @@ export const PROJECTS: StackProject[] = [
       { src: "/assets/union-crafts-4.webp", alt: "Union of Crafts and Industry website, about page" },
       { src: "/assets/union-crafts-5.webp", alt: "Union of Crafts and Industry website, history and vision" },
       { src: "/assets/mobile/aci/aci-mobile-1.webp", alt: "Union of Crafts and Industry on mobile, home page", only: "mobile" },
+      { src: "/assets/mobile/aci/aci-mobile-2.webp", alt: "Union of Crafts and Industry on mobile, professional library", only: "mobile" },
     ],
   },
   {
