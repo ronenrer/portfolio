@@ -388,18 +388,13 @@ export function ScrollShot({
       <SwipeRow
         slides={slides}
         phones={!!phones}
-        // on a phone a tap opens one picture on its own, full size
-        onPick={(img) => {
-          setZoomImg(img);
-          setZoomed(true);
-        }}
       />
       <PanFrame
         images={images}
         pan={pan}
         reduce={reduce}
         zoomable
-        // Every project zooms, on a phone too: the swipe row opens one screen, the panning frame opens the whole frame.
+        // Zoom is for wide screens only: the phone swipe row has none.
         onPick={(img) => {
           setZoomImg(phones?.some((p) => p.src === img.src) ? img : null);
           setZoomed(true);
