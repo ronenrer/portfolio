@@ -101,7 +101,7 @@ export const PROJECTS: StackProject[] = [
       { src: "/assets/union-crafts-3.webp", alt: "Union of Crafts and Industry website, professional library and sectors" },
       { src: "/assets/union-crafts-4.webp", alt: "Union of Crafts and Industry website, about page" },
       { src: "/assets/union-crafts-5.webp", alt: "Union of Crafts and Industry website, history and vision" },
-      { src: portfolioAssets.unionCraftsMobile, alt: "Union of Crafts and Industry on mobile", narrow: true, only: "mobile" },
+      { src: "/assets/mobile/aci/aci-mobile-1.webp", alt: "Union of Crafts and Industry on mobile, home page", only: "mobile" },
     ],
   },
   {
@@ -378,7 +378,11 @@ export function ScrollShot({
   // Projects made of phone screens (image groups) swipe sideways on mobile
   const phones = images.some((i) => i.group) ? images.flatMap((i) => i.group ?? []) : null;
   // every picture of the project, one after another, for the swipe row on a phone
-  const slides = images.flatMap((i) => i.group ?? [i]).filter((i) => i.only !== "desktop");
+  // a project with pictures made for phones (only: "mobile") swipes those alone; the others swipe their desktop pictures
+  const madeForPhone = images.filter((i) => i.only === "mobile");
+  const slides = madeForPhone.length
+    ? madeForPhone
+    : images.flatMap((i) => i.group ?? [i]).filter((i) => i.only !== "desktop");
   // A project made of separate phone screens zooms one screen at a time; the others zoom the whole panning frame
   const [zoomImg, setZoomImg] = useState<Img | null>(null);
   const rtl = useIsRtl();
@@ -387,7 +391,7 @@ export function ScrollShot({
     <>
       <SwipeRow
         slides={slides}
-        phones={!!phones}
+        phones={!!phones || madeForPhone.length > 0}
       />
       <PanFrame
         images={images}
