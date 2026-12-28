@@ -83,7 +83,7 @@ export function WorkAccordion() {
     const w = document.documentElement.clientWidth;
     const h = window.innerHeight;
     const phone = w < 768;
-    const [l, top, r, bottom] = phone ? [0, 56, 0, 64] : [48, 64, 48, 64];
+    const [l, top, r, bottom] = phone ? [0, 55, 0, 0] : [48, 64, 48, 64];
     return { left: l, top, width: w - l - r, height: h - top - bottom, background: PROJECTS[i].bg };
   };
 
