@@ -135,8 +135,55 @@ function pinAfterJump(top: number, id?: string) {
   requestAnimationFrame(tick);
 }
 
+/** "?debug" in the address: a small live log on screen, for working out what a phone does around a menu jump. */
+function debugJump(id: string | undefined, top: number) {
+  if (!/[?&]debug\b/.test(window.location.search)) return;
+  let box = document.getElementById("jump-debug");
+  if (!box) {
+    box = document.createElement("pre");
+    box.id = "jump-debug";
+    box.style.cssText =
+      "position:fixed;left:0;right:0;bottom:0;z-index:99999;margin:0;padding:6px 8px;max-height:46vh;overflow:hidden;background:rgba(0,0,0,.82);color:#7CFC7C;font:10px/1.35 ui-monospace,monospace;pointer-events:none;white-space:pre-wrap";
+    document.body.appendChild(box);
+  }
+  const lines: string[] = [];
+  const t0 = performance.now();
+  const snap = () => {
+    const el = id ? document.getElementById(id) : null;
+    const vv = window.visualViewport;
+    const menu = document.querySelector<HTMLElement>(".site-menu");
+    const band = menu ? getComputedStyle(menu, "::before").backgroundColor : "-";
+    return `y=${Math.round(window.scrollY)} want=${Math.round(top)} sec=${el ? Math.round(el.getBoundingClientRect().top) : "-"} ih=${window.innerHeight} vv=${vv ? Math.round(vv.height) : "-"}/${vv ? Math.round(vv.offsetTop) : "-"} html=${getComputedStyle(document.documentElement).backgroundColor} meta=${document.querySelector('meta[name="theme-color"]')?.getAttribute("content") ?? "-"} band=${band} open=${menu?.dataset.open ? 1 : 0}`;
+  };
+  const log = (what: string) => {
+    lines.push(`${String(Math.round(performance.now() - t0)).padStart(5)} ${what} ${snap()}`);
+    box!.textContent = lines.slice(-18).join("\n");
+  };
+  log("start");
+  const on = (target: EventTarget, name: string) => target.addEventListener(name, () => log(name));
+  const stops: Array<() => void> = [];
+  ["section-jump", "section-replay", "resize"].forEach((n) => {
+    const f = () => log(n);
+    window.addEventListener(n, f);
+    stops.push(() => window.removeEventListener(n, f));
+  });
+  if (window.visualViewport) {
+    const f = () => log("vv-resize");
+    window.visualViewport.addEventListener("resize", f);
+    stops.push(() => window.visualViewport?.removeEventListener("resize", f));
+  }
+  void on;
+  const iv = window.setInterval(() => log("tick"), 400);
+  window.setTimeout(() => {
+    window.clearInterval(iv);
+    stops.forEach((f) => f());
+    log("end");
+  }, 5000);
+}
+
 /** Jump to a scroll position, revealing it with a diagonal wipe instead of scrolling there. */
 export function windowTo(top: number, section?: HTMLElement | null) {
+  debugJump(section?.id, top);
   const flip = top < window.scrollY; // going back up the page, the wipe comes from the other side
   // The section's contents stay out of sight while the wipe reveals its background, then are mounted afresh,
   // so their entrance animations play after the wipe, as if the reader had scrolled there.
