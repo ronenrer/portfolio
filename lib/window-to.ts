@@ -152,7 +152,8 @@ export function windowTo(top: number, section?: HTMLElement | null) {
     window.dispatchEvent(new Event("section-jump"));
     return;
   }
-  const pieces = namePieces();
+  // with the phone menu up, the old page is hidden behind it: its blocks must not break away over the menu
+  const pieces = document.querySelector(".sheet[data-open]") ? [] : namePieces();
   const transition = document.startViewTransition(() => {
     // the old picture has been taken: the names go, so nothing in the new page is paired with them
     pieces.forEach((p) => (p.el.style.viewTransitionName = ""));
