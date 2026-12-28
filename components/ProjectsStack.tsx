@@ -625,6 +625,21 @@ export function ProjectsStack({ compact, startAt = 0, onClose }: { onProjectClic
     return () => c.stop();
   }, [entered, reduce, replayIn]);
 
+  // On a phone, opened from the list, the cards change only with the arrows: the page itself cannot be scrolled by hand
+  // (the arrows still move it, and each card scrolls inside itself)
+  const onPhone = useIsPhone();
+  useEffect(() => {
+    if (!compact || !onPhone) return;
+    const { documentElement: html, body } = document;
+    const before = [html.style.overflow, body.style.overflow];
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    return () => {
+      html.style.overflow = before[0];
+      body.style.overflow = before[1];
+    };
+  }, [compact, onPhone]);
+
   const stackTop = () => (ref.current?.getBoundingClientRect().top ?? 0) + window.scrollY;
   const goTo = (i: number, instant?: boolean) =>
     window.scrollTo({ top: stackTop() + i * STEP * window.innerHeight, behavior: instant || reduce ? "instant" : "smooth" });
