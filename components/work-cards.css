@@ -19,8 +19,8 @@
 
     /* the same gap above and below the card: the height of the menu bar. On a phone the band behind the logotype is
        3.5rem tall, and the card starts right under it */
-    /* 1px under the band, so no hairline of the page shows between the two */
-    padding-block: calc(3.5rem - 1px) 4rem;
+    /* 1px under the band, so no hairline of the page shows between the two; on a phone the card runs to the bottom edge */
+    padding-block: calc(3.5rem - 1px) 0;
 
     @media (width >= 48rem) {
       padding-block: 4rem;
