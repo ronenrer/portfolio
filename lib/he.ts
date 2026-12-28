@@ -140,35 +140,36 @@ export const HE: Record<string, string> = {
   "Organization Website": "אתר ארגון",
   "Association Website": "אתר עמותה",
   "Business Website": "אתר עסקי",
-  "Mobile App": "אפליקציית מובייל",
+  "Pilot Project": "פרויקט פיילוט",
   "Minisites & App UX": "מיני־סייטים וחוויית אפליקציה",
-  "The UI and UX of Boosty's product: the home page that explains what it does, and the app screens themselves, the dashboard, product pages and tasks table, shaped so a busy franchise workflow stays clear and quick to use. Behind the scenes I also built the minisites for Boosty's franchise clients, each a focused site that gives a branch what it needs.":
-    "עיצוב הממשק והחוויה של המוצר של Boosty: דף הבית שמסביר מה הוא עושה, ומסכי האפליקציה עצמה, הדשבורד, דפי המוצר וטבלת המשימות, כך שתהליך עבודה עמוס בזכיינות נשאר ברור ומהיר לשימוש. מאחורי הקלעים: בניית המיני־סייטים ללקוחות הזכיינות של Boosty, כל אחד אתר ממוקד שנותן לסניף את מה שהוא צריך.",
+  "The UI and UX of Boosty's product: the home page that explains what it does, and the app screens themselves, the dashboard, product pages and tasks table, shaped so a busy franchise workflow stays clear and quick to use.\n\nBehind the scenes I also built the minisites for Boosty's franchise clients, each a focused site that gives a branch what it needs.":
+    "עיצוב הממשק והחוויה של המוצר של Boosty: דף הבית שמסביר מה הוא עושה, ומסכי האפליקציה עצמה, הדשבורד, דפי המוצר וטבלת המשימות, כך שתהליך עבודה עמוס בזכיינות נשאר ברור ומהיר לשימוש.\n\nמאחורי הקלעים: בניית המיני־סייטים ללקוחות הזכיינות של Boosty, כל אחד אתר ממוקד שנותן לסניף את מה שהוא צריך.",
   "Design Language · WordPress": "שפה עיצובית · וורדפרס",
-  "I created Regulus's design language and built its company website end to end on WordPress. The site carries the message across six desktop screens, with a full mobile version designed alongside.":
-    "יצירת השפה העיצובית של Regulus ופיתוח אתר החברה מקצה לקצה בוורדפרס. האתר מעביר את המסר בשישה מסכי דסקטופ, עם גרסת מובייל מלאה שעוצבה במקביל.",
+  "I created Regulus's design language and built its company website end to end on WordPress.\nThe site carries the message across six desktop screens, with a full mobile version designed alongside.":
+    "יצירת השפה העיצובית של Regulus ופיתוח אתר החברה מקצה לקצה בוורדפרס.\nהאתר מעביר את המסר בשישה מסכי דסקטופ, עם גרסת מובייל מלאה שעוצבה במקביל.",
   "A.C.I": "התאחדות המלאכה והתעשייה",
   "Interactive Design": "עיצוב אינטראקטיבי",
   "Design · Advanced Development · Integrations": "עיצוב · פיתוח מתקדם · התממשקויות",
+  "Design · Frontend · WordPress": "עיצוב · פרונטאנד · וורדפרס",
   "Crafts & Industry": "מלאכה ותעשייה",
   "Design · Development · WordPress Multisite": "עיצוב · פיתוח · מולטיסייט בוורדפרס",
   "A new design language with bold colours and typography that gives the old website of the national organization representing crafts and industry in Israel a modern look, designed and developed on WordPress.\nA professional library, the sectors it represents, and the organization's history and vision come together in one clear structure, with a mobile version that keeps it all within reach.\nA multisite dashboard for the sector members' minisites turns it into a large-scale WordPress website.":
     "שפה עיצובית חדשה עם צבעים וטיפוגרפיה נועזים שנותנת לאתר הישן של הארגון הארצי המייצג את המלאכה והתעשייה בישראל מראה מודרני, בעיצוב ופיתוח בוורדפרס.\nספרייה מקצועית, הענפים שהארגון מייצג וההיסטוריה והחזון שלו מתאחדים במבנה ברור אחד, עם גרסת מובייל ששומרת הכול בהישג יד.\nדשבורד מולטיסייט למיני־סייטים של חברי הענפים הופך אותו לאתר וורדפרס רחב היקף.",
   "Amutat Yam": "עמותת חיל הים",
   "Community Website": "אתר קהילה",
-  "A website for the naval veterans' association: events, culture and learning, news and magazine, and the history that holds the community together. I built it end to end on WordPress, including member login synced in real time with the association's CRM through an API, members-only areas and categories, many content areas, a digital magazine, a shop, online donations and a custom editing interface.":
-    "אתר לעמותת יוצאי חיל הים: אירועים, תרבות ולמידה, חדשות ומגזין, והרקע ההיסטורי שמחזיק את הקהילה. פיתוח מקצה לקצה בוורדפרס, כולל התחברות חברים שמסונכרנת בזמן אמת עם מערכת ה-CRM של העמותה דרך API, אזורים וקטגוריות לחברים בלבד, אזורי תוכן רבים, מגזין דיגיטלי, חנות, תרומות מקוונות וממשק עריכה מותאם.",
+  "A website for the naval veterans' association: events, culture and learning, news and magazine, and the history that holds the community together.\n\nI built it end to end on WordPress, including member login synced in real time with the association's CRM through an API, members-only areas and categories, many content areas, a digital magazine, a shop, online donations and a custom editing interface.":
+    "אתר לעמותת יוצאי חיל הים: אירועים, תרבות ולמידה, חדשות ומגזין, והרקע ההיסטורי שמחזיק את הקהילה.\n\nפיתוח מקצה לקצה בוורדפרס, כולל התחברות חברים שמסונכרנת בזמן אמת עם מערכת ה-CRM של העמותה דרך API, אזורים וקטגוריות לחברים בלבד, אזורי תוכן רבים, מגזין דיגיטלי, חנות, תרומות מקוונות וממשק עריכה מותאם.",
   "Alma": "עלמא",
   "Community Platform": "פלטפורמה קהילתית",
-  "A website for Alma, a home for Hebrew culture that runs courses, fellowship programs and public events. The work began with sessions with the association's team and an in-depth process on the different parts of its activity, to decide what the site needs to convey. The design then gives learning, culture and the story of the community each their own page, with a clear way in for every visitor, from the events calendar and course listings to donations and the newsletter, in one visual language on desktop and on mobile.":
-    "אתר עבור עלמא, בית לתרבות עברית שמפעיל קורסים, תוכניות עמיתים ואירועים פתוחים לקהל. העבודה החלה בישיבות עם צוות העמותה ובתהליך עומק סביב היבטים שונים של הפעילות, כדי להחליט מה האתר צריך להעביר. מתוך כך העיצוב נותן ללמידה, לתרבות ולסיפור הקהילה דף משלהם, עם דרך כניסה ברורה לכל מבקר, מלוח האירועים ורשימת הקורסים ועד תרומות והרשמה לניוזלטר, בשפה עיצובית אחת בדסקטופ ובמובייל.",
+  "A website for Alma, a home for Hebrew culture that runs courses, fellowship programs and public events.\n\nThe work began with sessions with the association's team and an in-depth process on the different parts of its activity, to decide what the site needs to convey.\nThe design then gives learning, culture and the story of the community each their own page, with a clear way in for every visitor, from the events calendar and course listings to donations and the newsletter, in one visual language on desktop and on mobile.":
+    "אתר עבור עלמא, בית לתרבות עברית שמפעיל קורסים, תוכניות עמיתים ואירועים פתוחים לקהל.\n\nהעבודה החלה בישיבות עם צוות העמותה ובתהליך עומק סביב היבטים שונים של הפעילות, כדי להחליט מה האתר צריך להעביר.\nמתוך כך העיצוב נותן ללמידה, לתרבות ולסיפור הקהילה דף משלהם, עם דרך כניסה ברורה לכל מבקר, מלוח האירועים ורשימת הקורסים ועד תרומות והרשמה לניוזלטר, בשפה עיצובית אחת בדסקטופ ובמובייל.",
   "Pilates Nachmani": "פילאטיס נחמני",
   "Website Design": "עיצוב אתר",
   "A website for a popular Pilates studio in the heart of Tel Aviv. A quiet palette and clean typography carry the studio's calm and minimalist vibe, and keep the focus on the movement.\nThe design is built around one clear step, booking a first session. It presents the classes and training courses, the six ways to work together, and the professional track and instructor courses, and leaves part of the convincing to student testimonials.":
     "אתר לסטודיו פילאטיס פופולרי בלב תל אביב. הרוגע והמינימליזם של המקום מתבטאים בצבעים השקטים והניקיון הטיפוגרפי, ומשאירים את הפוקוס על התנועה.\nהעיצוב בנוי סביב צעד אחד ברור, קביעת שיעור ראשון. האתר מציג את השיעורים וקורסי ההכשרה, את ששת האפיקים לעבודה משותפת ואת המסלול המקצועי וקורסי ההדרכה, ומשאיר להמלצות התלמידים חלק מהשכנוע.",
   "Product Design & Development": "עיצוב ופיתוח מוצר",
-  "A family budget app with voice entry, cash-flow forecasting, daily and weekly insights, and automatic sync with bank accounts, credit cards and email.":
-    "אפליקציית תקציב משפחתי עם הזנה קולית, תחזית תזרים, תובנות יומיות ושבועיות וסנכרון אוטומטי עם חשבונות בנק, כרטיסי אשראי ואימייל.",
+  "A pilot project: a multilingual family budget app, designed and built end to end, from the first sketch and brand to an installable web app that works.\n\nLogging an expense takes a few words by voice or text. It is sorted into categories and subcategories, with the payment method recognised from what you say. Recurring income and expenses and credit-card charge dates feed a monthly cash-flow forecast, so the family sees what is left before the month ends.\n\nPayment emails are picked up automatically and wait in a pending list for approval, with push notifications to the phone. Households let each family keep its own account.":
+    "פרויקט פיילוט: אפליקציית תקציב משפחתי רב־לשונית, שעוצבה ונבנתה מקצה לקצה, מהסקיצה הראשונה והמותג ועד אפליקציית ווב עובדת שאפשר להתקין על מסך הבית.\n\nרישום הוצאה לוקח כמה מילים בקול או בכתב, והיא נשמרת בקטגוריה ובתת־קטגוריה, כשאמצעי התשלום מזוהה מתוך מה שנאמר. הכנסות והוצאות קבועות ותאריכי חיוב של כרטיסי אשראי מזינים תחזית תזרים חודשית, כך שהמשפחה רואה מה נשאר לפני סוף החודש.\n\nמיילים של תשלומים נקלטים אוטומטית וממתינים ברשימה לאישור, עם התראות לטלפון. משקי בית מאפשרים לכל משפחה לנהל חשבון משלה.",
 
   // approach
   "the approach": "הגישה",

@@ -33,7 +33,7 @@ export const PROJECTS: StackProject[] = [
     bg: "#b9d2d6",
     fg: "#121212",
     description:
-      "The UI and UX of Boosty's product: the home page that explains what it does, and the app screens themselves, the dashboard, product pages and tasks table, shaped so a busy franchise workflow stays clear and quick to use. Behind the scenes I also built the minisites for Boosty's franchise clients, each a focused site that gives a branch what it needs.",
+      "The UI and UX of Boosty's product: the home page that explains what it does, and the app screens themselves, the dashboard, product pages and tasks table, shaped so a busy franchise workflow stays clear and quick to use.\n\nBehind the scenes I also built the minisites for Boosty's franchise clients, each a focused site that gives a branch what it needs.",
     href: "https://boosty.ai/",
     images: [
       { src: "/assets/boosty-hero.webp", alt: "Boosty home page" },
@@ -67,7 +67,7 @@ export const PROJECTS: StackProject[] = [
     bg: "#78cc82",
     fg: "#121212",
     description:
-      "I created Regulus's design language and built its company website end to end on WordPress. The site carries the message across six desktop screens, with a full mobile version designed alongside.",
+      "I created Regulus's design language and built its company website end to end on WordPress.\nThe site carries the message across six desktop screens, with a full mobile version designed alongside.",
     href: "https://regulus.com",
     images: [
       { src: "/assets/regulus-s1.webp", alt: "Regulus website, screen 1", only: "desktop" },
@@ -109,7 +109,7 @@ export const PROJECTS: StackProject[] = [
     bg: "#1b2f74",
     fg: "#f6f1ea",
     description:
-      "A website for the naval veterans' association: events, culture and learning, news and magazine, and the history that holds the community together. I built it end to end on WordPress, including member login synced in real time with the association's CRM through an API, members-only areas and categories, many content areas, a digital magazine, a shop, online donations and a custom editing interface.",
+      "A website for the naval veterans' association: events, culture and learning, news and magazine, and the history that holds the community together.\n\nI built it end to end on WordPress, including member login synced in real time with the association's CRM through an API, members-only areas and categories, many content areas, a digital magazine, a shop, online donations and a custom editing interface.",
     href: "https://amutayam.org.il",
     images: [
       { src: "/assets/heil-hayam-1.webp", alt: "Amutat Yam website, home page" },
@@ -121,11 +121,11 @@ export const PROJECTS: StackProject[] = [
   {
     title: "Alma",
     kind: "Community Platform",
-    tag: "Website Design",
+    tag: "Design · Frontend · WordPress",
     bg: "#1f1f1f",
     fg: "#f6f1ea",
     description:
-      "A website for Alma, a home for Hebrew culture that runs courses, fellowship programs and public events. The work began with sessions with the association's team and an in-depth process on the different parts of its activity, to decide what the site needs to convey. The design then gives learning, culture and the story of the community each their own page, with a clear way in for every visitor, from the events calendar and course listings to donations and the newsletter, in one visual language on desktop and on mobile.",
+      "A website for Alma, a home for Hebrew culture that runs courses, fellowship programs and public events.\n\nThe work began with sessions with the association's team and an in-depth process on the different parts of its activity, to decide what the site needs to convey.\nThe design then gives learning, culture and the story of the community each their own page, with a clear way in for every visitor, from the events calendar and course listings to donations and the newsletter, in one visual language on desktop and on mobile.",
     href: "https://alma.org.il/",
     images: [
       { src: "/assets/alma-0.webp", alt: "Alma website, home page" },
@@ -153,13 +153,13 @@ export const PROJECTS: StackProject[] = [
   },
   {
     title: "Floe",
-    kind: "Mobile App",
+    kind: "Pilot Project",
     tag: "Product Design & Development",
     bg: "#d5f5ef",
     fg: "#0f5f58",
     textColor: "#1a1a1a",
     description:
-      "A family budget app with voice entry, cash-flow forecasting, daily and weekly insights, and automatic sync with bank accounts, credit cards and email.",
+      "A pilot project: a multilingual family budget app, designed and built end to end, from the first sketch and brand to an installable web app that works.\n\nLogging an expense takes a few words by voice or text. It is sorted into categories and subcategories, with the payment method recognised from what you say. Recurring income and expenses and credit-card charge dates feed a monthly cash-flow forecast, so the family sees what is left before the month ends.\n\nPayment emails are picked up automatically and wait in a pending list for approval, with push notifications to the phone. Households let each family keep its own account.",
     images: [
       {
         src: "/assets/floe-5.webp",
