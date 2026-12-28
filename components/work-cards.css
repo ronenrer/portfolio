@@ -40,7 +40,6 @@
     /* on a phone the text can be taller than the card: the card scrolls inside itself down to the screens */
     @media (width < 48rem) {
       overflow-y: auto;
-      overscroll-behavior: contain;
       scrollbar-width: none;
 
       &::-webkit-scrollbar {
