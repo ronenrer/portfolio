@@ -481,7 +481,7 @@ export function ProcessCanvas() {
           <canvas
             ref={canvasRef}
             aria-hidden="true"
-            className="pointer-events-none absolute end-0 top-10 h-[42%] w-[68%] sm:inset-y-0 sm:end-auto sm:start-0 sm:h-full sm:w-[58%]"
+            className="pointer-events-none absolute -end-[14%] top-10 h-[42%] w-[68%] sm:inset-y-0 sm:end-auto sm:start-0 sm:h-full sm:w-[58%]"
           />
 
           <div className="relative z-10 col-span-12 flex flex-col justify-end gap-6 self-end pb-6 sm:col-span-6 sm:col-start-7 sm:self-center sm:pb-0 lg:col-span-5 lg:col-start-8">
