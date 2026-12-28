@@ -453,7 +453,7 @@ function Panel({
 }) {
   const t = useT();
   const phone = useIsPhone();
-  const flat = reduce || phone;
+  const flat = reduce;
   const [zoomed, setZoomed] = useState(false);
   const last = index === total - 1;
   const R = (total - 1) * STEP + OUTRO; // total scroll length in screens
@@ -497,10 +497,11 @@ function Panel({
           background: bg,
           ["--card-bg" as string]: bg,
           color: project.fg,
-          // on a phone the card is full width, so it stays flat: no scaling, tilting or blur as the next one slides over
+          // as the next card slides over, this one scales back, tips and blurs, as on a wide screen. On a phone it does not
+          // turn sideways: the card is full width, and a turn would push its corner past the edge of the screen.
           scale: flat ? 1 : scale,
           rotateX: flat ? 0 : rotateX,
-          rotate: flat ? 0 : rotate,
+          rotate: flat || phone ? 0 : rotate,
           filter: flat ? "none" : blur,
           transformOrigin: "50% 100%",
           willChange: "transform",
