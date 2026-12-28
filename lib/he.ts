@@ -78,12 +78,12 @@ export const HE: Record<string, string> = {
   work: "העבודה",
   "Design with a trained eye": "עיצוב בעין מאומנת",
   "Taste you can see.": "טעם שרואים.",
-  "A trained eye for the details people feel but rarely name: spacing, rhythm, hierarchy and contrast. Every choice has a reason, so the result feels considered and looks right on every screen, accessible from the start.":
-    "יש פרטים שמרגישים גם כשלא שמים לב אליהם: ריווח, קצב, היררכיה וניגודיות. לכל בחירה יש סיבה, ולכן התוצאה מרגישה מחושבת, נראית נכון בכל מסך ונגישה מהיום הראשון.",
+  "A trained eye for the details people feel but rarely name: spacing, rhythm, hierarchy and contrast. Every choice has a reason, so the result feels considered and looks right on every screen, accessible from the start. AI helps me explore directions faster, but the taste and the final call stay mine.":
+    "יש פרטים שמרגישים גם כשלא שמים לב אליהם: ריווח, קצב, היררכיה וניגודיות. לכל בחירה יש סיבה, ולכן התוצאה מרגישה מחושבת, נראית נכון בכל מסך ונגישה מהיום הראשון. AI עוזר לי לבדוק כיוונים מהר יותר, אבל הטעם וההחלטה הסופית נשארים שלי.",
   "Code with precision": "קוד מדויק",
   "Joinery that holds.": "חיבורים שמחזיקים.",
-  "Clean, fast code that another developer could take over without a rewrite. Next.js, React or WordPress, chosen for the job.":
-    "קוד נקי ומהיר שמפתח אחר יכול להמשיך בלי לכתוב מחדש. Next.js, React או WordPress, לפי מה שהפרויקט צריך.",
+  "Clean, fast code that another developer could take over without a rewrite. Next.js, React or WordPress, chosen for the job. AI speeds up the routine parts, and everything is reviewed before it ships.":
+    "קוד נקי ומהיר שמפתח אחר יכול להמשיך בלי לכתוב מחדש. Next.js, React או WordPress, לפי מה שהפרויקט צריך. AI מזרז את החלקים השגרתיים, וכל דבר נבדק לפני שהוא עולה.",
   "Both ends": "משני הצדדים",
   "One pair of hands, nothing lost.": "זוג ידיים אחד, שום דבר לא אובד.",
   "The person who designs it also builds it, so what you approve is exactly what ships. Optimised from day one, so it loads fast on any device.":

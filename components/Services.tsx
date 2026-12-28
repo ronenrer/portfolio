@@ -12,13 +12,13 @@ const services = [
     title: "Design with a trained eye",
     tagline: "Taste you can see.",
     description:
-      "A trained eye for the details people feel but rarely name: spacing, rhythm, hierarchy and contrast. Every choice has a reason, so the result feels considered and looks right on every screen, accessible from the start.",
+      "A trained eye for the details people feel but rarely name: spacing, rhythm, hierarchy and contrast. Every choice has a reason, so the result feels considered and looks right on every screen, accessible from the start. AI helps me explore directions faster, but the taste and the final call stay mine.",
   },
   {
     title: "Code with precision",
     tagline: "Joinery that holds.",
     description:
-      "Clean, fast code that another developer could take over without a rewrite. Next.js, React or WordPress, chosen for the job.",
+      "Clean, fast code that another developer could take over without a rewrite. Next.js, React or WordPress, chosen for the job. AI speeds up the routine parts, and everything is reviewed before it ships.",
   },
   {
     title: "Both ends",
