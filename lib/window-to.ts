@@ -169,8 +169,9 @@ export function windowTo(top: number, section?: HTMLElement | null) {
     swirlIn(section.id, flip);
   };
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // browsers without view transitions just jump
-  if (reduce || !("startViewTransition" in document)) {
+  // browsers without view transitions just jump; "?novt" in the address does the same, to tell whether the transition is what upsets a phone
+  const noVt = /[?&]novt\b/.test(window.location.search);
+  if (reduce || noVt || !("startViewTransition" in document)) {
     window.scrollTo({ top, behavior: "instant" });
     window.dispatchEvent(new Event("section-jump"));
     return;
