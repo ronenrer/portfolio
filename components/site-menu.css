@@ -370,7 +370,11 @@
 
         span {
           /* shrinks on short screens so every link stays in view */
-          font-size: min(13vw, 7.4dvh, 4.5rem);
+          font-size: min(6vw, 7.4dvh, 4.5rem);
+
+          @media (width >= 48rem) {
+            font-size: min(13vw, 7.4dvh, 4.5rem);
+          }
           font-weight: 600;
           line-height: 1;
           letter-spacing: -0.04em;
