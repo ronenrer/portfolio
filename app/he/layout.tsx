@@ -12,7 +12,7 @@ const karantina = Karantina({ variable: "--font-karantina", subsets: ["hebrew", 
 
 export const metadata: Metadata = {
   title: "RER - עיצוב ופיתוח אפליקציות ואתרים",
-  description: "תיק עבודות — ארכיטקטורת מערכות, עיצוב ופיתוח.",
+  description: "תיק עבודות — אתרים, דפי נחיתה ואפליקציות, מעיצוב ועד פיתוח.",
 };
 
 export default function HebrewLayout({ children }: Readonly<{ children: React.ReactNode }>) {
