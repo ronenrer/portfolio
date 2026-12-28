@@ -60,6 +60,9 @@ export const PROJECTS: StackProject[] = [
         webp2x: portfolioAssets.boostiPage5.webp2x,
         alt: "Boosty tasks table",
       },
+      { src: "/assets/mobile/boosty/boosty-mobile-1.webp", alt: "Boosty app on mobile, overview", only: "mobile" },
+      { src: "/assets/mobile/boosty/boosty-mobile-2.webp", alt: "Boosty app on mobile, tasks and updates", only: "mobile" },
+      { src: "/assets/mobile/boosty/boosty-mobile-3.webp", alt: "Boosty app on mobile, insights", only: "mobile" },
     ],
   },
   {
