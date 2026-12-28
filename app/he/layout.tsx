@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     title: "RER - עיצוב ופיתוח אפליקציות ואתרים",
     description: "תיק עבודות — אתרים, דפי נחיתה ואפליקציות, מעיצוב ועד פיתוח.",
     locale: "he_IL",
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
   },
 };
 
