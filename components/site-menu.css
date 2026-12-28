@@ -296,6 +296,10 @@
 
     .logo {
       left: 1rem;
+
+      small {
+        line-height: 1.35;
+      }
     }
 
     .toggle {
