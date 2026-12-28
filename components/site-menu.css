@@ -351,8 +351,8 @@
       visibility: hidden;
       opacity: 0;
       translate: 0 -100%;
-      /* closing (this state) is quick: the sheet fades and lifts away in 260ms, so a tapped link is not kept waiting */
-      transition: translate 260ms var(--ease-glide), opacity 220ms ease-out, visibility 260ms var(--ease-glide);
+      /* closing (this state) is quick: the sheet fades and lifts away in 100ms, so a tapped link is not kept waiting */
+      transition: translate 100ms var(--ease-glide), opacity 100ms ease-out, visibility 100ms var(--ease-glide);
 
       &[data-open] {
         visibility: visible;
