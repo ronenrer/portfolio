@@ -33,7 +33,7 @@ export function Contact() {
     <section id="contact" className="pt-12 pb-0 md:pt-24 md:pb-0 relative z-10 mx-[-1.5rem] px-6 md:mx-[-3rem] md:px-12 lg:mx-[-5rem] lg:px-20 xl:mx-[-6rem] xl:px-24">
       <div className="max-w-5xl mx-auto flex flex-col items-center justify-center pt-12 pb-12 md:pt-24 md:pb-24">
         <TitleAnimation
-          className="text-[2.5rem] sm:text-6xl md:text-7xl lg:text-8xl font-semibold tracking-[-0.045em] text-primary leading-[0.98] mb-6 w-full text-center text-balance"
+          className="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.045em] text-primary leading-[0.98] mb-6 w-full text-center text-balance"
           parts={[
             { text: t("Got an idea? ") },
             { text: "\n" },
