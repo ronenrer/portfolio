@@ -160,6 +160,7 @@ export const PROJECTS: StackProject[] = [
       { src: "/assets/pilates-2.webp", alt: "Pilates Nachmani website, first session and six ways to work together" },
       { src: "/assets/pilates-3.webp", alt: "Pilates Nachmani website, professional track and instructor courses" },
       { src: "/assets/pilates-4.webp", alt: "Pilates Nachmani website, student testimonials" },
+      { src: "/assets/mobile/pilates-nachmani/pilates-mobile-1.webp", alt: "Pilates Nachmani website on mobile, home page", only: "mobile" },
     ],
   },
   {
