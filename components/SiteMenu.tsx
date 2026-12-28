@@ -75,8 +75,17 @@ export function SiteMenu({ flat = false, tagline = false }: { flat?: boolean; ta
   // the phone menu fills the screen, so the page behind it holds still
   useEffect(() => {
     if (!menuOpen || !window.matchMedia("(width < 48rem)").matches) return;
-    document.documentElement.style.overflow = "hidden";
+    // held with listeners, not `overflow: hidden` on the page: toggling that around the section jump could leave a phone's page stuck
+    const hold = (e: Event) => {
+      const sheet = e.target instanceof Element ? e.target.closest(".sheet") : null;
+      if (sheet && sheet.scrollHeight > sheet.clientHeight) return;
+      e.preventDefault();
+    };
+    document.addEventListener("touchmove", hold, { passive: false });
+    document.addEventListener("wheel", hold, { passive: false });
     return () => {
+      document.removeEventListener("touchmove", hold);
+      document.removeEventListener("wheel", hold);
       document.documentElement.style.overflow = "";
     };
   }, [menuOpen]);
