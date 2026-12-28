@@ -56,8 +56,8 @@ const heading = Anton({
 });
 
 export const metadata: Metadata = {
-  title: "Ronen Rashty — Technical Consultant",
-  description: "Portfolio — systems architecture, design, and engineering.",
+  title: "Ronen Rashty — Web Designer",
+  description: "Portfolio — websites, landing pages and apps, designed and built end to end.",
 };
 
 export default function RootLayout({
