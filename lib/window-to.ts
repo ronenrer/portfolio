@@ -112,6 +112,29 @@ function swirlIn(id: string, flip: boolean) {
   });
 }
 
+/**
+ * Right after a jump the mobile browser may still change its toolbars, which resizes the viewport and shifts the page.
+ * For a moment the target stays pinned to the top of the screen, until the reader touches or scrolls the page.
+ */
+function pinAfterJump(top: number, id?: string) {
+  const until = performance.now() + 2500;
+  let live = true;
+  const stop = () => {
+    live = false;
+    ["touchstart", "wheel", "pointerdown", "keydown"].forEach((e) => window.removeEventListener(e, stop));
+  };
+  ["touchstart", "wheel", "pointerdown", "keydown"].forEach((e) => window.addEventListener(e, stop, { passive: true }));
+  const tick = () => {
+    if (!live) return;
+    if (performance.now() > until) return stop();
+    const el = id ? document.getElementById(id) : null;
+    const want = el ? el.getBoundingClientRect().top + window.scrollY : top;
+    if (Math.abs(window.scrollY - want) > 1) window.scrollTo({ top: want, behavior: "instant" });
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
 /** Jump to a scroll position, revealing it with a diagonal wipe instead of scrolling there. */
 export function windowTo(top: number, section?: HTMLElement | null) {
   const flip = top < window.scrollY; // going back up the page, the wipe comes from the other side
@@ -160,6 +183,7 @@ export function windowTo(top: number, section?: HTMLElement | null) {
     jump();
   });
   transition.finished.then(replay, replay);
+  transition.finished.then(() => pinAfterJump(top, section?.id), () => {});
   transition.ready
     .then(() => {
       // the new page is live under the wipe, so its entrances start as the wipe sets off, not after it
