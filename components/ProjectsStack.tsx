@@ -63,6 +63,8 @@ export const PROJECTS: StackProject[] = [
       { src: "/assets/mobile/boosty/boosty-mobile-1.webp", alt: "Boosty app on mobile, overview", only: "mobile" },
       { src: "/assets/mobile/boosty/boosty-mobile-2.webp", alt: "Boosty app on mobile, tasks and updates", only: "mobile" },
       { src: "/assets/mobile/boosty/boosty-mobile-3.webp", alt: "Boosty app on mobile, insights", only: "mobile" },
+      { src: "/assets/mobile/boosty/boosty-mobile-4.webp", alt: "Boosty app on mobile, sales breakdown", only: "mobile" },
+      { src: "/assets/mobile/boosty/boosty-mobile-5.webp", alt: "Boosty app on mobile, tasks", only: "mobile" },
     ],
   },
   {
