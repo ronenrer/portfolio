@@ -99,10 +99,8 @@ export function WorkAccordion() {
         transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
         onAnimationComplete={() => {
           if (opening.fade) return;
-          // the stack is mounted under the veil, which then fades away
+          // the stack is mounted under the veil, which stays until the cards are in place (onReady) and only then fades away
           setOpen(opening.i);
-          setOpening({ ...opening, fade: true });
-          window.setTimeout(() => setOpening(null), 450);
         }}
       />,
       document.body,
@@ -112,7 +110,15 @@ export function WorkAccordion() {
   const stack =
     open !== null ? (
       <div className="acc-enter">
-        <ProjectsStack compact startAt={open} onClose={(i) => { back.current = i; setOpen(null); }} />
+        <ProjectsStack
+          compact
+          startAt={open}
+          onClose={(i) => { back.current = i; setOpen(null); }}
+          onReady={() => {
+            setOpening((o) => (o && !o.fade ? { ...o, fade: true } : o));
+            window.setTimeout(() => setOpening(null), 450);
+          }}
+        />
       </div>
     ) : null;
 

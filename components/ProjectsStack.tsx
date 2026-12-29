@@ -602,7 +602,7 @@ function Panel({
  * The pinned stack of project cards. `compact` shows the cards at once and `startAt` scrolls to that project on mount, which is how
  * the project list (WorkAccordion) opens it; `onClose` then adds a bar to step between projects or go back to the list.
  */
-export function ProjectsStack({ compact, startAt = 0, onClose }: { onProjectClick?: unknown; compact?: boolean; startAt?: number; onClose?: (index: number) => void } = {}) {
+export function ProjectsStack({ compact, startAt = 0, onClose, onReady }: { onProjectClick?: unknown; compact?: boolean; startAt?: number; onClose?: (index: number) => void; onReady?: () => void } = {}) {
   const t = useT();
   const ref = useRef<HTMLElement>(null);
   const reduce = !!useReducedMotion();
@@ -665,6 +665,14 @@ export function ProjectsStack({ compact, startAt = 0, onClose }: { onProjectClic
   // and no half-way position is ever seen
   const [ready, setReady] = useState(!compact);
   const landed = useRef<(() => void) | null>(null);
+  // tells the list the cards are showing, so the colour that covered the swap can fade away over them and not over an empty page
+  const readyCb = useRef(onReady);
+  useEffect(() => {
+    readyCb.current = onReady;
+  });
+  useEffect(() => {
+    if (compact && ready) readyCb.current?.();
+  }, [compact, ready]);
   const stackTop = () => (ref.current?.getBoundingClientRect().top ?? 0) + window.scrollY;
   // the arrows move the page with an ease in and out, not the browser's even-paced smooth scroll
   const glide = useRef<ReturnType<typeof animate> | null>(null);
