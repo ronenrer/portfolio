@@ -98,7 +98,7 @@ function ApproachInner({ held }: { held?: MotionValue<number> }) {
       />
 
       <div ref={sentenceRow} className="mt-16 grid grid-cols-12 md:mt-24">
-        <div className="pointer-events-none hidden self-start md:col-span-3 md:block md:pt-3">
+        <div className="pointer-events-none col-span-12 mb-8 self-start md:col-span-3 md:mb-0 md:pt-3">
           <DotSwirlFlow size={132} className="text-brand" breakup={breakup} gate={gate} />
         </div>
         <TitleAnimation
