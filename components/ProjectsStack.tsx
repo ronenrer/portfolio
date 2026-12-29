@@ -665,7 +665,10 @@ export function ProjectsStack({ compact, startAt = 0, onClose }: { onProjectClic
   // the arrows move the page with an ease in and out, not the browser's even-paced smooth scroll
   const glide = useRef<ReturnType<typeof animate> | null>(null);
   const goTo = (i: number, instant?: boolean) => {
-    const to = stackTop() + i * STEP * window.innerHeight;
+    // the stack's height is in vh, a phone's innerHeight shrinks and grows with its toolbar: aim by the stack's own height, so the error does not pile up card after card
+    const box = ref.current;
+    const travel = box ? box.offsetHeight - window.innerHeight : 0;
+    const to = box ? stackTop() + ((i * STEP) / (R + TAIL)) * travel : stackTop() + i * STEP * window.innerHeight;
     glide.current?.stop();
     if (instant || reduce) return window.scrollTo({ top: to, behavior: "instant" });
     const from = window.scrollY;
