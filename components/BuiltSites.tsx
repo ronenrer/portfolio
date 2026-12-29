@@ -37,11 +37,12 @@ export function BuiltSites() {
   return (
     <div className="built-sites border-t border-[#121212]/15 px-6 pb-16 pt-10 text-[#121212] md:px-12">
       <div className="relative mx-auto max-w-4xl">
-        <CodeRain size={104} className="absolute start-0 top-0 xl:start-auto xl:end-full xl:me-8" />
-      <SectionLabel className="ps-32 xl:ps-0 font-sans text-[13px] rtl:text-[15px] font-normal tracking-[0.16em]">
+        <CodeRain size={72} className="absolute start-0 top-1 md:hidden" />
+        <CodeRain size={104} className="absolute start-0 top-0 hidden md:block xl:start-auto xl:end-full xl:me-8" />
+      <SectionLabel className="ps-24 md:ps-32 xl:ps-0 font-sans text-[13px] rtl:text-[15px] font-normal tracking-[0.16em]">
         {rtl ? "מפיגמה לקוד נקי, מדויק ומהיר. גם בלי AI" : "From Figma to clean, precise, fast code. Even without AI"}
       </SectionLabel>
-      <p className="mt-0 ps-32 xl:ps-0 font-mono text-[12px] tracking-[0.08em] text-[#121212]/60 md:text-[13px] rtl:text-[14px] rtl:tracking-normal">
+      <p className="mt-0 ps-24 md:ps-32 xl:ps-0 font-mono text-[12px] tracking-[0.08em] text-[#121212]/60 md:text-[13px] rtl:text-[14px] rtl:tracking-normal">
         {rtl ? "פיתוח פרונטאנד · פיתוח CMS · יישום נגישות" : "Front-End Development · CMS Development · Accessibility Implementation"}
       </p>
       <ul className="mt-6 divide-y divide-[#121212]/10">
