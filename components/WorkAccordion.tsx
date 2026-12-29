@@ -6,6 +6,7 @@ import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-moti
 import { useT } from "@/components/Locale";
 import { TitleAnimation } from "@/components/TitleAnimation";
 import { PROJECTS, ProjectsStack } from "@/components/ProjectsStack";
+import { BuiltSites } from "@/components/BuiltSites";
 import "./work-accordion.css";
 
 /** The project's first screen, stuck to the pointer while it is over the bar (a glide, not a snap). */
@@ -162,6 +163,7 @@ export function WorkAccordion() {
           </motion.button>
         ))}
       </div>
+      <BuiltSites />
     </section>
   );
 
