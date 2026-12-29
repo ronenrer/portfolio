@@ -147,8 +147,8 @@ function pinAfterJump(top: number, id?: string) {
 }
 
 /** "?debug" in the address: a small live log on screen, for working out what a phone does around a menu jump. */
-function debugJump(id: string | undefined, top: number) {
-  if (!/[?&]debug\b/.test(window.location.search)) return;
+function debugJump(id: string | undefined, top: number): (what: string) => void {
+  if (!/[?&]debug\b/.test(window.location.search)) return () => {};
   let box = document.getElementById("jump-debug");
   if (!box) {
     box = document.createElement("pre");
@@ -187,6 +187,7 @@ function debugJump(id: string | undefined, top: number) {
   const iv = window.setInterval(() => log("tick"), 800);
   // which element moves, and when: every heading, paragraph, image and button of the section, checked every 50ms
   const prevPos = new Map<Element, [number, number]>();
+  const prevOp = new Map<Element, number>();
   const watch = window.setInterval(() => {
     const sec = id ? document.getElementById(id) : null;
     if (!sec) return;
@@ -194,10 +195,20 @@ function debugJump(id: string | undefined, top: number) {
     let n = 0;
     let first = "";
     let maxd = 0;
+    let pops = 0;
+    let popEl = "";
     sec.querySelectorAll("h1,h2,h3,p,img,svg,a,button,li").forEach((el, k) => {
       if (k > 60) return;
       const r = el.getBoundingClientRect();
       const before = prevPos.get(el);
+      const cs = getComputedStyle(el);
+      const seen = cs.visibility === "hidden" ? 0 : Number(cs.opacity);
+      const was = prevOp.get(el);
+      prevOp.set(el, seen);
+      if (was !== undefined && Math.abs(seen - was) > 0.25) {
+        pops++;
+        popEl = `${el.tagName}"${(el.textContent || "").trim().slice(0, 10)}" ${was.toFixed(1)}>${seen.toFixed(1)}`;
+      }
       prevPos.set(el, [r.top, r.left]);
       if (!before) return;
       const d = Math.max(Math.abs(r.top - before[0]), Math.abs(r.left - before[1]));
@@ -209,6 +220,10 @@ function debugJump(id: string | undefined, top: number) {
         }
       }
     });
+    if (pops && performance.now() - t0 > 900) {
+      lines.push(`${String(Math.round(performance.now() - t0)).padStart(5)} POP n=${pops} ${popEl} anim=${running}`);
+      box!.textContent = lines.slice(-18).join("\n");
+    }
     if (n && performance.now() - t0 > 1200) {
       lines.push(`${String(Math.round(performance.now() - t0)).padStart(5)} MOVE n=${n} max=${maxd.toFixed(1)} ${first} anim=${running}`);
       box!.textContent = lines.slice(-18).join("\n");
@@ -220,11 +235,12 @@ function debugJump(id: string | undefined, top: number) {
     stops.forEach((f) => f());
     log("end");
   }, 6500);
+  return log;
 }
 
 /** Jump to a scroll position, revealing it with a diagonal wipe instead of scrolling there. */
 export function windowTo(top: number, section?: HTMLElement | null) {
-  debugJump(section?.id, top);
+  const dlog = debugJump(section?.id, top);
   const flip = top < window.scrollY; // going back up the page, the wipe comes from the other side
   // The section's contents stay out of sight while the wipe reveals its background, then are mounted afresh,
   // so their entrance animations play after the wipe, as if the reader had scrolled there.
@@ -272,6 +288,8 @@ export function windowTo(top: number, section?: HTMLElement | null) {
     jump();
   });
   transition.finished.then(replay, replay);
+  transition.ready.then(() => dlog("vt-ready")).catch(() => {});
+  transition.finished.then(() => dlog("vt-finished")).catch(() => {});
   transition.finished.then(() => pinAfterJump(top, section?.id), () => {});
   transition.ready
     .then(() => {
