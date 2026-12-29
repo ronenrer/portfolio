@@ -303,13 +303,9 @@
     }
 
     .toggle {
-      top: 0.95rem;
       right: 1rem;
       width: auto;
-      height: 2rem;
       flex-direction: column;
-      justify-content: space-around;
-      gap: 0.4rem;
       border: 0;
       border-radius: 0;
 
@@ -324,15 +320,35 @@
         text-transform: uppercase;
       }
 
+      /* whole pixels all the way down, so both lines are drawn alike (fractional offsets made the top one look heavier) */
+      top: 1rem;
+      height: 32px;
+      justify-content: flex-start;
+      gap: 6px;
+
+      span {
+        gap: 6px;
+      }
+
       i {
         width: 2rem;
+        height: 2px;
 
+        &:first-child,
+        &:last-child {
+          translate: 0;
+        }
+      }
+
+      &[aria-expanded="true"] i {
         &:first-child {
-          translate: 0 -4px;
+          translate: 0 4px;
+          rotate: 45deg;
         }
 
         &:last-child {
-          translate: 0 4px;
+          translate: 0 -4px;
+          rotate: -45deg;
         }
       }
     }

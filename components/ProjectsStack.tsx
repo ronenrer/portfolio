@@ -728,9 +728,9 @@ export function ProjectsStack({ compact, startAt = 0, onClose }: { onProjectClic
         ref={ref}
         id="work-stack"
         style={{ opacity: groupOpacity, pointerEvents: groupPointer, height: `${(R + TAIL + 1) * 100}vh` }}
-        className="relative left-1/2 z-30 -mb-[100svh] w-screen max-w-[100vw] -translate-x-1/2 rtl:left-auto rtl:right-1/2 rtl:translate-x-1/2"
+        className="relative left-1/2 z-30 -mb-[100lvh] w-screen max-w-[100vw] -translate-x-1/2 rtl:left-auto rtl:right-1/2 rtl:translate-x-1/2"
       >
-        <motion.div style={{ y: replayY }} className="sticky top-0 h-[100svh] overflow-hidden">
+        <motion.div style={{ y: replayY }} className="sticky top-0 h-[100lvh] overflow-hidden">
           {PROJECTS.map((p, i) => (
             <Panel
               key={p.title}

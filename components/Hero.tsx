@@ -99,7 +99,7 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
       className={`relative ${dotsHero ? "min-h-[125vh] sm:min-h-[120vh] lg:min-h-[115vh]" : "min-h-[200vh]"}`}
     >
       {/* Sticky viewport — bottom clips phone until scroll reveals it */}
-      <div className="sticky top-0 h-[100svh] min-h-[100svh] overflow-hidden">
+      <div className="sticky top-0 h-[100lvh] min-h-[100lvh] overflow-hidden">
         <motion.div
           className="absolute inset-0"
           animate={{ backgroundColor: ["#f45151", "#ff2e2e", "#e5202e", "#f45151"] }}
