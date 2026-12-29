@@ -470,9 +470,10 @@
     &:not([data-open]):has(.logo:not([data-over-hero]))::before {
       content: "";
       position: fixed;
-      inset: 0 0 auto;
+      /* reaches up past the top edge: on iOS the page shows through the status bar above the viewport, and this paints it too */
+      inset: -5rem 0 auto;
       z-index: 49;
-      height: 3.5rem;
+      height: 8.5rem;
       background: var(--bar, #f2f2f0);
       /* no fade: right after a menu jump the band must already be solid, or the page shows through it */
       pointer-events: none;

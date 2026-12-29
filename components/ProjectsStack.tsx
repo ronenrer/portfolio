@@ -715,7 +715,11 @@ export function ProjectsStack({ compact, startAt = 0, onClose }: { onProjectClic
   useEffect(() => {
     if (!compact) return;
     // the list has just been replaced by the stack: land on the chosen project
-    landed.current = () => setReady(true);
+    landed.current = () => {
+      // the page has settled: put the spring exactly there too, or the cards would still glide the last few pixels once they show
+      progress.jump(scaled.get());
+      setReady(true);
+    };
     const safety = window.setTimeout(() => setReady(true), 700);
     const id = requestAnimationFrame(() => {
       goTo(startAt, true);
