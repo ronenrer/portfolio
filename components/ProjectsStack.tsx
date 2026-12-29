@@ -664,18 +664,39 @@ export function ProjectsStack({ compact, startAt = 0, onClose }: { onProjectClic
   const stackTop = () => (ref.current?.getBoundingClientRect().top ?? 0) + window.scrollY;
   // the arrows move the page with an ease in and out, not the browser's even-paced smooth scroll
   const glide = useRef<ReturnType<typeof animate> | null>(null);
+  // The scroll-linked progress is measured by the library, which may take the screen's height differently from the page (a phone's toolbar);
+  // after landing, read the progress it reports and move the page by what is missing, so card i lies exactly in place
+  const settle = (i: number) => {
+    const want = (i * STEP) / (R + TAIL);
+    let tries = 0;
+    const fix = () => {
+      const box = ref.current;
+      if (!box || tries++ > 5) return;
+      const err = want - scrollYProgress.get();
+      if (Math.abs(err) < 0.0004) return;
+      const travel = box.offsetHeight - window.innerHeight;
+      window.scrollTo({ top: window.scrollY + err * travel, behavior: "instant" });
+      requestAnimationFrame(() => requestAnimationFrame(fix));
+    };
+    requestAnimationFrame(() => requestAnimationFrame(fix));
+  };
   const goTo = (i: number, instant?: boolean) => {
     // the stack's height is in vh, a phone's innerHeight shrinks and grows with its toolbar: aim by the stack's own height, so the error does not pile up card after card
     const box = ref.current;
     const travel = box ? box.offsetHeight - window.innerHeight : 0;
     const to = box ? stackTop() + ((i * STEP) / (R + TAIL)) * travel : stackTop() + i * STEP * window.innerHeight;
     glide.current?.stop();
-    if (instant || reduce) return window.scrollTo({ top: to, behavior: "instant" });
+    if (instant || reduce) {
+      window.scrollTo({ top: to, behavior: "instant" });
+      settle(i);
+      return;
+    }
     const from = window.scrollY;
     glide.current = animate(from, to, {
       duration: Math.min(1.6, 0.7 + Math.abs(to - from) / window.innerHeight / 3),
       ease: [0.65, 0, 0.35, 1],
       onUpdate: (v) => window.scrollTo({ top: v, behavior: "instant" }),
+      onComplete: () => settle(i),
     });
   };
   useEffect(() => () => glide.current?.stop(), []);
