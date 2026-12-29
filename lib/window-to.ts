@@ -184,12 +184,42 @@ function debugJump(id: string | undefined, top: number) {
     stops.push(() => window.visualViewport?.removeEventListener("resize", f));
   }
   void on;
-  const iv = window.setInterval(() => log("tick"), 400);
+  const iv = window.setInterval(() => log("tick"), 800);
+  // which element moves, and when: every heading, paragraph, image and button of the section, checked every 50ms
+  const prevPos = new Map<Element, [number, number]>();
+  const watch = window.setInterval(() => {
+    const sec = id ? document.getElementById(id) : null;
+    if (!sec) return;
+    const running = document.getAnimations().filter((a) => a.playState === "running").length;
+    let n = 0;
+    let first = "";
+    let maxd = 0;
+    sec.querySelectorAll("h1,h2,h3,p,img,svg,a,button,li").forEach((el, k) => {
+      if (k > 60) return;
+      const r = el.getBoundingClientRect();
+      const before = prevPos.get(el);
+      prevPos.set(el, [r.top, r.left]);
+      if (!before) return;
+      const d = Math.max(Math.abs(r.top - before[0]), Math.abs(r.left - before[1]));
+      if (d > 0.5) {
+        n++;
+        if (d > maxd) {
+          maxd = d;
+          first = `${el.tagName}"${(el.textContent || "").trim().slice(0, 10)}"`;
+        }
+      }
+    });
+    if (n && performance.now() - t0 > 1200) {
+      lines.push(`${String(Math.round(performance.now() - t0)).padStart(5)} MOVE n=${n} max=${maxd.toFixed(1)} ${first} anim=${running}`);
+      box!.textContent = lines.slice(-18).join("\n");
+    }
+  }, 50);
   window.setTimeout(() => {
     window.clearInterval(iv);
+    window.clearInterval(watch);
     stops.forEach((f) => f());
     log("end");
-  }, 5000);
+  }, 6500);
 }
 
 /** Jump to a scroll position, revealing it with a diagonal wipe instead of scrolling there. */
