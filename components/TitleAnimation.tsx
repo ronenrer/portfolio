@@ -95,7 +95,8 @@ export function TitleAnimation({
                 // each letter is its own box, so a Latin word on a Hebrew page needs telling which way it reads
                 dir={/[A-Za-z]/.test(word) ? "ltr" : undefined}
                 className={`inline-block overflow-hidden align-bottom ${part.className ?? ""}`}
-                style={{ paddingBottom: "0.12em", marginBottom: "-0.12em" }}
+                // room around each letter, taken back with negative margins: tight line-height and negative tracking would otherwise clip the glyph's top and sides
+                style={{ padding: "0.14em 0.1em 0.14em", margin: "-0.14em -0.1em -0.14em" }}
               >
                 {[...word].map((ch, ci) => (
                   <Letter

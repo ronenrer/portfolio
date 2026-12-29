@@ -72,7 +72,7 @@ function namePieces(): Piece[] {
  * The blocks of the section being opened come in the way the old ones left: from the side the wipe comes from,
  * twisting a little and fading up, one after the other, so the two pages read as one continuous movement.
  */
-function swirlIn(id: string, flip: boolean) {
+function swirlIn(id: string, flip: boolean, plain = false) {
   requestAnimationFrame(() => {
     const section = document.getElementById(id);
     if (!section) return;
@@ -106,7 +106,8 @@ function swirlIn(id: string, flip: boolean) {
           break;
         }
       }
-      const delay = Math.max(0, tc * DURATION - 120) + i * 25;
+      // with no wipe to follow the blocks simply come in one after the other
+      const delay = plain ? i * 70 : Math.max(0, tc * DURATION - 120) + i * 25;
       el.animate(frames, { duration: 850, delay, easing: "linear", fill: "backwards" });
     });
   });
@@ -259,6 +260,7 @@ export function windowTo(top: number, section?: HTMLElement | null) {
     }
   };
   let replayed = false;
+  let plainIn = false;
   const replay = () => {
     if (replayed) return;
     replayed = true;
@@ -270,11 +272,24 @@ export function windowTo(top: number, section?: HTMLElement | null) {
     // a page that cannot replay just shows what it had
     if (!detail.handled) held.forEach((el) => (el.style.visibility = ""));
     held = [];
-    swirlIn(section.id, flip);
+    swirlIn(section.id, flip, plainIn);
   };
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // browsers without view transitions just jump; "?novt" in the address does the same, to tell whether the transition is what upsets a phone
   const noVt = /[?&]novt\b/.test(window.location.search);
+  // On iPhone and iPad the transition's frozen picture of the new page does not sit exactly where the live page does, so when the
+  // transition ends everything on screen jumps by a few points. There the page jumps at once and the section's contents come in
+  // by themselves, with no wipe ("?vt" in the address brings the wipe back, to compare).
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const plainJump = ios && !/[?&]vt\b/.test(window.location.search) && !noVt && !reduce;
+  if (plainJump) {
+    plainIn = true;
+    jump();
+    // two frames, so the page is laid out in its new place before the contents come in
+    requestAnimationFrame(() => requestAnimationFrame(replay));
+    pinAfterJump(top, section?.id);
+    return;
+  }
   if (reduce || noVt || !("startViewTransition" in document)) {
     window.scrollTo({ top, behavior: "instant" });
     window.dispatchEvent(new Event("section-jump"));
