@@ -671,9 +671,9 @@ export function ProjectsStack({ compact, startAt = 0, onClose }: { onProjectClic
     let tries = 0;
     const fix = () => {
       const box = ref.current;
-      if (!box || tries++ > 5) return;
+      if (!box || tries++ > 8) return;
       const err = want - scrollYProgress.get();
-      if (Math.abs(err) < 0.0004) return;
+      if (Math.abs(err) < 0.00008) return;
       const travel = box.offsetHeight - window.innerHeight;
       window.scrollTo({ top: window.scrollY + err * travel, behavior: "instant" });
       requestAnimationFrame(() => requestAnimationFrame(fix));
@@ -705,6 +705,9 @@ export function ProjectsStack({ compact, startAt = 0, onClose }: { onProjectClic
     // the list has just been replaced by the stack: land on the chosen project
     const id = requestAnimationFrame(() => {
       goTo(startAt, true);
+      // the library only reads the new scroll position on the next scroll event; until then `scaled` still says 0 and the spring
+      // would pull the stack back through the first cards (a flash of another project), so tell it where the page now is
+      scrollYProgress.set((startAt * STEP) / (R + TAIL));
       // the spring that smooths the scroll starts at 0, so without this it would glide through every card before it
       progress.jump((startAt * STEP) / R);
     });
