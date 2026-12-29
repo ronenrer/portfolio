@@ -46,7 +46,8 @@ html {
 }
 
 body {
-  background: var(--background);
+  /* black, like the html: Safari tints the phone's bottom bar from it; the page's own sections paint the cream */
+  background: #000;
   color: var(--foreground);
   font-family: var(--font-title), system-ui, sans-serif;
 }
