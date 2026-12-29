@@ -6,6 +6,7 @@ import {
   motion,
   useReducedMotion,
   useScroll,
+  useInView,
   useTransform,
 } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -58,6 +59,8 @@ function pourFrom(e: PointerEvent<HTMLElement>) {
 export function Hero({ dots = false, letters = false }: { dots?: boolean; letters?: boolean } = {}) {
   const t = useT();
   const heroRef = useRef<HTMLElement>(null);
+  // Safari colours the phone's status bar from the sticky red hero even after it has scrolled away, so it is hidden once out of view
+  const heroInView = useInView(heroRef, { amount: 0 });
   const reduceMotion = useReducedMotion();
   const urlDots = useDotsHero();
   const dotsHero = !letters && (urlDots || dots);
@@ -99,7 +102,7 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
       className={`relative ${dotsHero ? "min-h-[125vh] sm:min-h-[120vh] lg:min-h-[115vh]" : "min-h-[200vh]"}`}
     >
       {/* Sticky viewport — bottom clips phone until scroll reveals it */}
-      <div className="sticky top-0 h-[100lvh] min-h-[100lvh] overflow-hidden">
+      <div className="sticky top-0 h-[100lvh] min-h-[100lvh] overflow-hidden" style={{ visibility: heroInView ? "visible" : "hidden" }}>
         <motion.div
           className="absolute inset-0"
           animate={{ backgroundColor: ["#f45151", "#ff2e2e", "#e5202e", "#f45151"] }}

@@ -473,19 +473,9 @@
       inset: 0 0 auto;
       z-index: 49;
       height: 3.5rem;
-      /* always black: Safari colours the phone's top bar from this fixed band, and it must not follow the sections (red, cream)
-         and linger on the old colour */
-      background: #000;
+      background: var(--bar, #f2f2f0);
       /* no fade: right after a menu jump the band must already be solid, or the page shows through it */
       pointer-events: none;
-    }
-
-    /* so the logotype and the button are always white on that black band */
-    &:not([data-open]):has(.logo:not([data-over-hero])) {
-      .logo,
-      .toggle {
-        color: #fff;
-      }
     }
   }
 

@@ -661,6 +661,10 @@ export function ProjectsStack({ compact, startAt = 0, onClose }: { onProjectClic
     };
   }, [compact, onPhone]);
 
+  // opened from the list: the stack stays hidden until the page has landed on the chosen project (the veil covers it), so no other card
+  // and no half-way position is ever seen
+  const [ready, setReady] = useState(!compact);
+  const landed = useRef<(() => void) | null>(null);
   const stackTop = () => (ref.current?.getBoundingClientRect().top ?? 0) + window.scrollY;
   // the arrows move the page with an ease in and out, not the browser's even-paced smooth scroll
   const glide = useRef<ReturnType<typeof animate> | null>(null);
@@ -671,9 +675,17 @@ export function ProjectsStack({ compact, startAt = 0, onClose }: { onProjectClic
     let tries = 0;
     const fix = () => {
       const box = ref.current;
-      if (!box || tries++ > 8) return;
+      if (!box || tries++ > 8) {
+        landed.current?.();
+        landed.current = null;
+        return;
+      }
       const err = want - scrollYProgress.get();
-      if (Math.abs(err) < 0.00008) return;
+      if (Math.abs(err) < 0.00008) {
+        landed.current?.();
+        landed.current = null;
+        return;
+      }
       const travel = box.offsetHeight - window.innerHeight;
       window.scrollTo({ top: window.scrollY + err * travel, behavior: "instant" });
       requestAnimationFrame(() => requestAnimationFrame(fix));
@@ -703,6 +715,8 @@ export function ProjectsStack({ compact, startAt = 0, onClose }: { onProjectClic
   useEffect(() => {
     if (!compact) return;
     // the list has just been replaced by the stack: land on the chosen project
+    landed.current = () => setReady(true);
+    const safety = window.setTimeout(() => setReady(true), 700);
     const id = requestAnimationFrame(() => {
       goTo(startAt, true);
       // the library only reads the new scroll position on the next scroll event; until then `scaled` still says 0 and the spring
@@ -711,7 +725,10 @@ export function ProjectsStack({ compact, startAt = 0, onClose }: { onProjectClic
       // the spring that smooths the scroll starts at 0, so without this it would glide through every card before it
       progress.jump((startAt * STEP) / R);
     });
-    return () => cancelAnimationFrame(id);
+    return () => {
+      cancelAnimationFrame(id);
+      window.clearTimeout(safety);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
@@ -730,7 +747,7 @@ export function ProjectsStack({ compact, startAt = 0, onClose }: { onProjectClic
       <motion.section
         ref={ref}
         id="work-stack"
-        style={{ opacity: groupOpacity, pointerEvents: groupPointer, height: `${(R + TAIL + 1) * 100}vh` }}
+        style={{ opacity: groupOpacity, pointerEvents: groupPointer, visibility: ready ? "visible" : "hidden", height: `${(R + TAIL + 1) * 100}vh` }}
         className="relative left-1/2 z-30 -mb-[100lvh] w-screen max-w-[100vw] -translate-x-1/2 rtl:left-auto rtl:right-1/2 rtl:translate-x-1/2"
       >
         <motion.div style={{ y: replayY }} className="sticky top-0 h-[100lvh] overflow-hidden">
