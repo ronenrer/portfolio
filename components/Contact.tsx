@@ -76,7 +76,7 @@ export function Contact() {
           <div className="flex flex-nowrap gap-2 sm:gap-3 mt-4 items-start">
             {[
               { name: 'LinkedIn', href: 'https://www.linkedin.com/in/ronen-rashty-28955923/' },
-              { name: 'WhatsApp', href: 'https://wa.me/972544274821' },
+              { name: 'WhatsApp', href: 'https://wa.me/972544274814' },
               { name: 'Email', href: 'mailto:ronenrer@gmail.com' },
             ].map(social => (
               <a key={social.name} href={social.href} className="flex items-center gap-1.5 whitespace-nowrap bg-brand text-white px-4 sm:px-5 py-2.5 rounded-full hover:bg-primary transition-colors text-xs font-light tracking-wide">
