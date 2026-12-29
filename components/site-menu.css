@@ -458,7 +458,7 @@
       z-index: 49;
       height: 3.5rem;
       background: var(--bar, #f2f2f0);
-      transition: background-color 400ms ease;
+      /* no fade: right after a menu jump the band must already be solid, or the page shows through it */
       pointer-events: none;
     }
   }

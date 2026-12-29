@@ -124,6 +124,17 @@ function pinAfterJump(top: number, id?: string) {
     ["touchstart", "wheel", "pointerdown", "keydown"].forEach((e) => window.removeEventListener(e, stop));
   };
   ["touchstart", "wheel", "pointerdown", "keydown"].forEach((e) => window.addEventListener(e, stop, { passive: true }));
+  // the browser takes the colour for its status bar from the page when it scrolls: a nudge of a pixel makes it look again
+  // now that the menu (a light sheet) has gone, instead of keeping the menu's colour
+  const nudge = () => {
+    if (!live) return;
+    const el = id ? document.getElementById(id) : null;
+    const want = el ? el.getBoundingClientRect().top + window.scrollY : top;
+    window.scrollTo({ top: want + 1, behavior: "instant" });
+    requestAnimationFrame(() => live && window.scrollTo({ top: want, behavior: "instant" }));
+  };
+  window.setTimeout(nudge, 80);
+  window.setTimeout(nudge, 700);
   const tick = () => {
     if (!live) return;
     if (performance.now() > until) return stop();
