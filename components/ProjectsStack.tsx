@@ -117,7 +117,7 @@ export const PROJECTS: StackProject[] = [
     bg: "#1b2f74",
     fg: "#f6f1ea",
     description:
-      "A website for the naval veterans' association: events, culture and learning, news and magazine, and the history that holds the community together.\n\nI built it end to end on WordPress, including member login synced in real time with the association's CRM through an API, members-only areas and categories, many content areas, a digital magazine, a shop, online donations and a custom editing interface.",
+      "A website for the naval veterans' association: events, culture and learning, news and magazine, and the history that holds the community together.\n\nI built it end to end on WordPress, including member login synced in real time with the association's CRM through an API, members-only areas and categories, many content areas, a digital magazine, a shop, online donations, a custom editing interface and a complex content migration carried out with the help of AI.",
     href: "https://amutayam.org.il",
     images: [
       { src: "/assets/heil-hayam-1.webp", alt: "Amutat Yam website, home page" },
