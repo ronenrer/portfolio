@@ -143,7 +143,8 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
   });
   const contentY = contentYRaw;
 
-  const phoneDriftMobile = useTransform(smoothProgress, [0, 1], [0, reduceMotion ? 0 : 6]);
+  // no extra downward drift on a phone: the rise stops exactly where ~90% of the phone shows
+  const phoneDriftMobile = useTransform(smoothProgress, [0, 1], [0, 0]);
   const phoneYMobile = useTransform([phoneDriftMobile, phoneLagMobile], ([a, b]: number[]) => `${a + b}%`);
 
   // Backward tilt straightens to flat as the section scrolls.
