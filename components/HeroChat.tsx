@@ -5,13 +5,14 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 // Pause before each step of the conversation (ms)
-const DELAYS = [300, 550, 650, 550];
+const DELAYS = [300, 650, 800, 650];
 
 function Typing({ right }: { right?: boolean }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 6, scale: 0.9 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y: 4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
       className={`flex w-fit items-center gap-1 rounded-2xl px-3 py-2.5 ${right ? "ms-auto rounded-ee-sm bg-[#f45151]/70" : "rounded-es-sm bg-neutral-200/80"}`}
       aria-hidden="true"
     >
@@ -42,14 +43,21 @@ export function HeroChat({ client, me, clientAvatar }: { client: string; me: str
     <div className="mb-3 flex min-h-[7.25rem] shrink-0 flex-col justify-end gap-1.5 px-1 text-[11px] leading-snug" role="log" aria-label={t("Client conversation")}>
       {phase >= 1 && (
         <div className="flex items-end gap-1.5">
-          <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-semibold text-white ${clientAvatar.className}`} aria-hidden="true">
+          <motion.span
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-semibold text-white ${clientAvatar.className}`}
+            aria-hidden="true"
+          >
             {clientAvatar.letter}
-          </span>
+          </motion.span>
           {phase === 1 && <Typing />}
           {phase >= 2 && (
             <motion.p
-              initial={{ opacity: 0, y: 8, scale: 0.92 }}
+              initial={{ opacity: 0, y: 6, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
               style={{ originX: 0, originY: 1 }}
               className="max-w-[80%] rounded-2xl rounded-es-sm bg-white px-2.5 py-1.5 text-neutral-700 shadow-sm"
             >
@@ -62,8 +70,9 @@ export function HeroChat({ client, me, clientAvatar }: { client: string; me: str
         {phase === 3 && <Typing right />}
         {phase >= 4 && (
           <motion.p
-            initial={{ opacity: 0, y: 8, scale: 0.92 }}
+            initial={{ opacity: 0, y: 6, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
             style={{ originX: 1, originY: 1 }}
             className="max-w-[85%] rounded-2xl rounded-ee-sm bg-[#f45151] px-2.5 py-1.5 text-white"
           >
@@ -71,9 +80,14 @@ export function HeroChat({ client, me, clientAvatar }: { client: string; me: str
           </motion.p>
         )}
         {phase >= 3 && (
-          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-[9px] font-semibold text-white">
+          <motion.span
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-[9px] font-semibold text-white"
+          >
             R
-          </span>
+          </motion.span>
         )}
       </div>
     </div>

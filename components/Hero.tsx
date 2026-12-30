@@ -163,7 +163,7 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
           <div className="flex w-full flex-col max-lg:h-full max-lg:justify-between max-lg:gap-6 lg:flex-row lg:items-center lg:gap-14 xl:gap-20">
             <div className="flex w-full shrink-0 flex-col lg:max-w-xl lg:flex-1 lg:translate-y-24">
               <h1 className="font-bold tracking-tighter text-white">
-                <span className="block overflow-hidden pb-[0.06em] text-6xl leading-[0.9] sm:text-7xl lg:text-8xl">
+                <span className="block overflow-hidden pb-[0.06em] text-7xl leading-[0.9] sm:text-8xl lg:text-8xl">
                   <motion.span
                     className="block"
                     initial={reduceMotion ? false : { y: "110%" }}
@@ -173,7 +173,7 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
                     <bdi dir="ltr">RER.</bdi>
                   </motion.span>
                 </span>
-                <span className="mt-2 block text-4xl leading-[0.95] text-white/50 sm:text-5xl lg:mt-3 lg:text-6xl xl:text-7xl">
+                <span className="mt-2 block text-[2.75rem] leading-[0.95] text-white/50 sm:text-6xl lg:mt-3 lg:text-6xl xl:text-7xl">
                   {["Think fluid", "build solid."].map((line, i) => (
                     <span key={line} className="block overflow-hidden pb-[0.08em]">
                       <motion.span
@@ -190,7 +190,7 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
               </h1>
 
               <div className="mt-5 flex flex-col items-start gap-9">
-                <ul className="flex flex-wrap gap-x-3 font-[family-name:var(--font-heading)] text-xl font-normal leading-[1.05] tracking-normal text-white/70 md:text-2xl rtl:font-[family-name:var(--font-condensed)] rtl:font-bold rtl:tracking-[-0.04em] rtl:text-2xl! rtl:md:text-2xl!">
+                <ul className="flex flex-wrap gap-x-3 font-[family-name:var(--font-heading)] text-2xl font-normal leading-[1.05] tracking-normal text-white/70 md:text-2xl rtl:font-[family-name:var(--font-condensed)] rtl:font-bold rtl:tracking-[-0.04em] rtl:text-2xl! rtl:md:text-2xl!">
                   {HERO_SERVICES.map((item, i) => (
                     <motion.li
                       key={item}

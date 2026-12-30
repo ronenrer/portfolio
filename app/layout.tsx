@@ -42,10 +42,10 @@ const logo = Space_Grotesk({
   weight: ["600", "700"],
 });
 
+// variable font: one file for every weight, so Turbopack has a single font query to resolve
 const splineMono = Spline_Sans_Mono({
   variable: "--font-spline-mono",
   subsets: ["latin"],
-  weight: ["300", "400"],
 });
 
 // the project names
