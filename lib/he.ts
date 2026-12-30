@@ -30,8 +30,8 @@ export const HE: Record<string, string> = {
   // phone mockup
   "Our work is scattered across ten different tools.": "העבודה שלנו מפוזרת על עשרה כלים שונים.",
   "Ten tools, but you probably act on three things. Let's design around those.": "עשרה כלים, אבל כנראה שאתה פועל לפי שלושה דברים. נעצב סביבם.",
-  "Our budget spreadsheet is a ghost town.": "גיליון התקציב שלנו הוא עיר רפאים.",
-  "Then let's build around the one number you check daily.": "אז נבנה סביב המספר האחד שבודקים כל יום.",
+  "Do we really need another budget app?": "באמת צריך עוד אפליקציית תקציב?",
+  "Only if it solves the real problem and feels effortless.": "רק אם היא תפתור את הבעיה האמיתית ותרגיש קלילה.",
   "Client conversation": "שיחה עם לקוח",
   Sketch: "סקיצה",
   Design: "עיצוב",

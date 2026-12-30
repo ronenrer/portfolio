@@ -369,9 +369,9 @@ export function HeroPhoneMockup(props: HeroPhoneProps) {
               <>
                 <HeroChat
                   key={`f${loop}`}
-                  client="Our budget spreadsheet is a ghost town."
+                  client="Do we really need another budget app?"
                   clientAvatar={{ letter: "M", className: "bg-amber-500" }}
-                  me="Then let's build around the one number you check daily."
+                  me="Only if it solves the real problem and feels effortless."
                 />
                 <Morph key="f" onLoop={nextTurn} />
               </>
