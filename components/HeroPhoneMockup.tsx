@@ -2,7 +2,7 @@
 
 import { useT } from "@/components/Locale";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
-import { motion, type MotionValue } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, type MotionValue } from "framer-motion";
 import { BoostyMorph } from "./BoostyMorph";
 import { HeroChat } from "./HeroChat";
 
@@ -282,6 +282,7 @@ type HeroPhoneProps = { scrollProgress?: MotionValue<number>; variant?: "floe" |
 
 export function HeroPhoneMockup(props: HeroPhoneProps) {
   const time = useLiveClock();
+  const reduce = useReducedMotion();
   // Preview the Boosty version with ?case=boosty (read after hydration, so no mismatch)
   const fromUrl = useSyncExternalStore(
     () => () => {},
@@ -344,13 +345,23 @@ export function HeroPhoneMockup(props: HeroPhoneProps) {
             </div>
           </div>
 
-          <div className="flex min-h-0 flex-1 flex-col gap-2 px-3 pb-1 pt-3">
+          <div className="flex min-h-0 flex-1 flex-col px-3 pb-1 pt-3">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={variant}
+                className="flex min-h-0 flex-1 flex-col gap-2"
+                initial={{ opacity: 0, y: reduce ? 0 : 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: reduce ? 0 : -6 }}
+                transition={{ duration: reduce ? 0 : 0.5, ease: "easeInOut" }}
+              >
             {variant === "boosty" ? (
               <>
                 <HeroChat
                   key={`b${loop}`}
-                  client="We need one screen to run every task and KPI."
-                  me="One dashboard, then. Sketching it for you now."
+                  client="Our work is scattered across ten different tools."
+                  clientAvatar={{ letter: "D", className: "bg-sky-600" }}
+                  me="Ten tools, but you probably act on three things. Let's design around those."
                 />
                 <BoostyMorph key="b" onLoop={nextTurn} />
               </>
@@ -358,12 +369,15 @@ export function HeroPhoneMockup(props: HeroPhoneProps) {
               <>
                 <HeroChat
                   key={`f${loop}`}
-                  client="I need an app to run our family budget."
-                  me="Let's start with a sketch. I'll send it this week."
+                  client="Our budget spreadsheet is a ghost town."
+                  clientAvatar={{ letter: "M", className: "bg-amber-500" }}
+                  me="Then let's build around the one number you check daily."
                 />
                 <Morph key="f" onLoop={nextTurn} />
               </>
             )}
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           <div className="flex shrink-0 justify-center bg-white py-2">

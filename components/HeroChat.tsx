@@ -28,7 +28,7 @@ function Typing({ right }: { right?: boolean }) {
 }
 
 /** A two-message conversation that types itself out, no card around it. Remount it to replay. */
-export function HeroChat({ client, me }: { client: string; me: string }) {
+export function HeroChat({ client, me, clientAvatar }: { client: string; me: string; clientAvatar: { letter: string; className: string } }) {
   const t = useT();
   const [phase, setPhase] = useState(0);
 
@@ -39,17 +39,24 @@ export function HeroChat({ client, me }: { client: string; me: string }) {
   }, [phase]);
 
   return (
-    <div className="mb-3 flex min-h-[6.25rem] shrink-0 flex-col justify-end gap-1.5 px-1 text-[10px] leading-snug" role="log" aria-label={t("Client conversation")}>
-      {phase === 1 && <Typing />}
-      {phase >= 2 && (
-        <motion.p
-          initial={{ opacity: 0, y: 8, scale: 0.92 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          style={{ originX: 0, originY: 1 }}
-          className="max-w-[85%] rounded-2xl rounded-es-sm bg-white px-2.5 py-1.5 text-neutral-700 shadow-sm"
-        >
-          {t(client)}
-        </motion.p>
+    <div className="mb-3 flex min-h-[7.25rem] shrink-0 flex-col justify-end gap-1.5 px-1 text-[11px] leading-snug" role="log" aria-label={t("Client conversation")}>
+      {phase >= 1 && (
+        <div className="flex items-end gap-1.5">
+          <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-semibold text-white ${clientAvatar.className}`} aria-hidden="true">
+            {clientAvatar.letter}
+          </span>
+          {phase === 1 && <Typing />}
+          {phase >= 2 && (
+            <motion.p
+              initial={{ opacity: 0, y: 8, scale: 0.92 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              style={{ originX: 0, originY: 1 }}
+              className="max-w-[80%] rounded-2xl rounded-es-sm bg-white px-2.5 py-1.5 text-neutral-700 shadow-sm"
+            >
+              {t(client)}
+            </motion.p>
+          )}
+        </div>
       )}
       <div className="flex items-end justify-end gap-1.5">
         {phase === 3 && <Typing right />}

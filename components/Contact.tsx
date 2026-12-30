@@ -75,7 +75,7 @@ export function Contact() {
 
           <div className="flex flex-nowrap gap-2 sm:gap-3 mt-4 items-start">
             {[
-              { name: 'LinkedIn', href: 'https://www.linkedin.com/in/ronen-rashty-28955923/' },
+              { name: 'LinkedIn', href: 'https://www.linkedin.com/in/ronen-rashty/' },
               { name: 'WhatsApp', href: 'https://wa.me/972544274814' },
               { name: 'Email', href: 'mailto:ronenrer@gmail.com' },
             ].map(social => (

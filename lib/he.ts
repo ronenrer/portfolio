@@ -28,10 +28,10 @@ export const HE: Record<string, string> = {
   "View Work": "לעבודות",
 
   // phone mockup
-  "We need one screen to run every task and KPI.": "צריך מסך אחד לנהל את כל המשימות והמדדים.",
-  "One dashboard, then. Sketching it for you now.": "אז דשבורד אחד. משרטט לך אותו עכשיו.",
-  "I need an app to run our family budget.": "צריך אפליקציה לניהול התקציב המשפחתי.",
-  "Let's start with a sketch. I'll send it this week.": "נתחיל בסקיצה. אשלח אותה השבוע.",
+  "Our work is scattered across ten different tools.": "העבודה שלנו מפוזרת על עשרה כלים שונים.",
+  "Ten tools, but you probably act on three things. Let's design around those.": "עשרה כלים, אבל כנראה שאתה פועל לפי שלושה דברים. נעצב סביבם.",
+  "Our budget spreadsheet is a ghost town.": "גיליון התקציב שלנו הוא עיר רפאים.",
+  "Then let's build around the one number you check daily.": "אז נבנה סביב המספר האחד שבודקים כל יום.",
   "Client conversation": "שיחה עם לקוח",
   Sketch: "סקיצה",
   Design: "עיצוב",
