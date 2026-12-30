@@ -18,10 +18,10 @@ const PALETTES: Palette[] = [
 ];
 
 // The loop: sketch, the design trying a few palettes, then the code behind it
-// Short loop: sketch, three designed options (each in its own random color), then code
-const STEP_STAGE = [0, 1, 1, 1, 2];
-const STEP_OPT = [0, 0, 1, 2, 2];
-const STEP_MS = [3000, 1100, 1100, 1100, 1900];
+// Short loop: sketch, the app in use (voice, then added), then three designed options (each in its own random color)
+const STEP_STAGE = [0, 2, 2, 1, 1, 1];
+const STEP_OPT = [0, 0, 0, 0, 1, 2];
+const STEP_MS = [3000, 2600, 2100, 1100, 1100, 1900];
 const STEPS = STEP_MS.length;
 const DEFAULT_PICKS = [0, 2, 3];
 function randomPicks(n: number): number[] {
@@ -70,7 +70,9 @@ function useLiveClock() {
   return time;
 }
 
-const STAGES = ["Sketch", "Design", "Code"] as const;
+const STAGES = ["Sketch", "Design", "Use"] as const;
+// The loop: sketch, then the app in use (voice, then added), then the designed options
+const STAGE_ORDER = [0, 2, 1];
 
 type Look = { bg: string; border: string; radius: number; text?: string; textColor?: string };
 type Block = { id: string; className: string; look: (p: Palette, o: number) => [Look, Look, Look]; image?: boolean };
@@ -148,7 +150,84 @@ const SKETCH: Record<string, { vb: string; d: string[] }> = {
   button: { vb: "0 0 200 34", d: ["M8 17 H96", "M8 8 H60", circle(168, 17, 15), "M161 17 H175", "M168 10 V24"] },
 };
 
-/** One idea that redraws itself: dashed sketch, the designed screen in a color you pick, then the code behind it. */
+/** The finished app in use: tap the red mic, say it out loud, and the transaction is added for you. */
+function QuickAdd({ p, done }: { p: Palette; done: boolean }) {
+  const t = useT();
+  const reduce = useReducedMotion();
+  const chips = ["Groceries", "Fuel", "Café"];
+  return (
+    <motion.div
+      className="flex min-h-0 flex-1 flex-col items-center justify-between"
+      aria-hidden="true"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.35 }}
+    >
+      <p className="text-[8px] font-semibold uppercase tracking-wider text-neutral-400">
+        {done ? t("New transaction") : t("Listening…")}
+      </p>
+
+      {done ? (
+        <motion.div
+          key="done"
+          className="flex w-full flex-1 flex-col items-center justify-center gap-2"
+          initial={{ opacity: 0, y: reduce ? 0 : 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+        >
+          <p className="text-[28px] font-semibold leading-none text-neutral-900">₪48</p>
+          <div className="flex justify-center gap-1.5">
+            {chips.map((c, i) => (
+              <span
+                key={c}
+                className="rounded-full px-2.5 py-1 text-[9px] font-medium"
+                style={i === 0 ? { background: p.main, color: p.mainText } : { background: "#ffffff", color: "#525252", border: "1px solid #e5e0d2" }}
+              >
+                {t(c)}
+              </span>
+            ))}
+          </div>
+          <div className="flex h-8 w-full items-center justify-center rounded-full bg-[#2f9e5b] text-[10px] font-semibold text-white">
+            {`✓ ${t("Added")}`}
+          </div>
+          <p className="text-[8px] text-neutral-500">{t("₪18,712 surplus")}</p>
+        </motion.div>
+      ) : (
+        <motion.div
+          key="listening"
+          className="flex w-full flex-1 flex-col items-center justify-center gap-3"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3 }}
+        >
+          <div className="relative flex h-16 w-16 items-center justify-center">
+            {[0, 1].map((i) => (
+              <span key={i} className="mic-ring absolute inset-0 rounded-full bg-[#e5322d]" style={{ animationDelay: `${i * 0.7}s` }} />
+            ))}
+            <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#e5322d] text-white shadow-md">
+              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor" />
+                <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+              </svg>
+            </span>
+          </div>
+          <div className="flex h-5 items-center gap-[3px]">
+            {[0.5, 0.9, 0.6, 1, 0.55, 0.8, 0.45].map((h, i) => (
+              <span
+                key={i}
+                className="mic-bar w-[3px] rounded-full bg-[#e5322d]"
+                style={{ height: 20 * h, animationDelay: `${i * 0.09}s` }}
+              />
+            ))}
+          </div>
+          <p dir="auto" className="text-[10px] font-medium text-neutral-700">{t("“48 on groceries”")}</p>
+        </motion.div>
+      )}
+    </motion.div>
+  );
+}
+
+/** One idea that redraws itself: dashed sketch, the designed screen in a color you pick, then the finished app in use. */
 function Morph({ onLoop }: { onLoop?: () => void }) {
   const t = useT();
   const [step, setStep] = useState(0);
@@ -163,11 +242,13 @@ function Morph({ onLoop }: { onLoop?: () => void }) {
   useEffect(() => {
     const id = setTimeout(() => {
       const next = (step + 1) % STEPS;
-      setStep(next);
-      if (next === 0) {
-        setPicks(randomPicks(PALETTES.length));
-        onLoop?.();
+      // At the end of a loop the card fades out on its last screen: don't reset it, or the sketch flashes during the fade
+      if (next === 0 && onLoop) {
+        onLoop();
+        return;
       }
+      setStep(next);
+      if (next === 0) setPicks(randomPicks(PALETTES.length));
     }, STEP_MS[step]);
     return () => clearTimeout(id);
   }, [step, onLoop]);
@@ -177,17 +258,20 @@ function Morph({ onLoop }: { onLoop?: () => void }) {
   const palette = picks[opt];
   const active = palette;
   const p = PALETTES[active];
-  const cardBg = ["#ffffff", p.paper, "#171717"][stage];
+  const cardBg = ["#ffffff", p.paper, p.paper][stage];
 
   return (
     <>
     <article className="flex shrink-0 flex-col rounded-xl border border-neutral-200/80 bg-white p-3 shadow-sm">
-      <p className="mb-2 text-[8px] font-semibold uppercase tracking-wider text-neutral-400">{t("Floe: sketch, design, code")}</p>
+      <p className="mb-2 text-[8px] font-semibold uppercase tracking-wider text-neutral-400">{t("Floe: sketch, use, design")}</p>
       <motion.div
         className="flex h-[16.5rem] shrink-0 flex-col overflow-hidden rounded-lg border border-neutral-200/80 p-2"
         animate={{ backgroundColor: cardBg }}
         transition={{ duration: 0.35 }}
       >
+        {stage === 2 ? (
+          <QuickAdd p={p} done={step === 2} />
+        ) : (
         <div className="flex min-h-0 flex-1 flex-col gap-1.5" aria-hidden="true">
           {BLOCKS.map((b, i) => {
             const look = b.look(p, opt)[stage];
@@ -252,14 +336,15 @@ function Morph({ onLoop }: { onLoop?: () => void }) {
             );
           })}
         </div>
+        )}
       </motion.div>
     </article>
 
       <div className="flex shrink-0 items-center justify-between px-1 pb-1 pt-3">
         <div className="flex gap-3 text-[8px] uppercase tracking-wider">
-          {STAGES.map((name, i) => (
-            <span key={name} className={i === stage ? "font-semibold text-neutral-900" : "text-neutral-400"}>
-              {t(name)}
+          {STAGE_ORDER.map((i) => (
+            <span key={STAGES[i]} className={i === stage ? "font-semibold text-neutral-900" : "text-neutral-400"}>
+              {t(STAGES[i])}
               {i === 1 && stage === 1 ? ` ${opt + 1}/3` : ""}
             </span>
           ))}
@@ -353,7 +438,7 @@ export function HeroPhoneMockup(props: HeroPhoneProps) {
                 initial={{ opacity: 0, y: reduce ? 0 : 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: reduce ? 0 : -6 }}
-                transition={{ duration: reduce ? 0 : 0.5, ease: "easeInOut" }}
+                transition={{ duration: 0.5, ease: "easeInOut" }}
               >
             {variant === "boosty" ? (
               <>

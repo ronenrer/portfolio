@@ -144,11 +144,13 @@ export function BoostyMorph({ onLoop }: { onLoop?: () => void }) {
   useEffect(() => {
     const id = setTimeout(() => {
       const next = (step + 1) % STEPS;
-      setStep(next);
-      if (next === 0) {
-        setPicks(randomPicks(PALETTES.length));
-        onLoop?.();
+      // At the end of a loop the card fades out on its last screen: don't reset it, or the sketch flashes during the fade
+      if (next === 0 && onLoop) {
+        onLoop();
+        return;
       }
+      setStep(next);
+      if (next === 0) setPicks(randomPicks(PALETTES.length));
     }, STEP_MS[step]);
     return () => clearTimeout(id);
   }, [step, onLoop]);

@@ -167,3 +167,15 @@ body {
   mix-blend-mode: normal;
 }
 
+
+/* Voice quick-add screen in the hero phone: pulsing rings and a moving sound wave */
+@keyframes mic-pulse {
+  from { transform: scale(1); opacity: 0.4; }
+  to { transform: scale(2); opacity: 0; }
+}
+@keyframes mic-wave {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.mic-ring { animation: mic-pulse 1.4s ease-out infinite backwards; }
+.mic-bar { animation: mic-wave 0.8s ease-in-out infinite backwards; transform-origin: center; }
