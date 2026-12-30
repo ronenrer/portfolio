@@ -77,16 +77,25 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
       phoneLift.set(0);
       return;
     }
+    let width = window.innerWidth;
+    // The smallest screen height seen (address bar showing): the address bar hiding while scrolling must not change the numbers mid-scroll
+    let screen = window.innerHeight;
     const measure = () => {
       const graphic = graphicRef.current;
       const phone = phoneRef.current;
       if (!graphic || !phone) return;
+      if (window.innerWidth !== width) {
+        width = window.innerWidth;
+        screen = window.innerHeight;
+      } else {
+        screen = Math.min(screen, window.innerHeight);
+      }
       // offset* ignores transforms, so the entrance animation and the tilt don't skew the numbers
       const top = graphic.offsetTop + phone.offsetTop;
       const height = phone.offsetHeight;
-      const screen = window.visualViewport?.height ?? window.innerHeight;
-      const visible = screen - top;
-      phoneLift.set(Math.max(0, Math.round(height * 0.9 - visible)));
+      const next = Math.max(0, Math.round(height * 0.9 - (screen - top)));
+      // ignore small layout shifts (chat bubbles wrapping) so the content never twitches while scrolling
+      if (Math.abs(next - phoneLift.get()) > 24 || next === 0) phoneLift.set(next);
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -106,6 +115,10 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
     offset: ["start start", "end end"],
   });
 
+  // One shared, well-damped spring (no overshoot) turns the stepped wheel/touch scroll into a continuous glide
+  const glide = { stiffness: 110, damping: 28, mass: 0.6, restDelta: 0.0004 };
+  const smoothProgress = useSpring(scrollYProgress, glide);
+
   // 0 → 1 while the hero is still pinned, so the illustration is on screen as it undoes itself.
   const heroExit = useTransform(scrollYProgress, [0.05, 0.85], [0, 1]);
 
@@ -115,22 +128,22 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
     target: heroRef,
     offset: ["end end", "end start"],
   });
-  const phoneLagDesktop = useTransform(leaveProgress, [0, 1], [0, reduceMotion ? 0 : 38]);
-  const phoneLagMobile = useTransform(leaveProgress, [0, 1], [0, reduceMotion ? 0 : 55]);
+  const smoothLeave = useSpring(leaveProgress, glide);
+  const phoneLagDesktop = useTransform(smoothLeave, [0, 1], [0, reduceMotion ? 0 : 38]);
+  const phoneLagMobile = useTransform(smoothLeave, [0, 1], [0, reduceMotion ? 0 : 55]);
 
-  const phoneDriftDesktop = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 4]);
+  const phoneDriftDesktop = useTransform(smoothProgress, [0, 1], [0, reduceMotion ? 0 : 4]);
   const phoneYDesktop = useTransform([phoneDriftDesktop, phoneLagDesktop], ([a, b]: number[]) => `${a + b}%`);
 
   // While the hero is pinned on a phone: the content rises with the scroll until the phone shows ~90%, then holds
-  // Eased (slow start, slow finish) and then smoothed by a soft spring, so it glides instead of tracking the finger 1:1
-  const contentYRaw = useTransform([scrollYProgress, phoneLift], ([p, lift]: number[]) => {
+  // Eased (slow start, slow finish) on top of the smoothed scroll progress
+  const contentYRaw = useTransform([smoothProgress, phoneLift], ([p, lift]: number[]) => {
     const t = Math.min(1, Math.max(0, p / 0.45));
     return -(t * t * (3 - 2 * t)) * lift;
   });
-  const contentYSmooth = useSpring(contentYRaw, { stiffness: 40, damping: 16, mass: 1 });
-  const contentY = reduceMotion ? contentYRaw : contentYSmooth;
+  const contentY = contentYRaw;
 
-  const phoneDriftMobile = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 6]);
+  const phoneDriftMobile = useTransform(smoothProgress, [0, 1], [0, reduceMotion ? 0 : 6]);
   const phoneYMobile = useTransform([phoneDriftMobile, phoneLagMobile], ([a, b]: number[]) => `${a + b}%`);
 
   // Backward tilt straightens to flat as the section scrolls.
@@ -159,7 +172,7 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
         {dotsHero && <HeroDots cycle={DOTS_CYCLE} />}
         {letters && <HeroLetters />}
 
-        <motion.div style={isLg ? undefined : { y: contentY }} className="absolute inset-0 z-10 mx-auto flex h-full w-full max-w-7xl flex-col px-6 max-lg:pt-8 max-lg:justify-between max-lg:pb-6 md:px-12 md:pt-3.5 lg:justify-center lg:px-20 lg:pt-0 lg:pb-0 xl:px-24">
+        <motion.div style={isLg ? undefined : { y: contentY, willChange: "transform" }} className="absolute inset-0 z-10 mx-auto flex h-full w-full max-w-7xl flex-col px-6 max-lg:pt-8 max-lg:justify-between max-lg:pb-6 md:px-12 md:pt-3.5 lg:justify-center lg:px-20 lg:pt-0 lg:pb-0 xl:px-24">
           <div className="flex w-full flex-col max-lg:h-full max-lg:justify-between max-lg:gap-6 lg:flex-row lg:items-center lg:gap-14 xl:gap-20">
             <div className="flex w-full shrink-0 flex-col lg:max-w-xl lg:flex-1 lg:translate-y-24">
               <h1 className="font-bold tracking-tighter text-white">
@@ -190,7 +203,7 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
               </h1>
 
               <div className="mt-5 flex flex-col items-start gap-9">
-                <ul className="flex flex-wrap gap-x-3 font-[family-name:var(--font-heading)] text-2xl font-normal leading-[1.05] tracking-normal text-white/70 md:text-2xl rtl:font-[family-name:var(--font-condensed)] rtl:font-bold rtl:tracking-[-0.04em] rtl:text-2xl! rtl:md:text-2xl!">
+                <ul className="flex flex-wrap gap-x-3 font-[family-name:var(--font-heading)] text-[min(1.5rem,calc((100vw-4.5rem)/14.5))] font-normal leading-[1.05] tracking-normal text-white/70 md:text-2xl rtl:font-[family-name:var(--font-condensed)] rtl:font-bold rtl:tracking-[-0.04em] rtl:text-2xl! rtl:md:text-2xl!">
                   {HERO_SERVICES.map((item, i) => (
                     <motion.li
                       key={item}
