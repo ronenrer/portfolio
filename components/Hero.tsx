@@ -7,6 +7,8 @@ import {
   useReducedMotion,
   useScroll,
   useInView,
+  useMotionValue,
+  useSpring,
   useTransform,
 } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -65,6 +67,39 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
   const urlDots = useDotsHero();
   const dotsHero = !letters && (urlDots || dots);
   const isLg = useIsLgUp();
+  const graphicRef = useRef<HTMLDivElement>(null);
+  const phoneRef = useRef<HTMLDivElement>(null);
+  // On phones the bottom of the phone sits below the screen; this is how far (px) the content has to rise to show ~90% of it
+  const phoneLift = useMotionValue(0);
+
+  useEffect(() => {
+    if (isLg) {
+      phoneLift.set(0);
+      return;
+    }
+    const measure = () => {
+      const graphic = graphicRef.current;
+      const phone = phoneRef.current;
+      if (!graphic || !phone) return;
+      // offset* ignores transforms, so the entrance animation and the tilt don't skew the numbers
+      const top = graphic.offsetTop + phone.offsetTop;
+      const height = phone.offsetHeight;
+      const screen = window.visualViewport?.height ?? window.innerHeight;
+      const visible = screen - top;
+      phoneLift.set(Math.max(0, Math.round(height * 0.9 - visible)));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (graphicRef.current) ro.observe(graphicRef.current);
+    if (phoneRef.current) ro.observe(phoneRef.current);
+    window.addEventListener("resize", measure);
+    const late = window.setTimeout(measure, 1500);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+      window.clearTimeout(late);
+    };
+  }, [isLg, phoneLift]);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -75,17 +110,28 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
   const heroExit = useTransform(scrollYProgress, [0.05, 0.85], [0, 1]);
 
   // Phone stays largely pinned (UMANO-style) — the screen content scrolls instead.
-  const phoneYDesktop = useTransform(
-    scrollYProgress,
-    [0, 1],
-    reduceMotion ? ["0%", "0%"] : ["0%", "4%"]
-  );
+  // Parallax as the hero leaves: the page scrolls away at full speed while the phone lags behind it (moves down against the scroll)
+  const { scrollYProgress: leaveProgress } = useScroll({
+    target: heroRef,
+    offset: ["end end", "end start"],
+  });
+  const phoneLagDesktop = useTransform(leaveProgress, [0, 1], [0, reduceMotion ? 0 : 38]);
+  const phoneLagMobile = useTransform(leaveProgress, [0, 1], [0, reduceMotion ? 0 : 55]);
 
-  const phoneYMobile = useTransform(
-    scrollYProgress,
-    [0, 1],
-    reduceMotion ? ["0%", "0%"] : ["0%", "6%"]
-  );
+  const phoneDriftDesktop = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 4]);
+  const phoneYDesktop = useTransform([phoneDriftDesktop, phoneLagDesktop], ([a, b]: number[]) => `${a + b}%`);
+
+  // While the hero is pinned on a phone: the content rises with the scroll until the phone shows ~90%, then holds
+  // Eased (slow start, slow finish) and then smoothed by a soft spring, so it glides instead of tracking the finger 1:1
+  const contentYRaw = useTransform([scrollYProgress, phoneLift], ([p, lift]: number[]) => {
+    const t = Math.min(1, Math.max(0, p / 0.45));
+    return -(t * t * (3 - 2 * t)) * lift;
+  });
+  const contentYSmooth = useSpring(contentYRaw, { stiffness: 40, damping: 16, mass: 1 });
+  const contentY = reduceMotion ? contentYRaw : contentYSmooth;
+
+  const phoneDriftMobile = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 6]);
+  const phoneYMobile = useTransform([phoneDriftMobile, phoneLagMobile], ([a, b]: number[]) => `${a + b}%`);
 
   // Backward tilt straightens to flat as the section scrolls.
   const phoneTilt = useTransform(
@@ -99,7 +145,7 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
       ref={heroRef}
       id="hero"
       // the line portrait is undone while the hero is held still; the dotted R swirls away as the page moves
-      className={`relative ${dotsHero ? "min-h-[125vh] sm:min-h-[120vh] lg:min-h-[115vh]" : "min-h-[200vh]"}`}
+      className={`relative ${dotsHero ? "min-h-[125vh] sm:min-h-[120vh] lg:min-h-[115vh]" : "min-h-[270vh] lg:min-h-[200vh]"}`}
     >
       {/* Sticky viewport — bottom clips phone until scroll reveals it */}
       <div className="sticky top-0 h-[100lvh] min-h-[100lvh] overflow-hidden" style={{ visibility: heroInView ? "visible" : "hidden" }}>
@@ -113,7 +159,7 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
         {dotsHero && <HeroDots cycle={DOTS_CYCLE} />}
         {letters && <HeroLetters />}
 
-        <div className="absolute inset-0 z-10 mx-auto flex h-full w-full max-w-7xl flex-col px-6 max-lg:pt-8 max-lg:justify-between max-lg:pb-6 md:px-12 md:pt-3.5 lg:justify-center lg:px-20 lg:pt-0 lg:pb-0 xl:px-24">
+        <motion.div style={isLg ? undefined : { y: contentY }} className="absolute inset-0 z-10 mx-auto flex h-full w-full max-w-7xl flex-col px-6 max-lg:pt-8 max-lg:justify-between max-lg:pb-6 md:px-12 md:pt-3.5 lg:justify-center lg:px-20 lg:pt-0 lg:pb-0 xl:px-24">
           <div className="flex w-full flex-col max-lg:h-full max-lg:justify-between max-lg:gap-6 lg:flex-row lg:items-center lg:gap-14 xl:gap-20">
             <div className="flex w-full shrink-0 flex-col lg:max-w-xl lg:flex-1 lg:translate-y-24">
               <h1 className="font-bold tracking-tighter text-white">
@@ -193,7 +239,7 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
             </div>
 
             {/* Graphic backdrop + phone — animate independently */}
-            <div className="relative mx-auto h-[min(460px,64vh)] w-[min(340px,90vw)] shrink-0 max-lg:mt-auto max-lg:mb-12 max-lg:h-[min(400px,54vh)] max-lg:w-[min(320px,88vw)] lg:ms-auto lg:mt-0">
+            <div ref={graphicRef} className="relative mx-auto h-[min(460px,64vh)] w-[min(340px,90vw)] shrink-0 max-lg:mt-auto max-lg:mb-12 max-lg:h-[min(400px,54vh)] max-lg:w-[min(320px,88vw)] lg:ms-auto lg:mt-0">
               {!dotsHero && !letters && (
                 <motion.div
                   className="absolute inset-0 z-0"
@@ -207,6 +253,7 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
 
               {/* Phone — enters after the illustration */}
               <motion.div
+                ref={phoneRef}
                 className="relative z-10 ms-auto me-2 mt-0 w-[min(300px,84vw)] lg:-me-14 lg:mt-12"
                 initial={
                   reduceMotion
@@ -237,7 +284,7 @@ export function Hero({ dots = false, letters = false }: { dots?: boolean; letter
               </motion.div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         <div
           className="absolute bottom-0 left-0 right-0 z-10 h-px bg-white/20"
